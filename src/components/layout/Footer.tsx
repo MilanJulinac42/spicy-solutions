@@ -43,6 +43,7 @@ export function Footer() {
               <li><Link href="/usluge" className={linkCls}>{t("Navbar.services")}</Link></li>
               <li><Link href="/cene" className={linkCls}>{t("Navbar.pricing")}</Link></li>
               <li><Link href="/radovi" className={linkCls}>{t("Navbar.work")}</Link></li>
+              <li><Link href="/ordella" className={linkCls}>{t("Navbar.ordella")}</Link></li>
               <li><Link href="/proces" className={linkCls}>{t("Navbar.process")}</Link></li>
               <li><Link href="/o-solveri" className={linkCls}>{t("Navbar.about")}</Link></li>
               <li><Link href="/blog" className={linkCls}>{t("Navbar.blog")}</Link></li>

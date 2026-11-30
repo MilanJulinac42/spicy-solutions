@@ -10,7 +10,8 @@
     "calculator": "Započnite projekat",
     "work": "Radovi",
     "pricing": "Cene",
-    "trial": "Probni sajt"
+    "trial": "Probni sajt",
+    "ordella": "Ordella"
   },
   "Blog": {
     "title": "Blog",
@@ -1091,7 +1092,7 @@
     "cta": "Imate drugo pitanje? Pišite mi"
   },
   "Footer": {
-    "description": "Sajtovi, poslovni sistemi i AI asistenti za firme u Srbiji. Jedan inženjer, fiksna cena, podrška i posle isporuke.",
+    "description": "Sajtovi, poslovni sistemi i AI asistenti za firme u Srbiji, i Ordella, naš AI prodavac u porukama. Fiksna cena, podrška i posle isporuke.",
     "quickLinks": "Brzi linkovi",
     "services": "Usluge",
     "connect": "Povežite se",
@@ -1342,7 +1343,7 @@
   "Home": {
     "services": {
       "eyebrow": "Usluge",
-      "title": "Jedan inženjer,",
+      "title": "Solvera:",
       "accent": "sve što firmi treba.",
       "subtitle": "Od sajta koji dovodi klijente, preko programa po kom radi cela firma, do AI asistenta koji odgovara umesto vas.",
       "from": "od",

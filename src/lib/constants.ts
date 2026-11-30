@@ -4,6 +4,7 @@ export const navLinks: NavLink[] = [
   { titleKey: "Navbar.services", href: "/usluge" },
   { titleKey: "Navbar.pricing", href: "/cene" },
   { titleKey: "Navbar.work", href: "/radovi" },
+  { titleKey: "Navbar.ordella", href: "/ordella" },
   { titleKey: "Navbar.process", href: "/proces" },
   { titleKey: "Navbar.about", href: "/o-solveri" },
   { titleKey: "Navbar.blog", href: "/blog" },
