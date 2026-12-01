@@ -19,6 +19,7 @@ const staticRoutes = [
   "/probni-sajt",
   "/radovi",
   "/radovi/spiko-edu",
+  "/radovi/kopernikus-cars",
   "/ordella",
   "/proces",
   "/o-solveri",
