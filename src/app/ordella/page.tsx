@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -172,6 +173,24 @@ export default function OrdellaPage() {
         </Container>
       </section>
 
+      <section className="py-16 md:py-20 border-t border-border-default">
+        <Container>
+          <div className="card-matte rounded-3xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted">Ko koristi Ordellu</p>
+              <h2 className="mt-3 text-2xl font-semibold text-foreground">Kopernikus Cars</h2>
+              <p className="mt-2 text-[15px] text-foreground-muted">
+                Uvoz automobila iz Švajcarske i EU. Ordella odgovara njihovim kupcima na WhatsApp-u.
+              </p>
+            </div>
+            <Link href="/radovi/kopernikus-cars" className="btn-matte inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold">
+              Pogledajte
+              <ArrowUpRight className="h-4 w-4 text-spicy-300" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <section className="py-16 md:py-24 border-t border-border-default" lang="en">
         <Container>
           <div className="card-matte rounded-3xl p-8 md:p-10">
@@ -185,7 +204,11 @@ export default function OrdellaPage() {
                 catalog and rules, sends product photos, takes orders with delivery details, and hands the conversation
                 over to the business&apos;s staff when needed. Businesses run everything from their Ordella panel at{" "}
                 <a href="https://ordella.rs" className="underline underline-offset-4 hover:text-foreground">ordella.rs</a>.
-                Support for TikTok direct messages is in preparation.
+                Support for TikTok direct messages is in preparation. Clients include{" "}
+                <Link href="/radovi/kopernikus-cars" className="underline underline-offset-4 hover:text-foreground">
+                  Kopernikus Cars
+                </Link>
+                , whose WhatsApp Business account Solvera manages on their behalf.
               </p>
               <p>
                 Ordella connects to each platform through its official APIs and only replies to messages a customer
