@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { FaqItem } from "@/components/ui/FaqItem";
 import { Container } from "@/components/ui/Container";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
@@ -12,7 +11,6 @@ const items = ["robot", "mistake", "number", "timeline", "contract"];
 
 export function HomeFaq() {
   const t = useTranslations("HomeFaq");
-  const [open, setOpen] = useState<string | null>("robot");
 
   return (
     <section className="py-24 md:py-32 border-t border-border-default">
@@ -37,48 +35,11 @@ export function HomeFaq() {
           viewport={{ once: true, amount: 0.15 }}
           className="divide-y divide-border-default border-y border-border-default"
         >
-          {items.map((key) => {
-            const isOpen = open === key;
-            return (
-              <motion.div
-                key={key}
-                variants={fadeInUp}
-                className="overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : key)}
-                  aria-expanded={isOpen}
-                  className="group w-full flex items-center gap-6 text-left py-6 cursor-pointer"
-                >
-                  <span className="text-base md:text-lg font-medium text-foreground flex-1 group-hover:text-spicy-100 transition-colors">
-                    {t(`items.${key}.question`)}
-                  </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-spicy-300 shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="answer"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-6 pr-10 text-[15px] md:text-base text-foreground-muted leading-relaxed">
-                        {t(`items.${key}.answer`)}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+          {items.map((key) => (
+            <motion.div key={key} variants={fadeInUp}>
+              <FaqItem question={t(`items.${key}.question`)} answer={t(`items.${key}.answer`)} defaultOpen={key === "robot"} />
+            </motion.div>
+          ))}
         </motion.div>
         </div>
       </Container>

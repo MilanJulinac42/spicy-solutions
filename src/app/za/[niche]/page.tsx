@@ -6,6 +6,8 @@ import { Container } from "@/components/ui/Container";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { PriceReceipt } from "@/components/pricing/PriceReceipt";
 import { VoiceDemos } from "@/components/voice/VoiceDemos";
+import { FaqItem } from "@/components/ui/FaqItem";
+import { faqSchema, jsonLdString } from "@/lib/jsonld";
 import { getNiche, niches } from "@/data/niches";
 
 export function generateStaticParams() {
@@ -68,6 +70,7 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
           {n.phone && (
             <div id="demo" className="scroll-mt-28">
               <VoiceDemos />
+              {n.demoNote && <p className="mt-4 text-sm leading-relaxed text-foreground-muted">{n.demoNote}</p>}
             </div>
           )}
         </Container>
@@ -135,6 +138,20 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
           </div>
         </Container>
       </section>}
+
+      {n.faq && (
+        <section className="border-t border-border-default py-20 md:py-24">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema(n.faq)) }} />
+          <Container className="!max-w-3xl">
+            <h2 className="text-3xl font-semibold leading-[1.1] text-foreground md:text-4xl">Česta pitanja</h2>
+            <div className="mt-10 divide-y divide-border-default border-y border-border-default">
+              {n.faq.map((f) => (
+                <FaqItem key={f.question} {...f} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       <div>
         <CTABanner variant={n.trialService === "asistent" ? "voice" : undefined} />

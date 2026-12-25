@@ -19,6 +19,9 @@ export type Niche = {
   trialService: "sajt" | "asistent" | "sistem";
   /** Phone-assistant page: live demo, its prices and matching buttons. */
   phone?: boolean;
+  /** Under the demo, when the demo's business differs from this one. */
+  demoNote?: string;
+  faq?: { question: string; answer: string }[];
 };
 
 export const niches: Niche[] = [
@@ -50,6 +53,82 @@ export const niches: Niche[] = [
       href: "#demo",
       cta: "Poručite probnu picu",
     },
+    trialService: "asistent",
+    phone: true,
+  },
+  {
+    slug: "ordinacije",
+    name: "Ordinacije",
+    metaTitle: "AI recepcioner za ordinacije na srpskom",
+    metaDescription:
+      "Javlja se pacijentima na srpskom dok vi radite, zakazuje i pomera preglede i odgovara o cenama. Za stomatološke i privatne ordinacije. Izrada od 490€.",
+    eyebrow: "Za stomatološke i privatne ordinacije",
+    title: "Vi ste sa pacijentom.",
+    accent: "Asistent zakazuje sledećeg.",
+    subtitle:
+      "AI recepcioner se javlja na telefon na srpskom, zakazuje i pomera preglede i odgovara na pitanja o cenama i radnom vremenu.",
+    pains: [
+      { title: "Telefon zvoni usred intervencije", body: "Sestra asistira, vi radite, a neko zove da zakaže. Ko ne dobije odgovor, zove sledeću ordinaciju." },
+      { title: "Ista pitanja po ceo dan", body: "Koliko košta pregled, da li radite subotom, gde da parkiram. Svaki takav poziv prekida posao." },
+      { title: "Pozivi posle radnog vremena", body: "Pacijenti se sete da zakažu uveče i vikendom, baš kad se niko ne javlja." },
+    ],
+    solutions: [
+      { title: "AI recepcioner na telefonu", body: "Ponudi slobodan termin, upiše ime, broj i razlog dolaska. Pitanja o zdravlju ne rešava sam, nego zabeleži da pacijenta pozovete.", price: "od 490€", href: "/usluge/voice" },
+      { title: "Sajt sa online zakazivanjem", body: "Usluge, cene i slobodni termini, pa pacijent zakaže i bez poziva.", price: "od 850€", href: "/usluge/websites" },
+      { title: "Evidencija po vašoj meri", body: "Raspored, pacijenti i dolasci na jednom mestu, sa pravima pristupa za svakog zaposlenog.", price: "od 1.500€", href: "/usluge/enterprise" },
+    ],
+    proof: {
+      label: "Probajte sami",
+      title: "Pozovite asistenta iz pregledača",
+      body: "Čujte kako razume srpski i kako potvrđuje ono što je upisao.",
+      href: "#demo",
+      cta: "Čujte asistenta uživo",
+    },
+    demoNote: "Demo je izmišljena picerija. U vašoj ordinaciji bi isti asistent, umesto porudžbina, zakazivao preglede.",
+    faq: [
+      { question: "Da li asistent daje medicinske savete?", answer: "Ne. Odgovara na pitanja o terminima, uslugama, cenama i radnom vremenu. Kad pacijent opisuje tegobe ili traži savet, uzme ime i broj i zabeleži da ga vi pozovete. Za hitne slučajeve kaže ono što mu vi odredite, na primer koji broj da pozove." },
+      { question: "Šta je sa podacima pacijenata?", answer: "Pre početka zajedno odredimo šta asistent sme da pita i beleži, gde se podaci čuvaju i koliko dugo. Preporuka je da beleži samo ono što treba za zakazivanje: ime, broj i vrstu pregleda." },
+      { question: "Da li može da upisuje u kalendar koji već koristimo?", answer: "Zavisi od programa. Pre ponude proverim da li vaš program dozvoljava povezivanje. Ako ne dozvoljava, zakazani termini vam stižu kao uredan spisak." },
+      { question: "Koliko košta?", answer: "Izrada za jednu ordinaciju je 490 evra, sa uključenim probnim mesecom. Mesečno je 249 evra sa 1.000 minuta razgovora, ili 119 evra ako potrošnju plaćate direktno. Povezivanje sa vašim programom ima posebnu cenu." },
+    ],
+    trialService: "asistent",
+    phone: true,
+  },
+  {
+    slug: "servisi",
+    name: "Servisi i majstori",
+    metaTitle: "AI javljanje na telefon za servise i majstore",
+    metaDescription:
+      "Dok ste na terenu, asistent se javi na srpskom, zapiše kvar, adresu i broj i dogovori termin. Za auto-servise, klime, vodoinstalatere i električare.",
+    eyebrow: "Za servise i majstore",
+    title: "Ruke su vam u poslu, telefon zvoni.",
+    accent: "Asistent zapiše sledeći.",
+    subtitle:
+      "Javi se na srpskom u ime vaše firme, pita šta je u kvaru, zapiše adresu i broj i dogovori termin. Vi dobijete uredan spisak umesto propuštenih poziva.",
+    pains: [
+      { title: "Na terenu ste i ne možete da se javite", body: "Ispod auta, na merdevinama ili kod klijenta. Ko ima kvar, ne čeka: zove sledećeg majstora sa spiska." },
+      { title: "Zovete nazad naslepo", body: "Pet propuštenih poziva i nijedna poruka. Ne znate ko je hitan, ko samo pita za cenu, a ko je već našao drugog." },
+      { title: "Beleške na papiriću", body: "Adresa na računu, broj na kutiji od dela. Jedan izgubljen papirić je jedan izgubljen posao." },
+    ],
+    solutions: [
+      { title: "Asistent na telefonu", body: "Pita šta je u pitanju, gde i kada, ponovi podatke klijentu i pošalje vam. Cenu kaže samo ako ste mu je dali.", price: "od 490€", href: "/usluge/voice" },
+      { title: "Sajt koji dovodi pozive", body: "Usluge, područje na kom radite, slike radova i dugme za poziv. Spreman za Google pretragu.", price: "od 350€", href: "/usluge/websites" },
+      { title: "Evidencija naloga", body: "Radni nalozi, klijenti i delovi na jednom mestu, umesto u svesci i Excelu.", price: "od 1.500€", href: "/usluge/enterprise" },
+    ],
+    proof: {
+      label: "Probajte sami",
+      title: "Pozovite asistenta iz pregledača",
+      body: "Čujte kako razume srpski i kako potvrđuje ono što je upisao.",
+      href: "#demo",
+      cta: "Čujte asistenta uživo",
+    },
+    demoNote: "Demo je izmišljena picerija. Kod vas bi isti asistent, umesto porudžbine, zapisao kvar, adresu i termin.",
+    faq: [
+      { question: "Da li moram da menjam broj telefona?", answer: "Ne. Možete da preusmerite pozive sa svog broja, na primer samo kad se ne javite ili kad ste zauzeti. Možete i da uzmete nov broj samo za asistenta." },
+      { question: "Šta ako je hitno?", answer: "Vi odredite šta je hitno, na primer pukla cev ili auto koji stoji na putu. Asistent to označi u poruci koju vam pošalje, da znate koga prvo da pozovete. Poziv ne prebacuje uživo." },
+      { question: "Imam malo poziva. Da li mi se isplati?", answer: "Možda ne. Ako propustite dva-tri poziva nedeljno, gotov servis sa manjom pretplatom je jeftiniji. Ako propuštate pozive svaki dan ili vam trebaju nalozi u vašem programu, vredi da razgovaramo." },
+      { question: "Koliko košta?", answer: "Izrada je 490 evra, sa uključenim probnim mesecom. Mesečno je 249 evra sa 1.000 minuta razgovora, ili 119 evra ako potrošnju plaćate direktno." },
+    ],
     trialService: "asistent",
     phone: true,
   },

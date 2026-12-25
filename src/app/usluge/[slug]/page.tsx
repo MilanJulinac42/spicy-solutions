@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Globe,
   Building2,
   Phone,
   ArrowRight,
-  ChevronDown,
   Monitor,
   ShoppingCart,
   LayoutDashboard,
@@ -35,9 +33,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { FaqItem } from "@/components/ui/FaqItem";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { niches } from "@/data/niches";
 import { services } from "@/data/services";
 import { ServiceIllustration } from "@/components/features/ServiceIllustration";
 import { ChatDemoCTA } from "@/components/sections/ChatDemoCTA";
@@ -83,6 +83,13 @@ const trialFor: Record<string, string> = {
   voice: "asistent",
   aiIntegrations: "asistent",
 };
+
+const VOICE_READING = [
+  { href: "/blog/ai-recepcioner-pretplata-ili-po-meri", label: "Gotova pretplata ili asistent po meri?" },
+  { href: "/blog/koliko-kosta-ai-telefonski-asistent", label: "Koliko košta AI telefonski asistent" },
+  { href: "/blog/sta-ai-moze-a-sta-ne-na-telefonu", label: "Šta može, a šta ne može da preuzme" },
+  { href: "/blog/propusteni-pozivi-kostaju", label: "Koliko vas koštaju propušteni pozivi" },
+];
 
 export default function ServicePage() {
   const params = useParams();
@@ -288,8 +295,8 @@ export default function ServicePage() {
             viewport={{ once: true, amount: 0.15 }}
             className="max-w-3xl mx-auto divide-y divide-border-default border-y border-border-default"
           >
-            {["q1", "q2", "q3", "q4"].map((key) => (
-              <FAQItem
+            {Object.keys(t.raw(`Services.${slug}.detail.faq`)).map((key) => (
+              <FaqItem
                 key={key}
                 question={t(`Services.${slug}.detail.faq.${key}.question`)}
                 answer={t(`Services.${slug}.detail.faq.${key}.answer`)}
@@ -298,6 +305,42 @@ export default function ServicePage() {
           </motion.div>
         </Container>
       </section>
+
+      {/* Where the phone assistant is explained for one kind of business */}
+      {slug === "voice" && (
+        <section className="pb-16">
+          <Container>
+            <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
+              <nav aria-label="Po delatnostima">
+                <h2 className="text-2xl font-semibold text-foreground">Kako radi u vašem poslu</h2>
+                <ul className="mt-5">
+                  {niches.filter((n) => n.trialService === "asistent").map((n) => (
+                    <li key={n.slug} className="border-t border-dashed border-[#4A443E]">
+                      <Link href={`/za/${n.slug}`} className="group flex items-center justify-between gap-4 py-4 text-[17px] text-foreground transition-colors hover:text-spicy-300">
+                        {n.name}
+                        <ArrowRight className="h-4 w-4 shrink-0 text-spicy-300 transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <nav aria-label="Tekstovi o telefonskom asistentu">
+                <h2 className="text-2xl font-semibold text-foreground">Pre nego što odlučite</h2>
+                <ul className="mt-5">
+                  {VOICE_READING.map((r) => (
+                    <li key={r.href} className="border-t border-dashed border-[#4A443E]">
+                      <Link href={r.href} className="group flex items-center justify-between gap-4 py-4 text-[17px] text-foreground transition-colors hover:text-spicy-300">
+                        {r.label}
+                        <ArrowRight className="h-4 w-4 shrink-0 text-spicy-300 transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Other services */}
       <section className="pb-8">
@@ -325,40 +368,5 @@ export default function ServicePage() {
         <CTABanner variant={slug === "voice" ? "voice" : undefined} />
       </div>
     </>
-  );
-}
-
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <motion.div variants={fadeInUp}>
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        className="group w-full flex items-center gap-6 py-6 text-left cursor-pointer"
-      >
-        <span className="flex-1 text-base md:text-lg font-medium text-foreground group-hover:text-spicy-100 transition-colors">
-          {question}
-        </span>
-        <ChevronDown
-          className={`h-5 w-5 shrink-0 text-spicy-300 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-        />
-      </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pb-6 pr-10 text-[15px] md:text-base leading-relaxed text-foreground-muted">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
   );
 }

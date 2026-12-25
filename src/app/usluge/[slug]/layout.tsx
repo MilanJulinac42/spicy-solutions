@@ -8,9 +8,9 @@ const META: Record<string, { title: string; description: string }> = {
       "RAG chatbot na vašem sajtu — odgovara na osnovu vaše baze znanja, kvalifikuje upite, hvata leadove. Setup 1–2 nedelje, srpski i engleski.",
   },
   voice: {
-    title: "AI telefonski asistent na srpskom",
+    title: "AI telefonski asistent na srpskom: cena i demo uživo",
     description:
-      "Javlja se kad vi ne možete: prima porudžbine, zakazuje termine i odgovara na pitanja. Probajte ga uživo na sajtu. Izrada od 490€, mesečno od 119€.",
+      "AI recepcioner koji se javlja na telefon: prima porudžbine i zakazuje termine na srpskom. Pozovite ga odmah na sajtu. Izrada od 490€, mesečno od 119€.",
   },
   aiIntegrations: {
     title: "AI automatizacija",

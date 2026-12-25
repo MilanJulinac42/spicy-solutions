@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { niches } from "@/data/niches";
 import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { siteConfig } from "@/lib/constants";
@@ -62,9 +63,11 @@ export function Footer() {
               <li><Link href="/usluge/enterprise" className={linkCls}>{t("ServicesOverview.enterprise.title")}</Link></li>
               <li><Link href="/usluge/chatbot" className={linkCls}>{t("ServicesOverview.chatbot.title")}</Link></li>
               <li><Link href="/usluge/aiIntegrations" className={linkCls}>{t("ServicesOverview.aiIntegrations.title")}</Link></li>
-              <li className="pt-2"><Link href="/za/restorani" className={linkCls}>Za restorane i picerije</Link></li>
-              <li><Link href="/za/skole-jezika" className={linkCls}>Za škole jezika</Link></li>
-              <li><Link href="/za/saloni" className={linkCls}>Za salone i frizere</Link></li>
+              {niches.map((n, i) => (
+                <li key={n.slug} className={i === 0 ? "pt-2" : undefined}>
+                  <Link href={`/za/${n.slug}`} className={linkCls}>{n.name}</Link>
+                </li>
+              ))}
             </ul>
           </nav>
 

@@ -308,7 +308,7 @@
         "f5": "Cene i zbir računa program po vašem cenovniku, asistent ih ne procenjuje"
       },
       "detail": {
-        "extendedDescription": "Prima porudžbine, zakazuje termine i odgovara na pitanja, na srpskom. Ne morate da mi verujete na reč: pozovite ga odmah, iz pregledača.",
+        "extendedDescription": "AI recepcioner koji se javlja na telefon na srpskom: prima porudžbine, zakazuje termine i odgovara na pitanja. Ne morate da mi verujete na reč: pozovite ga odmah, iz pregledača.",
         "examplesTitle": "Kome najviše koristi",
         "examples": {
           "e1": {
@@ -316,8 +316,8 @@
             "description": "U petak uveče telefon zvoni, a svi su zauzeti. Asistent primi porudžbinu, ponovi je kupcu i pošalje je lokalu."
           },
           "e2": {
-            "title": "Saloni i ordinacije",
-            "description": "Radite sa klijentom i ne možete da se javite. Asistent kaže cenu, ponudi slobodan termin i upiše ga."
+            "title": "Ordinacije i saloni",
+            "description": "Radite sa pacijentom ili klijentom i ne možete da se javite. Asistent kaže cenu, ponudi slobodan termin i upiše ga."
           },
           "e3": {
             "title": "Servisi i majstori",
@@ -345,6 +345,22 @@
           "q4": {
             "question": "Koliko traje dok ne proradi?",
             "answer": "Dve do četiri nedelje od potpisa i podataka koje pošaljete. Prvo podesim asistenta po vašim cenama i pravilima, pa vaši ljudi zovu i pokušavaju da ga zbune. Zatim ide probni mesec sa pravim pozivima."
+          },
+          "q5": {
+            "question": "Da li AI javljanje na telefon postoji u Srbiji i radi li na srpskom?",
+            "answer": "Da. Asistent razume i govori srpski, a možete da ga pozovete odmah na ovoj stranici, bez prijave. Radi na novom broju ili tako što preusmerite pozive sa broja koji već imate."
+          },
+          "q6": {
+            "question": "Da li su AI recepcioner, glasovni agent i AI call centar isto?",
+            "answer": "U osnovi jesu: program koji vodi telefonski razgovor umesto čoveka. Recepcioner je uobičajen naziv za malu firmu, gde se javlja i zakazuje, a call centar podrazumeva mnogo istovremenih poziva i više timova. Ja radim asistente za male i srednje firme."
+          },
+          "q7": {
+            "question": "Po čemu se razlikuje od gotovog servisa sa pretplatom?",
+            "answer": "Gotov servis je jeftiniji i brže se pokreće ako vam treba samo javljanje i zakazivanje. Asistent po meri ima smisla kad treba da primi porudžbinu po vašem meniju, tačno sabere račun, prati vaša pravila ili upiše podatke u program koji već koristite. To povezivanje ima posebnu cenu."
+          },
+          "q8": {
+            "question": "Da li može da prebaci poziv na mene?",
+            "answer": "Ne prebacuje poziv uživo. Kad ne može da reši ili kupac traži čoveka, uzme ime, broj i razlog poziva i pošalje vam, pa ga pozovete kad stignete."
           }
         },
         "ctaText": "Besplatan probni asistent"

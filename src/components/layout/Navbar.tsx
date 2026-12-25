@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { niches } from "@/data/niches";
 import { usePathname } from "next/navigation";
 import {
   Menu,
@@ -142,27 +143,16 @@ export function Navbar() {
                                 >
                                   {t("Services.viewAll")}
                                 </Link>
-                                <Link
-                                  href="/za/restorani"
-                                  onClick={() => setServicesOpen(false)}
-                                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-foreground-muted hover:bg-surface-tertiary hover:text-foreground transition-colors"
-                                >
-                                  Za restorane i picerije
-                                </Link>
-                                <Link
-                                  href="/za/skole-jezika"
-                                  onClick={() => setServicesOpen(false)}
-                                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-foreground-muted hover:bg-surface-tertiary hover:text-foreground transition-colors"
-                                >
-                                  Za škole jezika
-                                </Link>
-                                <Link
-                                  href="/za/saloni"
-                                  onClick={() => setServicesOpen(false)}
-                                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-foreground-muted hover:bg-surface-tertiary hover:text-foreground transition-colors"
-                                >
-                                  Za salone i frizere
-                                </Link>
+                                {niches.map((n) => (
+                                  <Link
+                                    key={n.slug}
+                                    href={`/za/${n.slug}`}
+                                    onClick={() => setServicesOpen(false)}
+                                    className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm text-foreground-muted hover:bg-surface-tertiary hover:text-foreground transition-colors"
+                                  >
+                                    {n.name}
+                                  </Link>
+                                ))}
                               </div>
                             </div>
                           </motion.div>
