@@ -7,7 +7,7 @@ const HomeAbout = dynamic(() => import("@/components/sections/HomeAbout").then(m
 const HomeServices = dynamic(() => import("@/components/sections/HomeServices").then(m => ({ default: m.HomeServices })), { ssr: true });
 const WorkPreview = dynamic(() => import("@/components/sections/WorkPreview").then(m => ({ default: m.WorkPreview })), { ssr: true });
 const HomeFaq = dynamic(() => import("@/components/sections/HomeFaq").then(m => ({ default: m.HomeFaq })), { ssr: true });
-const CTABanner = dynamic(() => import("@/components/sections/CTABanner").then(m => ({ default: m.CTABanner })), { ssr: true });
+const HomeClosing = dynamic(() => import("@/components/sections/HomeClosing").then(m => ({ default: m.HomeClosing })), { ssr: true });
 
 // The home page sells one thing, the phone assistant: hear it, what it costs,
 // how it goes, who is behind it. Everything else Solvera
@@ -22,7 +22,7 @@ export default function HomePage() {
       <HomeServices />
       <WorkPreview />
       <HomeFaq />
-      <CTABanner variant="voice" />
+      <HomeClosing />
     </>
   );
 }

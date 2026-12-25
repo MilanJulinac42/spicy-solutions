@@ -1052,8 +1052,7 @@
     "dismissAria": "Zatvori banner"
   },
   "HomeFaq": {
-    "title": "Pitanja koja klijenti najčešće postavljaju",
-    "subtitle": "Ono što vlasnike lokala i firmi obično zanima pre nego što uključe asistenta.",
+    "title": "Pitajte sve.",
     "items": {
       "robot": {
         "question": "Da li zvuči kao robot?",
@@ -1076,7 +1075,8 @@
         "answer": "Ugovor uvek. U njemu jasno piše šta se radi, do kada, po kojoj ceni, kakva je garancija i šta obuhvata Partner paket. Račun za avans na početku, konačan račun po isporuci. Bez sitnih slova."
       }
     },
-    "cta": "Imate drugo pitanje? Pišite mi"
+    "cta": "Imate drugo pitanje? Pišite mi",
+    "accent": "I ono nezgodno."
   },
   "Footer": {
     "description": "AI telefonski asistent koji se javlja umesto vas. Radim i sajtove, poslovne sisteme i Ordellu, AI prodavca u porukama.",
@@ -1329,110 +1329,69 @@
   },
   "Home": {
     "services": {
-      "eyebrow": "Ostale usluge",
-      "title": "Radim i ovo,",
-      "accent": "kad vam zatreba.",
-      "subtitle": "Sajt, program po kom radi firma ili asistent na sajtu. Može uz telefonskog asistenta, a može i samo to.",
+      "title": "Nije sve u telefonu.",
+      "accent": "Ima još na meniju.",
+      "subtitle": "Može uz telefonskog asistenta, a može i samo za sebe.",
       "from": "od",
-      "upkeep": "+ Partner paket",
-      "more": "Saznajte više",
       "items": {
         "websites": {
-          "tag": "Web",
-          "title": "Sajtovi i web aplikacije",
-          "lead": "Sajt koji izgleda ozbiljno, brzo se otvara na telefonu i spreman je za Google pretragu.",
-          "bullets": [
-            "Prezentacioni sajt za firmu",
-            "Online prodavnica",
-            "Web aplikacija sa korisničkim nalozima"
-          ],
-          "price": "350€",
-          "upkeep": "od 49€ mesečno"
+          "title": "Sajtovi i prodavnice",
+          "lead": "Brz, uredan i napravljen da vas ljudi nađu i jave se"
         },
         "enterprise": {
-          "tag": "Firma",
           "title": "Poslovni sistemi",
-          "lead": "Program po kom radi vaša firma — umesto Excel tabela, papira i poruka razbacanih po telefonu.",
-          "bullets": [
-            "Evidencije, zakazivanja i interni alati",
-            "Pregledne table sa podacima",
-            "Onlajn platforme i portali za klijente"
-          ],
-          "price": "1.500€",
-          "upkeep": "od 149€ mesečno"
+          "lead": "Umesto Excel tabela, papira i poruka po telefonu"
         },
-        "ai": {
-          "tag": "AI",
-          "title": "Asistent na sajtu i automatizacija",
-          "lead": "Asistent koji na vašem sajtu odgovara na pitanja i uzima kontakt, i automatizacija posla koji se ponavlja.",
-          "bullets": [
-            "Asistent na sajtu — od 450€",
-            "Automatizacija mejlova i dokumenata — od 1.200€"
-          ],
-          "price": "450€",
-          "upkeep": "od 39€ mesečno"
+        "chatbot": {
+          "title": "Asistent na sajtu",
+          "lead": "Odgovara posetiocima i kad vi spavate, pa vam pošalje kontakt"
+        },
+        "aiIntegrations": {
+          "title": "Automatizacija",
+          "lead": "Mejlovi i dokumenti se sami razvrstaju i prepišu"
         }
       },
-      "pricesLink": "Svi paketi i cene"
+      "pricesLink": "Ceo cenovnik"
     },
     "steps": {
-      "eyebrow": "Kako izgleda saradnja",
       "title": "Od vašeg cenovnika",
       "accent": "do prvog primljenog poziva.",
       "items": {
         "s1": {
-          "title": "Čujete probnog asistenta",
-          "body": "Pošaljete ime firme i čime se bavite. Za 48h čujete asistenta podešenog za vas, pre bilo kakve uplate."
+          "when": "za 48 sati",
+          "title": "Čujete ga pre nego što platite",
+          "body": "Pošaljete ime firme i čime se bavite. Dobijete probnog asistenta podešenog za vas. Ako vam se ne svidi, tu se rastajemo."
         },
         "s2": {
-          "title": "Podešavanje i proba",
-          "body": "Pošaljete cenovnik i pravila, ja podesim asistenta i povežem broj. Onda ga vi i vaši ljudi zovete i pokušavate da ga zbunite."
+          "when": "2 do 4 nedelje",
+          "title": "Podesim ga, pa pokušajte da ga zbunite",
+          "body": "Unesem vaš cenovnik i pravila i povežem broj. Onda vi i vaši ljudi zovete, menjate porudžbinu usred rečenice i pitate gluposti. Što više sad, to manje posle."
         },
         "s3": {
-          "title": "Probni mesec",
-          "body": "Asistent prima prave pozive, a ja ga popravljam prema njima. Posle toga odlučite da li nastavljate."
+          "when": "mesec dana",
+          "title": "Prima prave pozive",
+          "body": "Asistent radi, a ja ga popravljam prema onome što kupci stvarno pričaju. Posle toga odlučite da li ostaje."
         }
       },
       "more": "Detaljno o procesu"
     },
     "about": {
-      "eyebrow": "Ko stoji iza Solvere",
-      "title": "Radite direktno sa mnom.",
-      "accent": "Od prvog poziva do isporuke.",
-      "body": "Ja sam Milan, inženjer iz Novog Sada. Solveru vodim sam — pa onaj ko vas sasluša je isti onaj ko pravi vaš projekat i ko se javlja kad nešto zatreba.",
+      "title": "Na telefon se javlja asistent.",
+      "accent": "Vama se javljam ja.",
+      "p1": "Zovem se Milan, inženjer sam iz Novog Sada i Solveru vodim sam. Ko vas sasluša, taj i pravi, i taj popravlja kad nešto zapne.",
+      "p2": "Nema prodavca koji obeća, pa programera koji se čudi. Pre početka dobijete ugovor u kome piše šta radim, do kada i za koliko.",
+      "p3": "Pišite kad hoćete, odgovaram u roku od 24 sata. Lično, ne asistent.",
+      "sign": "Milan",
+      "caption": "Milan Julinac, Novi Sad",
       "photoAlt": "Milan Julinac, osnivač Solvere",
-      "name": "Milan Julinac",
-      "role": "Osnivač i inženjer",
-      "more": "Više o meni",
-      "points": {
-        "contract": {
-          "title": "Ugovor, uvek",
-          "body": "Šta se radi, do kada i po kojoj ceni — napisano pre početka."
-        },
-        "support": {
-          "title": "Podrška i posle isporuke",
-          "body": "30 dana besplatnih ispravki, pa Partner paket po fiksnoj mesečnoj ceni."
-        },
-        "reply": {
-          "title": "Odgovor u roku od 24h",
-          "body": "Uvek znate dokle se stiglo, bez jurenja."
-        },
-        "trial": {
-          "title": "Probate pre plaćanja",
-          "body": "Probnog asistenta ili sajt dobijate za 48h, pre bilo kakve uplate."
-        }
-      }
+      "more": "Više o meni"
     },
     "work": {
-      "eyebrow": "Radovi",
       "title": "Urađeno",
-      "accent": "i pušteno u rad.",
-      "subtitle": "Ne slike iz prezentacije — kliknite i pogledajte uživo.",
-      "live": "Pogledaj uživo",
+      "accent": "i radi.",
+      "subtitle": "Kliknite i pogledajte uživo.",
+      "live": "Pogledajte uživo",
       "all": "Svi radovi"
-    },
-    "faq": {
-      "eyebrow": "Pitanja"
     },
     "cta": {
       "title": "Pogledajte svoj novi sajt",
@@ -1445,6 +1404,14 @@
       "title": "Čujte asistenta za svoj posao",
       "accent": "pre nego što platite.",
       "subtitle": "Pošaljite ime firme i čime se bavite. Za 48h dobijate probnog asistenta podešenog za vas.",
+      "primary": "Besplatan probni asistent",
+      "whatsapp": "Pišite na WhatsApp"
+    },
+    "closing": {
+      "eyebrow": "Sledeći petak, 20:40",
+      "title": "Telefon će opet zvoniti.",
+      "accent": "Ko se javlja?",
+      "subtitle": "Pošaljite ime firme i čime se bavite. Za 48 sati čujete asistenta podešenog za vas, pre bilo kakve uplate.",
       "primary": "Besplatan probni asistent",
       "whatsapp": "Pišite na WhatsApp"
     }

@@ -1,106 +1,42 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileSignature, Headphones, LifeBuoy, MessageSquareReply } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-const POINTS = [
-  { key: "contract", icon: FileSignature },
-  { key: "support", icon: LifeBuoy },
-  { key: "reply", icon: MessageSquareReply },
-  { key: "trial", icon: Headphones },
-] as const;
-
-/**
- * The site sells "you work directly with me", so the person has to be on the
- * home page — the old trust section was four icon cards and no face.
- */
+/** A letter, not a feature grid: the site sells "you work directly with me", so it should sound like me. */
 export function HomeAbout() {
   const t = useTranslations("Home.about");
 
   return (
-    <section className="py-24 md:py-32">
+    <section className="border-t border-border-default py-20 md:py-28">
       <Container>
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
-          <motion.figure
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            className="relative mx-auto w-full max-w-md"
-          >
-            <div className="rounded-[2rem] p-[2px]" style={{ background: "var(--metal-champagne)" }}>
-              <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-surface-secondary aspect-[4/5]">
-                <Image
-                  src="/team/milan.jpg"
-                  alt={t("photoAlt")}
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 440px"
-                  className="object-cover object-top"
-                  style={{ filter: "contrast(1.05) brightness(0.95)" }}
-                />
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-                <figcaption className="absolute bottom-5 left-6">
-                  <span className="block text-lg font-semibold text-white">{t("name")}</span>
-                  <span className="block text-sm text-white/70">{t("role")}</span>
-                </figcaption>
-              </div>
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,25rem)_1fr] lg:gap-24">
+          <figure className="mx-auto w-full max-w-[21rem] -rotate-2 rounded-[3px] bg-[#F3E8D5] p-3 pb-0 shadow-2xl shadow-black/50 lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden">
+              <Image
+                src="/team/milan.jpg"
+                alt={t("photoAlt")}
+                fill
+                sizes="(max-width: 1024px) 80vw, 400px"
+                className="object-cover object-top"
+                style={{ filter: "sepia(0.28) contrast(1.04)" }}
+              />
             </div>
-          </motion.figure>
+            <figcaption className="py-4 text-center font-mono text-[13px] text-[#2B221C]">{t("caption")}</figcaption>
+          </figure>
 
           <div>
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeInUp}
-            >
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">
-                {t("eyebrow")}
-              </p>
-              <h2 className="text-3xl md:text-4xl lg:text-[2.9rem] font-semibold leading-[1.1] text-foreground text-balance">
-                {t("title")}{" "}
-                <em className="accent-serif text-metal">{t("accent")}</em>
-              </h2>
-              <p className="mt-6 text-base md:text-lg leading-relaxed text-foreground-muted text-pretty max-w-xl">
-                {t("body")}
-              </p>
-            </motion.div>
-
-            <motion.ul
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7"
-            >
-              {POINTS.map(({ key, icon: Icon }) => (
-                <motion.li key={key} variants={fadeInUp} className="flex gap-4">
-                  <span className="medallion h-10 w-10 shrink-0 rounded-xl flex items-center justify-center">
-                    <Icon className="h-[18px] w-[18px]" />
-                  </span>
-                  <span>
-                    <span className="block text-[15px] font-semibold text-foreground">
-                      {t(`points.${key}.title`)}
-                    </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-foreground-muted">
-                      {t(`points.${key}.body`)}
-                    </span>
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-
-            <Link
-              href="/o-solveri"
-              className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary hover:text-foreground transition-colors"
-            >
+            <h2 className="text-3xl font-semibold leading-[1.1] text-foreground md:text-5xl">
+              {t("title")} <em className="accent-serif block text-[#F0785C]">{t("accent")}</em>
+            </h2>
+            <div className="mt-7 max-w-xl space-y-5 text-[17px] leading-relaxed text-foreground-secondary md:text-lg">
+              {(["p1", "p2", "p3"] as const).map((k) => <p key={k}>{t(k)}</p>)}
+            </div>
+            <p className="accent-serif mt-8 text-4xl text-foreground">{t("sign")}</p>
+            <Link href="/o-solveri" className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]">
               {t("more")}
-              <ArrowRight className="h-4 w-4 text-spicy-300 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

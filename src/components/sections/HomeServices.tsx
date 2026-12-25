@@ -1,109 +1,54 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Globe, LayoutDashboard, Sparkles } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { useTranslations } from "next-intl";
+import { priceFrom } from "@/data/pricing";
 
-// The rest of the offer. The phone assistant leads the page and has its own
-// sections above, so it is not repeated here.
-const SERVICES = [
-  { key: "websites", href: "/usluge/websites", icon: Globe },
-  { key: "enterprise", href: "/usluge/enterprise", icon: LayoutDashboard },
-  { key: "ai", href: "/usluge", icon: Sparkles },
+const ITEMS = [
+  { key: "websites", href: "/usluge/websites" },
+  { key: "enterprise", href: "/usluge/enterprise" },
+  { key: "chatbot", href: "/usluge/chatbot" },
+  { key: "aiIntegrations", href: "/usluge/aiIntegrations" },
 ] as const;
 
+/**
+ * The rest of the offer, set like a restaurant menu on paper. The phone
+ * assistant has its own sections above and is not repeated here. This is also
+ * the page's one light band, so the dark doesn't run from top to bottom.
+ */
 export function HomeServices() {
   const t = useTranslations("Home.services");
 
   return (
-    <section id="usluge" className="py-24 md:py-32 border-t border-border-default">
-      <Container>
-        <SectionHeading
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          accent={t("accent")}
-          subtitle={t("subtitle")}
-          centered={false}
-        />
+    <section id="usluge" className="scroll-mt-20 bg-[#F3E8D5] py-20 text-[#2B221C] md:py-28">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <h2 className="text-center text-3xl font-semibold leading-[1.1] md:text-5xl">
+          {t("title")} <em className="accent-serif block text-[#B5311C]">{t("accent")}</em>
+        </h2>
+        <p className="mx-auto mt-5 max-w-lg text-center text-[17px] leading-relaxed text-[#5E5047]">{t("subtitle")}</p>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5"
-        >
-          {SERVICES.map(({ key, href, icon: Icon }) => {
-            const bullets = t.raw(`items.${key}.bullets`) as string[];
-            return (
-              <motion.div key={key} variants={fadeInUp}>
-                <Link
-                  href={href}
-                  className="card-matte group relative flex h-full flex-col rounded-3xl p-7 lg:p-8 transition-colors hover:border-[#3C3A38]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="medallion h-12 w-12 rounded-2xl flex items-center justify-center">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="rounded-full border border-border-default px-3 py-1 text-xs font-medium text-foreground-secondary">
-                      {t(`items.${key}.tag`)}
-                    </span>
-                  </div>
+        <ul className="mt-12 md:mt-16">
+          {ITEMS.map(({ key, href }) => (
+            <li key={key}>
+              <Link href={href} className="group block rounded-xl py-5 md:px-5 md:hover:bg-[#EADBC2]">
+                <span className="flex items-baseline gap-3">
+                  <span className="text-xl font-semibold group-hover:text-[#B5311C] md:text-2xl">{t(`items.${key}.title`)}</span>
+                  <span aria-hidden="true" className="min-w-4 flex-1 border-b-2 border-dotted border-[#2B221C]/35" />
+                  <span className="shrink-0 text-lg font-semibold tabular-nums md:text-2xl">
+                    <span className="text-sm font-normal text-[#5E5047]">{t("from")} </span>
+                    {priceFrom[key].replace("€", " €")}
+                  </span>
+                </span>
+                <span className="accent-serif mt-1 block max-w-xl text-xl leading-snug text-[#5E5047]">{t(`items.${key}.lead`)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-                  <h3 className="mt-8 text-xl lg:text-[1.35rem] font-semibold text-foreground">
-                    {t(`items.${key}.title`)}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-foreground-muted text-pretty">
-                    {t(`items.${key}.lead`)}
-                  </p>
-
-                  <ul className="mt-6 space-y-2.5">
-                    {bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5 text-sm text-foreground-secondary">
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-spicy-300" />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto pt-8">
-                    <div className="hairline-metal mb-6" />
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <p className="text-xs text-foreground-muted">{t("from")}</p>
-                        <p className="text-3xl font-semibold text-metal leading-none mt-1">
-                          {t(`items.${key}.price`)}
-                        </p>
-                        <p className="mt-2 text-xs text-foreground-muted">
-                          {t("upkeep")} {t(`items.${key}.upkeep`)}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground-secondary transition-colors group-hover:text-spicy-200">
-                        {t("more")}
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/cene"
-            className="btn-matte group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-          >
+        <p className="mt-8 text-center">
+          <Link href="/cene" className="text-[15px] font-semibold underline decoration-[#B5311C] decoration-2 underline-offset-4 hover:text-[#B5311C]">
             {t("pricesLink")}
-            <ArrowRight className="h-4 w-4 text-spicy-300 transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </div>
-      </Container>
+        </p>
+      </div>
     </section>
   );
 }

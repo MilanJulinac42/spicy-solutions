@@ -4,29 +4,38 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ChevronDown, MessageCircleQuestion } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
 const items = ["robot", "mistake", "number", "timeline", "contract"];
 
 export function HomeFaq() {
   const t = useTranslations("HomeFaq");
-  const tHome = useTranslations("Home.faq");
   const [open, setOpen] = useState<string | null>("robot");
 
   return (
     <section className="py-24 md:py-32 border-t border-border-default">
       <Container>
-        <SectionHeading eyebrow={tHome("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="text-3xl font-semibold leading-[1.1] text-foreground md:text-5xl">
+            {t("title")} <em className="accent-serif block text-[#F0785C]">{t("accent")}</em>
+          </h2>
+          <Link
+            href="/kontakt"
+            className="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]"
+          >
+            {t("cta")}
+          </Link>
+        </div>
 
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="max-w-3xl mx-auto divide-y divide-border-default border-y border-border-default"
+          className="divide-y divide-border-default border-y border-border-default"
         >
           {items.map((key) => {
             const isOpen = open === key;
@@ -46,7 +55,7 @@ export function HomeFaq() {
                     {t(`items.${key}.question`)}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-spicy-300 shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-[#F0785C] shrink-0 transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -71,22 +80,7 @@ export function HomeFaq() {
             );
           })}
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4 }}
-          className="mt-10 flex justify-center"
-        >
-          <Link
-            href="/kontakt"
-            className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary hover:text-foreground transition-colors"
-          >
-            <MessageCircleQuestion className="w-4 h-4 text-spicy-300" />
-            {t("cta")}
-          </Link>
-        </motion.div>
+        </div>
       </Container>
     </section>
   );
