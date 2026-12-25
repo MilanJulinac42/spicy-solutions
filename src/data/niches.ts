@@ -27,7 +27,7 @@ export const niches: Niche[] = [
     name: "Restorani i picerije",
     metaTitle: "AI telefonski asistent za restorane i picerije",
     metaDescription:
-      "Prima telefonske porudžbine na srpskom kad je gužva: po vašem meniju, sa tačnim zbirom. Poručite probnu picu uživo na sajtu. Izrada 990€.",
+      "Prima telefonske porudžbine na srpskom kad je gužva: po vašem meniju, sa tačnim zbirom. Poručite probnu picu uživo na sajtu. Izrada od 490€.",
     eyebrow: "Za restorane i picerije",
     title: "Kad je gužva i niko ne stiže do telefona,",
     accent: "asistent prima porudžbine.",
@@ -39,7 +39,7 @@ export const niches: Niche[] = [
       { title: "Čovek samo za telefon", body: "U špicu vam treba neko ko se samo javlja, a ostatak dana nema šta da radi." },
     ],
     solutions: [
-      { title: "Asistent na telefonu", body: "Upiše stavke, napomene, adresu i broj, ponovi sve kupcu i zaključi tek kad on potvrdi. Reklamacije zabeleži da ih pozove vaš kolega.", price: "990€", href: "/usluge/voice" },
+      { title: "Asistent na telefonu", body: "Upiše stavke, napomene, adresu i broj, ponovi sve kupcu i zaključi tek kad on potvrdi. Reklamacije zabeleži da ih pozove vaš kolega.", price: "od 490€", href: "/usluge/voice" },
       { title: "Sajt sa menijem", body: "Meni koji se lako čita sa telefona, radno vreme, lokacija i poručivanje.", price: "od 850€", href: "/usluge/websites" },
       { title: "Povezivanje sa kasom", body: "Porudžbina ide pravo u program koji već koristite. Pre ponude proverim da li program to dozvoljava.", price: "po dogovoru", href: "/kontakt?service=voice" },
     ],
@@ -101,7 +101,7 @@ export const niches: Niche[] = [
     ],
     solutions: [
       { title: "Sajt sa online zakazivanjem", body: "Usluge, cene i slobodni termini — mušterija sama izabere i zakaže, i danju i noću.", price: "od 850€", href: "/usluge/websites" },
-      { title: "Asistent na telefonu", body: "Javlja se u ime salona, kaže cenu i zakaže termin. Kad ne može da reši, zabeleži ko je zvao da mu se javite.", price: "990€", href: "/usluge/voice" },
+      { title: "Asistent na telefonu", body: "Javlja se u ime salona, kaže cenu i zakaže termin. Kad ne može da reši, zabeleži ko je zvao da mu se javite.", price: "od 490€", href: "/usluge/voice" },
       { title: "Asistent na sajtu", body: "Odgovara na pitanja o uslugama i cenama i uzima kontakt kad vi ne stižete.", price: "od 450€", href: "/usluge/chatbot" },
     ],
     proof: {

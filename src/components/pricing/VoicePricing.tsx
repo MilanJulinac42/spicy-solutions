@@ -10,12 +10,12 @@ export function VoicePricing({ bare = false }: { bare?: boolean }) {
         <div className="card-matte rounded-3xl p-7">
           <h3 className="text-lg font-semibold text-foreground">Izrada, jednokratno</h3>
           <p className="mt-5 text-4xl font-semibold leading-none text-metal">{voiceSetup.total}</p>
-          <p className="mt-3 text-sm text-foreground-muted">Cena je ista za jedan lokal i za više njih.</p>
+          <p className="mt-3 text-sm text-foreground-muted">{voiceSetup.note}</p>
           <div className="hairline-metal my-6" />
           <ul className="space-y-4">
             {voiceSetup.parts.map((p) => (
-              <li key={p.when} className="text-sm leading-relaxed text-foreground-secondary">
-                <span className="font-semibold text-foreground">{p.price} {p.when}.</span> {p.what}
+              <li key={p.title} className="text-sm leading-relaxed text-foreground-secondary">
+                <span className="font-semibold text-foreground">{p.title}</span> {p.what}
               </li>
             ))}
           </ul>

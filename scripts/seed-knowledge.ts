@@ -9,12 +9,12 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-async function getEmbedding(text: string): Promise<number[]> {
+async function getEmbeddings(texts: string[]): Promise<number[][]> {
   const response = await openai.embeddings.create({
     model: "text-embedding-3-small",
-    input: text.replace(/\n/g, " ").trim(),
+    input: texts.map((t) => t.replace(/\n/g, " ").trim()),
   });
-  return response.data[0].embedding;
+  return response.data.map((d) => d.embedding);
 }
 
 type Chunk = {
@@ -110,7 +110,7 @@ const SR_CHUNKS: Chunk[] = [
   // --- CENE ---
   {
     content:
-      "Cene Solvera usluga: Sajtovi — paket Start 350 EUR (do 5 stranica, gotovo za 7 dana), paket Biznis 850 EUR (do 10 stranica, online zakazivanje ili porudžbina, 14 dana), prodavnica ili web aplikacija od 1.500 EUR. Poslovni sistemi od 1.500 EUR. AI asistent na sajtu od 450 EUR. AI asistent na telefonu 990 EUR jednokratno: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. AI automatizacija od 1.200 EUR. Partner paket (mesečna briga posle isporuke): sajt 49 EUR, AI asistent na sajtu 39 EUR, AI asistent na telefonu 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno, AI automatizacija 49 EUR, poslovni sistem od 149 EUR mesečno. Pre bilo kakve uplate: besplatan probni sajt za 48h. Sve cene u eurima, bez PDV. Sve cene su na solveradev.rs/cene.",
+      "Cene Solvera usluga: Sajtovi — paket Start 350 EUR (do 5 stranica, gotovo za 7 dana), paket Biznis 850 EUR (do 10 stranica, online zakazivanje ili porudžbina, 14 dana), prodavnica ili web aplikacija od 1.500 EUR. Poslovni sistemi od 1.500 EUR. AI asistent na sajtu od 450 EUR. AI asistent na telefonu 490 EUR jednokratno za jedan lokal, plaća se pre početka i probni mesec je uključen. Za više lokala 990 EUR: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. AI automatizacija od 1.200 EUR. Partner paket (mesečna briga posle isporuke): sajt 49 EUR, AI asistent na sajtu 39 EUR, AI asistent na telefonu 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno, AI automatizacija 49 EUR, poslovni sistem od 149 EUR mesečno. Pre bilo kakve uplate: besplatan probni sajt za 48h. Sve cene u eurima, bez PDV. Sve cene su na solveradev.rs/cene.",
     locale: "sr",
     category: "pricing",
   },
@@ -156,7 +156,7 @@ const SR_CHUNKS: Chunk[] = [
   },
   {
     content:
-      "Česta pitanja — AI Voice: Da li zvuči kao robot? Ne — glas je prirodan, sa pauzama i naglaskom kao kod čoveka. Šta ako ne razume klijenta? Zamoli da ponovi, a ako ni tada ne ide, uzme ime i broj i zabeleži o čemu se radi, da klijenta pozove kolega. Koliko košta? Izrada 990 EUR jednokratno: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. Mesečno: 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. Koliko traje dok ne proradi? Dve do četiri nedelje — dogovor šta priča, povezivanje sa kalendarom i brojem, pa probni razgovori i doterivanje.",
+      "Česta pitanja — AI Voice: Da li zvuči kao robot? Ne — glas je prirodan, sa pauzama i naglaskom kao kod čoveka. Šta ako ne razume klijenta? Zamoli da ponovi, a ako ni tada ne ide, uzme ime i broj i zabeleži o čemu se radi, da klijenta pozove kolega. Koliko košta? Izrada 490 EUR jednokratno za jedan lokal, plaća se pre početka i probni mesec je uključen. Za više lokala 990 EUR: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. Mesečno: 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. Koliko traje dok ne proradi? Dve do četiri nedelje — dogovor šta priča, povezivanje sa kalendarom i brojem, pa probni razgovori i doterivanje.",
     locale: "sr",
     category: "faq",
   },
@@ -200,7 +200,7 @@ const SR_CHUNKS: Chunk[] = [
   },
   {
     content:
-      "Detaljne cene AI Voice usluga: Izrada 990 EUR jednokratno: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. Cena je ista za jedan lokal i za više njih. Mesečno: 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. Povezivanje sa kasom ili drugim programom ima posebnu cenu. Radi na novom broju ili preusmeravanjem poziva sa postojećeg. Puštanje u rad traje dve do četiri nedelje.",
+      "Detaljne cene AI Voice usluga: Izrada 490 EUR jednokratno za jedan lokal, plaća se pre početka i probni mesec je uključen. Za više lokala 990 EUR: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. Mesečno: 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. Povezivanje sa kasom ili drugim programom ima posebnu cenu. Radi na novom broju ili preusmeravanjem poziva sa postojećeg. Puštanje u rad traje dve do četiri nedelje.",
     locale: "sr",
     category: "pricing",
   },
@@ -655,7 +655,7 @@ const SR_CHUNKS: Chunk[] = [
   // --- ŠTA NUDIMO (sažetak za quick reference) ---
   {
     content:
-      "Šta Solvera nudi: 1) SAJTOVI — paket Start 350€ (7 dana), Biznis 850€, prodavnica ili aplikacija od 1.500€. 2) POSLOVNI SISTEMI — evidencije, zakazivanja, pregledne table, onlajn platforme, od 1.500€. 3) AI ASISTENT NA SAJTU — obučen na vašim podacima, 24/7, uzima kontakt, od 450€. 4) AI ASISTENT NA TELEFONU — javlja se umesto vas, srpski glas, prima porudžbine i zakazuje termine, izrada 990€, mesečno od 119€. 5) AI AUTOMATIZACIJA — obrada dokumenata, razvrstavanje mejlova, sažeci, od 1.200€. Uz sve: Partner paket posle isporuke i besplatan probni sajt za 48h pre uplate. Solvera NE radi Zapier-tip opšte workflow automatizacije.",
+      "Šta Solvera nudi: 1) SAJTOVI — paket Start 350€ (7 dana), Biznis 850€, prodavnica ili aplikacija od 1.500€. 2) POSLOVNI SISTEMI — evidencije, zakazivanja, pregledne table, onlajn platforme, od 1.500€. 3) AI ASISTENT NA SAJTU — obučen na vašim podacima, 24/7, uzima kontakt, od 450€. 4) AI ASISTENT NA TELEFONU — javlja se umesto vas, srpski glas, prima porudžbine i zakazuje termine, izrada 490€ za jedan lokal ili 990€ za više lokala, mesečno od 119€. 5) AI AUTOMATIZACIJA — obrada dokumenata, razvrstavanje mejlova, sažeci, od 1.200€. Uz sve: Partner paket posle isporuke i besplatan probni sajt za 48h pre uplate. Solvera NE radi Zapier-tip opšte workflow automatizacije.",
     locale: "sr",
     category: "services",
   },
@@ -678,56 +678,45 @@ const SR_CHUNKS: Chunk[] = [
 /** This script seeds our own knowledge base, never a client's. */
 const TENANT = "solvera";
 
+/**
+ * New chunks go in before the old ones come out, so the live assistants never
+ * answer from an empty table — and a failure leaves the old copy in place.
+ */
 async function seed() {
-  console.log("Connected to Supabase");
+  // Solvera's rows only: this table also holds clients' knowledge bases.
+  const { data: old, error: readError } = await supabase
+    .from("knowledge_chunks")
+    .select("id")
+    .eq("tenant_id", TENANT);
+  if (readError) throw new Error(`Reading old chunks: ${readError.message}`);
 
-  // Clear Solvera's chunks only. Before there was one client this deleted
-  // every row, which now would wipe a paying client's knowledge base on a
-  // routine reseed of our own copy.
+  console.log(`Embedding ${SR_CHUNKS.length} chunks...`);
+  const embeddings = await getEmbeddings(SR_CHUNKS.map((c) => c.content));
+  const rows = SR_CHUNKS.map((chunk, i) => ({
+    tenant_id: TENANT,
+    ...chunk,
+    embedding: JSON.stringify(embeddings[i]),
+  }));
+
+  // One insert is one transaction: all rows or none.
+  const { error: insertError } = await supabase.from("knowledge_chunks").insert(rows);
+  if (insertError) throw new Error(`Inserting: ${insertError.message}`);
+
   const { error: deleteError } = await supabase
     .from("knowledge_chunks")
     .delete()
-    .eq("tenant_id", TENANT);
-
-  if (deleteError) {
-    console.error("Failed to clear existing data:", deleteError.message);
-    console.log("Make sure you ran the SQL setup first (see scripts/setup-db.ts)");
-    return;
-  }
-  console.log("Cleared existing knowledge chunks");
-
-  const allChunks = [...SR_CHUNKS];
-  console.log(`Seeding ${allChunks.length} chunks...`);
-
-  for (let i = 0; i < allChunks.length; i++) {
-    const chunk = allChunks[i];
-    console.log(
-      `  [${i + 1}/${allChunks.length}] ${chunk.locale}/${chunk.category}: ${chunk.content.slice(0, 60)}...`
-    );
-
-    const embedding = await getEmbedding(chunk.content);
-
-    const { error } = await supabase.from("knowledge_chunks").insert({
-      tenant_id: TENANT,
-      content: chunk.content,
-      locale: chunk.locale,
-      category: chunk.category,
-      embedding: JSON.stringify(embedding),
-    });
-
-    if (error) {
-      console.error(`  ERROR: ${error.message}`);
-    }
-
-    // Small delay to avoid rate limiting
-    await new Promise((r) => setTimeout(r, 200));
-  }
+    .eq("tenant_id", TENANT)
+    .in("id", old.map((r) => r.id));
+  if (deleteError) throw new Error(`Removing old chunks (old and new are both in now): ${deleteError.message}`);
 
   const { count } = await supabase
     .from("knowledge_chunks")
     .select("*", { count: "exact", head: true })
     .eq("tenant_id", TENANT);
-  console.log(`\nDone! ${count} chunks for ${TENANT}.`);
+  console.log(`Done. Replaced ${old.length} chunks, ${count} now for ${TENANT}.`);
 }
 
-seed().catch(console.error);
+seed().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

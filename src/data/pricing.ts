@@ -130,10 +130,11 @@ export const partnerIncludes = [
 
 /** Phone assistant: the one product priced as setup + a choice of two monthly plans. */
 export const voiceSetup = {
-  total: "990€",
+  total: "490€",
+  note: "Za jedan lokal, sa uključenim probnim mesecom.",
   parts: [
-    { price: "490€", when: "pre početka rada", what: "Podešavanje asistenta, povezivanje telefona, interna proba i probni mesec u jednom lokalu." },
-    { price: "500€", when: "posle probnog meseca", what: "Samo ako nastavljate: dorade prema pravim pozivima i uključivanje ostalih lokala." },
+    { title: "Jedan lokal: 490€ pre početka rada.", what: "Podešavanje asistenta, povezivanje telefona, interna proba i probni mesec. Ako nastavite, za izradu ne doplaćujete." },
+    { title: "Više lokala: 990€.", what: "490€ pre početka, za probu u jednom lokalu. Još 500€ samo ako nastavljate, kad uključujem i ostale." },
   ],
 };
 export const voicePlans = [
@@ -153,8 +154,8 @@ export const voicePlans = [
   },
 ];
 
-/** Numbers behind the payback calculator. */
-export const VOICE_SETUP_EUR = 990;
+/** Numbers behind the payback calculator, for a single venue. */
+export const VOICE_SETUP_EUR = 490;
 export const VOICE_MONTHLY_EUR = 249;
 
 /** Short strings used in cards and prompts. */
@@ -162,6 +163,6 @@ export const priceFrom = {
   websites: "350€",
   enterprise: "1.500€",
   chatbot: "450€",
-  voice: "990€",
+  voice: "490€",
   aiIntegrations: "1.200€",
 } as const;

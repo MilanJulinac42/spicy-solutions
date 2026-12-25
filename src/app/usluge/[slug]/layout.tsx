@@ -10,7 +10,7 @@ const META: Record<string, { title: string; description: string }> = {
   voice: {
     title: "AI telefonski asistent na srpskom",
     description:
-      "Javlja se kad vi ne možete: prima porudžbine, zakazuje termine i odgovara na pitanja. Probajte ga uživo na sajtu. Izrada 990€, mesečno od 119€.",
+      "Javlja se kad vi ne možete: prima porudžbine, zakazuje termine i odgovara na pitanja. Probajte ga uživo na sajtu. Izrada od 490€, mesečno od 119€.",
   },
   aiIntegrations: {
     title: "AI automatizacija",

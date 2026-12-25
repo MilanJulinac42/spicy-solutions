@@ -89,7 +89,7 @@
     "voice": {
       "title": "AI telefonski asistent",
       "description": "Kupci zovu kad ste u gužvi ili kad ne radite. Asistent se javi na srpskom, primi porudžbinu, zakaže termin ili zabeleži ko treba da bude pozvan. Nijedan poziv ne ostaje bez odgovora.",
-      "price": "Izrada 990€ · mesečno od 119€"
+      "price": "Izrada od 490€ · mesečno od 119€"
     },
     "aiIntegrations": {
       "title": "AI automatizacija",
@@ -353,7 +353,7 @@
           },
           "q3": {
             "question": "Koliko košta?",
-            "answer": "Izrada je 990 evra: 490 pre početka, a 500 tek ako nastavite posle probnog meseca. Mesečno birate: 249 evra sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 evra po minutu), ili 119 evra, a potrošnju plaćate direktno preko svojih naloga."
+            "answer": "Izrada za jedan lokal je 490 evra, plaća se pre početka i probni mesec je uključen. Za više lokala je 990 evra: 490 pre početka, a 500 tek ako nastavite posle probnog meseca. Mesečno birate: 249 evra sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 evra po minutu), ili 119 evra, a potrošnju plaćate direktno preko svojih naloga."
           },
           "q4": {
             "question": "Koliko traje dok ne proradi?",
@@ -1380,7 +1380,7 @@
           "lead": "Asistent koji na srpskom odgovara na pitanja i zakazuje termine, i automatizacija posla koji se ponavlja.",
           "bullets": [
             "Asistent na sajtu — od 450€",
-            "Asistent koji se javlja na telefon — 990€",
+            "Asistent koji se javlja na telefon — od 490€",
             "Automatizacija mejlova i dokumenata — od 1.200€"
           ],
           "price": "450€",
@@ -1603,7 +1603,7 @@
     "value": "Prosečna vrednost jednog klijenta",
     "monthly": "Mesečno odlazi kod konkurencije",
     "yearly": "Godišnje",
-    "payback": "Asistent na telefonu za 990€ se isplati za",
+    "payback": "Asistent na telefonu za 490€ se isplati za",
     "months": "meseci",
     "month": "mesec",
     "cta": "Probni asistent za vaš posao",
