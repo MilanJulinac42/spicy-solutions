@@ -28,9 +28,9 @@
     "ctaButton": "Besplatan probni sajt"
   },
   "Hero": {
-    "eyebrow": "Petak, 20:40. Zvoni treći put.",
-    "title": "Telefon zvoni, a ruke su vam u testu.",
-    "titleHighlight": "Neka se javi asistent.",
+    "eyebrow": "AI telefonski asistent na srpskom",
+    "title": "Svaki poziv zaslužuje odgovor.",
+    "titleHighlight": "Kad ste zauzeti, javi se asistent.",
     "subtitle": "Primi porudžbinu na srpskom, sabere je po vašem cenovniku i pošalje vam je gotovu. Ume i da zakaže termin. Poslušajte kako to zvuči, pa ga pozovite sami.",
     "cta": "Pozovite asistenta",
     "ctaExample": "Poslušajte primer",
@@ -1425,9 +1425,9 @@
       "whatsapp": "Pišite na WhatsApp"
     },
     "closing": {
-      "eyebrow": "Sledeći petak, 20:40",
-      "title": "Telefon će opet zvoniti.",
-      "accent": "Ko se javlja?",
+      "eyebrow": "Bez obaveze",
+      "title": "Čujte asistenta za svoj posao",
+      "accent": "pre nego što platite.",
       "subtitle": "Pošaljite ime firme i čime se bavite. Za 48 sati čujete asistenta podešenog za vas, pre bilo kakve uplate.",
       "primary": "Besplatan probni asistent",
       "whatsapp": "Pišite na WhatsApp"

@@ -101,7 +101,7 @@ export const niches: Niche[] = [
     metaDescription:
       "Dok ste na terenu, asistent se javi na srpskom, zapiše kvar, adresu i broj i dogovori termin. Za auto-servise, klime, vodoinstalatere i električare.",
     eyebrow: "Za servise i majstore",
-    title: "Ruke su vam u poslu, telefon zvoni.",
+    title: "Vi radite svoj posao.",
     accent: "Asistent zapiše sledeći.",
     subtitle:
       "Javi se na srpskom u ime vaše firme, pita šta je u kvaru, zapiše adresu i broj i dogovori termin. Vi dobijete uredan spisak umesto propuštenih poziva.",
