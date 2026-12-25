@@ -60,8 +60,11 @@ export function MissedCallsCalculator() {
   const monthly = missed * WEEKS_PER_MONTH * (rate / 100) * value;
   const net = monthly - VOICE_MONTHLY;
   const payback = net > 0 ? VOICE_SETUP / net : null;
+  const n = payback === null ? 0 : Math.ceil(payback);
+  // Serbian: 2 meseca, 5 meseci, 12 meseci, 22 meseca
+  const few = n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14);
   const paybackLabel =
-    payback === null ? "—" : payback < 1 ? `< 1 ${t("month")}` : `${Math.ceil(payback)} ${t("months")}`;
+    payback === null ? "—" : payback < 1 ? `< 1 ${t("month")}` : `${n} ${t(few ? "monthsFew" : "months")}`;
 
   return (
     <section className="py-24 md:py-32 border-t border-border-default">

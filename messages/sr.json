@@ -1490,7 +1490,7 @@
     "systemProofBody": "Kursevi i vežbe koje škola sama pravi, nalozi polaznika, zakazivanje časova sa Zoom-om i plaćanje karticom — od prvog dana do puštanja u rad za tri nedelje.",
     "systemProofCta": "Pogledajte studiju slučaja",
     "voice": "AI telefonski asistent",
-    "voiceSub": "Izrada u dva dela i dve mesečne opcije. Asistent je isti, razlika je samo ko plaća potrošnju."
+    "voiceSub": "Izradu plaćate jednom, a mesečno birate jednu od dve opcije. Asistent je isti, razlika je samo ko plaća potrošnju."
   },
   "Trial": {
     "eyebrow": "Besplatno · Plaćate tek kad vam se svidi",
@@ -1604,6 +1604,7 @@
     "monthly": "Mesečno odlazi kod konkurencije",
     "yearly": "Godišnje",
     "payback": "Asistent na telefonu za 490€ se isplati za",
+    "monthsFew": "meseca",
     "months": "meseci",
     "month": "mesec",
     "cta": "Probni asistent za vaš posao",
