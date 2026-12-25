@@ -1,15 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Phone, PhoneOff } from "lucide-react";
+import { Loader2, Phone, PhoneOff, Play, Square } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { emptyOrder, farewell, mayHangUp, NOT_YET, runTool, total, type Order } from "@/lib/forno/order";
+import { emptyOrder, farewell, mayHangUp, NOT_YET, runTool, type Order } from "@/lib/forno/order";
+import { EXAMPLE, EXAMPLE_AUDIO, EXAMPLE_ORDER, EXAMPLE_SECONDS } from "@/lib/forno/example";
 import { Speaker } from "@/lib/forno/speaker";
+import { OrderReceipt } from "./OrderReceipt";
 import { toLatin } from "@/lib/forno/words";
 
 /**
- * Ordering demo: the visitor calls a made-up pizzeria and watches the order
- * ticket fill in while they talk. The browser talks to OpenAI over WebRTC; the
+ * Ordering demo: the visitor calls a made-up pizzeria and watches the receipt
+ * print while they talk — or first plays a recorded example of the same call. The browser talks to OpenAI over WebRTC; the
  * order itself is kept by lib/forno/order, never by the model.
  */
 
@@ -21,14 +23,16 @@ const TRY = ["Dve kapričoze, jedna bez pečuraka", "Imate li nešto ljuto?", "P
 /** Lets a button elsewhere on the page start the call within the same click. */
 export const START_EVENT = "solvera:start-voice-demo";
 
-type State = "idle" | "connecting" | "live" | "ended";
+/** Same, for the recorded example. */
+export const EXAMPLE_EVENT = "solvera:play-voice-example";
+
+type State = "idle" | "example" | "connecting" | "live" | "ended";
 type Turn = { id: string; who: "customer" | "ai"; text: string };
 type RealtimeEvent = {
   type?: string; response_id?: string; delta?: string; transcript?: string; item_id?: string; error?: { message?: string };
   response?: { id?: string; status?: string; output?: { type?: string; name?: string; call_id?: string; arguments?: string }[] };
 };
 
-const din = (n: number) => `${n.toLocaleString("sr-Latn-RS")} din`;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export function FornoDemo() {
@@ -36,7 +40,8 @@ export function FornoDemo() {
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(0);
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [order, setOrder] = useState<Order>(emptyOrder);
+  const [order, setOrder] = useState<Order>(EXAMPLE_ORDER);
+  const [stampTime, setStampTime] = useState("petak, 20:40");
 
   // Kept in refs because events arrive faster than React renders.
   const orderRef = useRef<Order>(order);
@@ -45,6 +50,7 @@ export function FornoDemo() {
   const dc = useRef<RTCDataChannel | null>(null);
   const mic = useRef<MediaStream | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const example = useRef<HTMLAudioElement | null>(null);
   const speaker = useRef<Speaker | null>(null);
   const speaking = useRef(false);
   const listening = useRef(false); // the customer is mid-sentence
@@ -159,11 +165,39 @@ export function FornoDemo() {
     else if (calls.some((c) => c.name !== "sacekaj")) send({ type: "response.create" });
   }
 
+  function playExample() {
+    const a = example.current;
+    if (!a) return;
+    setError(""); setTurns([]); setOrder(emptyOrder()); setSeconds(0);
+    setStampTime("petak, 20:40");
+    setState("example");
+    a.currentTime = 0;
+    a.play().catch(() => { setState("idle"); setOrder(EXAMPLE_ORDER); setError("Zvuk nije mogao da se pusti. Probajte ponovo."); });
+    trackEvent("voice_example_play", { demo: "forno" });
+  }
+  function stopExample() {
+    example.current?.pause();
+    setState("idle");
+    setTurns([]);
+    setOrder(EXAMPLE_ORDER);
+  }
+  /** Prints the receipt and the captions in step with the recording. */
+  function onExampleTime(now: number) {
+    if (state !== "example") return;
+    const said = EXAMPLE.filter((x) => x.at <= now);
+    setSeconds(Math.floor(now));
+    if (said.length === turns.length) return;
+    setTurns(said.map((x) => ({ id: String(x.at), who: x.who, text: x.text })));
+    setOrder(said.at(-1)?.order ?? emptyOrder());
+  }
+
   const start = useCallback(async () => {
     cleanUp();
+    example.current?.pause();
     const mine = call.current;
     orderRef.current = emptyOrder();
     setOrder(orderRef.current); setTurns([]); setError(""); setSeconds(0);
+    setStampTime(new Date().toLocaleString("sr-Latn-RS", { weekday: "long", hour: "2-digit", minute: "2-digit" }));
     setState("connecting");
     trackEvent("voice_demo_start", { channel: "ai_voice", demo: "forno" });
     try {
@@ -228,90 +262,93 @@ export function FornoDemo() {
     window.addEventListener(START_EVENT, onStart);
     return () => window.removeEventListener(START_EVENT, onStart);
   }, [busy, start]);
+  useEffect(() => {
+    const onPlay = () => { if (!busy) playExample(); };
+    window.addEventListener(EXAMPLE_EVENT, onPlay);
+    return () => window.removeEventListener(EXAMPLE_EVENT, onPlay);
+  }, [busy]);
 
-  const status = order.status === "confirmed" ? `Potvrđena, br. ${order.number}` : order.status === "callback" ? "Pozvati kupca" : order.lines.length ? "U toku" : "Čeka poziv";
+  const title =
+    state === "live" ? `Picerija Forno · ${clock(seconds)}`
+    : state === "connecting" ? "Povezujem…"
+    : state === "ended" ? "Poziv je završen"
+    : state === "example" ? `Primer poziva · ${clock(seconds)}`
+    : "Pozovite piceriju Forno";
 
   return (
-    <div className="p-6 md:p-7">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h3 className="text-lg font-semibold text-foreground" aria-live="polite">
-            {state === "live" ? `Picerija Forno · ${clock(seconds)}` : state === "connecting" ? "Povezujem…" : state === "ended" ? "Poziv je završen" : "Pozovite piceriju Forno"}
-          </h3>
-          <p className="mt-1 text-sm text-foreground-muted">
-            {state === "live" ? "Pričajte normalno, kao telefonom." : "Poručite picu i gledajte kako se porudžbina upisuje."}
-          </p>
+    <div className="grid gap-x-5 gap-y-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,15.5rem)] sm:grid-rows-[auto_1fr] md:p-6">
+      <div className="min-w-0">
+        <h3 className="text-lg font-semibold text-foreground" aria-live="polite">{title}</h3>
+        <p className="mt-1 text-sm text-foreground-muted">
+          {state === "live" ? "Pričajte normalno, kao telefonom." : state === "example" ? "Pratite račun dok kupac priča." : "Pričajte, a račun se štampa."}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {busy ? (
+            <button
+              onClick={() => hangUp("user")}
+              className="inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-400 transition-colors hover:bg-red-500/20"
+            >
+              {state === "connecting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <PhoneOff className="h-4 w-4" />}
+              Prekini
+            </button>
+          ) : (
+            <>
+              <button onClick={start} className="btn-tomato inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">
+                <Phone className="h-4 w-4" />
+                {state === "ended" ? "Pozovite ponovo" : "Pozovite"}
+              </button>
+              <button onClick={state === "example" ? stopExample : playExample} className="btn-matte inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">
+                {state === "example" ? <Square className="h-3.5 w-3.5" /> : <Play className="h-4 w-4" />}
+                {state === "example" ? "Zaustavi" : "Primer"}
+              </button>
+            </>
+          )}
         </div>
-        {busy ? (
-          <button
-            onClick={() => hangUp("user")}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-red-500/40 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-400 transition-colors hover:bg-red-500/20"
-          >
-            {state === "connecting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <PhoneOff className="h-4 w-4" />}
-            Prekini
-          </button>
-        ) : (
-          <button onClick={start} className="btn-metal inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">
-            <Phone className="h-4 w-4" />
-            {state === "ended" ? "Ponovo" : "Pozovi"}
-          </button>
-        )}
+
+        {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</p>}
+
       </div>
 
-      {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</p>}
-
-      <div ref={list} className="mt-5 h-44 overflow-y-auto rounded-2xl bg-surface-secondary p-4 text-sm leading-relaxed">
-        {turns.length === 0 ? (
-          <div className="text-foreground-muted">
-            <p>Možete da kažete:</p>
-            <ul className="mt-2 space-y-1.5 text-foreground-secondary">
-              {TRY.map((x) => <li key={x}>„{x}“</li>)}
-            </ul>
-          </div>
-        ) : (
-          <div className="space-y-2.5">
-            {turns.map((x) => (
-              <p key={x.id} className={x.who === "ai" ? "text-foreground" : "text-spicy-200"}>
-                <span className="mr-1.5 text-foreground-muted">{x.who === "ai" ? "Asistent:" : "Vi:"}</span>
-                {x.text || "…"}
-              </p>
-            ))}
-          </div>
-        )}
+      {/* Right under the buttons on a phone, so the printing is on screen during the call. */}
+      <div className="sm:col-start-2 sm:row-span-2 sm:row-start-1">
+        <OrderReceipt order={order} stampTime={stampTime} waiting="Čekam porudžbinu…" />
       </div>
 
-      <section aria-label="Porudžbina" className="mt-4 rounded-2xl border border-border-default p-4">
-        <div className="flex items-baseline justify-between gap-3">
-          <h4 className="text-sm font-semibold text-foreground">Porudžbina</h4>
-          <span className={`text-xs ${order.status === "confirmed" ? "font-semibold text-emerald-400" : "text-foreground-muted"}`}>{status}</span>
+      <div className="min-w-0">
+        <div ref={list} className="h-44 sm:h-52 overflow-y-auto rounded-2xl bg-black/25 p-4 text-sm leading-relaxed">
+          {turns.length === 0 ? (
+            <div className="text-foreground-muted">
+              <p>Možete da kažete:</p>
+              <ul className="mt-2 space-y-1.5 text-foreground-secondary">
+                {TRY.map((x) => <li key={x}>„{x}“</li>)}
+              </ul>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {turns.map((x) => (
+                <p key={x.id} className={x.who === "ai" ? "text-foreground" : "text-spicy-200"}>
+                  <span className="mr-1.5 text-foreground-muted">{x.who === "ai" ? "Asistent:" : state === "example" ? "Kupac:" : "Vi:"}</span>
+                  {x.text || "…"}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
-        {order.status === "callback" && <p className="mt-2 text-sm text-foreground-secondary">Razlog: {order.reason}</p>}
-        {order.lines.length > 0 ? (
-          <ul className="mt-3 space-y-2 text-sm">
-            {order.lines.map((l) => (
-              <li key={l.id + l.note} className="flex justify-between gap-3 text-foreground">
-                <span>{l.qty}× {l.name}{l.note && <span className="block text-xs text-spicy-300">{l.note}</span>}</span>
-                <span className="shrink-0 tabular-nums">{din(l.price * l.qty)}</span>
-              </li>
-            ))}
-            <li className="flex justify-between border-t border-border-default pt-2 font-semibold text-foreground">
-              <span>Ukupno</span><span className="tabular-nums">{din(total(order))}</span>
-            </li>
-          </ul>
-        ) : (
-          order.status !== "callback" && <p className="mt-2 text-sm text-foreground-muted">Stavke se pojavljuju ovde dok pričate.</p>
-        )}
-        {(order.address || order.name || order.phone) && (
-          <p className="mt-3 border-t border-border-default pt-3 text-sm text-foreground-secondary">
-            {[[order.name, order.phone].filter(Boolean).join(", "), [order.address, order.addressDetails].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}
-          </p>
-        )}
-      </section>
 
-      <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
-        Forno je izmišljen i porudžbina se nigde ne šalje, pa slobodno recite izmišljeno ime, adresu i broj. Poziv traje najviše {MAX_SECONDS / 60} minuta.
-      </p>
+        <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
+          Forno je izmišljen i porudžbina se nigde ne šalje, pa slobodno recite izmišljeno ime, adresu i broj. Poziv traje najviše {MAX_SECONDS / 60} minuta. Primer traje {EXAMPLE_SECONDS} sekundi, oba glasa su veštačka.
+        </p>
+      </div>
+
       <audio ref={audio} autoPlay />
+      <audio
+        ref={example}
+        src={EXAMPLE_AUDIO}
+        preload="none"
+        onTimeUpdate={(e) => onExampleTime(e.currentTarget.currentTime)}
+        onEnded={() => setState((s) => (s === "example" ? "ended" : s))}
+      />
     </div>
   );
 }

@@ -3,38 +3,46 @@
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Check, Phone } from "lucide-react";
-import { START_EVENT } from "@/components/voice/FornoDemo";
+import { ArrowRight, Phone, Play } from "lucide-react";
+import { EXAMPLE_EVENT, START_EVENT } from "@/components/voice/FornoDemo";
 import { VoiceDemos } from "@/components/voice/VoiceDemos";
 import { trackEvent } from "@/lib/analytics";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** Both start inside the click itself, so the browser allows the mic and the sound. */
+function openDemo(event: string, label: string) {
+  trackEvent("cta_click", { cta_location: "hero", cta_label: label, destination: "#demo" });
+  document.getElementById("demo")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  window.dispatchEvent(new Event(event));
+}
+
+/** A Friday evening in a pizzeria: the phone rings, hands are in the dough, the receipt prints anyway. */
 export function Hero() {
   const t = useTranslations("Hero");
 
   return (
     <section className="relative overflow-hidden">
-      {/* Soft metallic light from the top-right — the only atmosphere. */}
+      {/* Warm light from the oven side of the room. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(900px 520px at 78% 18%, rgba(214,186,140,0.10), transparent 60%), radial-gradient(700px 420px at 10% 90%, rgba(255,255,255,0.03), transparent 60%)",
+            "radial-gradient(760px 560px at 82% 62%, rgba(198,58,33,0.17), transparent 65%), radial-gradient(620px 420px at 64% 20%, rgba(232,164,88,0.09), transparent 62%)",
         }}
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 md:pt-40 md:pb-16">
-        <div className="grid lg:grid-cols-[1fr_1.05fr] gap-14 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-[1fr_1.15fr] gap-14 lg:gap-12 items-center">
           <div className="text-center lg:text-left">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease }}
-              className="inline-flex items-center gap-2 rounded-full border border-border-default bg-surface-secondary/80 px-3.5 py-1.5 text-xs font-medium text-foreground-secondary"
+              className="inline-flex items-center gap-3 font-mono text-sm text-foreground-secondary"
             >
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--metal-champagne)" }} />
+              <Phone aria-hidden="true" className="phone-ring h-5 w-5 text-[#F0785C]" />
               {t("eyebrow")}
             </motion.p>
 
@@ -42,10 +50,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease, delay: 0.05 }}
-              className="mt-7 text-[2.6rem] leading-[1.05] sm:text-5xl xl:text-6xl font-semibold text-foreground text-balance"
+              className="mt-7 text-[2.6rem] leading-[1.05] sm:text-5xl xl:text-[3.4rem] font-semibold text-foreground text-balance"
             >
               {t("title")}{" "}
-              <em className="accent-serif text-metal-sheen block mt-1 text-[1.08em]">
+              <em className="accent-serif block mt-1 text-[1.08em] text-[#F0785C]">
                 {t("titleHighlight")}
               </em>
             </motion.h1>
@@ -65,47 +73,38 @@ export function Hero() {
               transition={{ duration: 0.8, ease, delay: 0.25 }}
               className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3"
             >
-              {/* Starts the call within the click, so the browser allows mic and sound. */}
               <button
-                onClick={() => {
-                  trackEvent("cta_click", { cta_location: "hero", cta_label: "voice_demo", destination: "#demo" });
-                  document.getElementById("demo")?.scrollIntoView({ behavior: "smooth", block: "center" });
-                  window.dispatchEvent(new Event(START_EVENT));
-                }}
-                className="btn-metal w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
+                onClick={() => openDemo(START_EVENT, "voice_demo")}
+                className="btn-tomato w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
               >
                 <Phone className="w-4 h-4" />
                 {t("cta")}
               </button>
-              <Link
-                href="/probni-sajt?usluga=asistent"
-                onClick={() =>
-                  trackEvent("cta_click", {
-                    cta_location: "hero",
-                    cta_label: "trial_voice",
-                    destination: "/probni-sajt?usluga=asistent",
-                  })
-                }
-                className="btn-matte group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
+              <button
+                onClick={() => openDemo(EXAMPLE_EVENT, "voice_example")}
+                className="btn-matte w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
               >
-                {t("ctaTrial")}
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+                <Play className="w-4 h-4" />
+                {t("ctaExample")}
+              </button>
             </motion.div>
 
-            <motion.ul
+            <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="mt-10 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-3"
+              className="mt-8 text-sm text-foreground-muted"
             >
-              {(["price", "trial", "direct"] as const).map((k) => (
-                <li key={k} className="inline-flex items-center gap-2 text-sm text-foreground-secondary">
-                  <Check className="w-4 h-4 text-spicy-300" />
-                  {t(`facts.${k}`)}
-                </li>
-              ))}
-            </motion.ul>
+              {t("note")}{" "}
+              <Link
+                href="/probni-sajt?usluga=asistent"
+                onClick={() => trackEvent("cta_click", { cta_location: "hero", cta_label: "trial_voice", destination: "/probni-sajt?usluga=asistent" })}
+                className="group inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]"
+              >
+                {t("ctaTrial")}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </motion.p>
           </div>
 
           <motion.div

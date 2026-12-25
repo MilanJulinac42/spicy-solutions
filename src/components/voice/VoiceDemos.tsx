@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FornoDemo, START_EVENT } from "./FornoDemo";
+import { EXAMPLE_EVENT, FornoDemo, START_EVENT } from "./FornoDemo";
 import { VoiceDemo } from "./VoiceDemo";
 
 const TABS = [
@@ -13,15 +13,16 @@ const TABS = [
 export function VoiceDemos() {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("forno");
 
-  // The hero button always means the ordering demo, whichever tab is open.
+  // The hero buttons always mean the ordering demo, whichever tab is open.
   useEffect(() => {
     if (tab === "forno") return;
-    const back = () => {
+    const back = (e: Event) => {
       setTab("forno");
-      setTimeout(() => window.dispatchEvent(new Event(START_EVENT)), 50);
+      setTimeout(() => window.dispatchEvent(new Event(e.type)), 50);
     };
-    window.addEventListener(START_EVENT, back);
-    return () => window.removeEventListener(START_EVENT, back);
+    const events = [START_EVENT, EXAMPLE_EVENT];
+    events.forEach((x) => window.addEventListener(x, back));
+    return () => events.forEach((x) => window.removeEventListener(x, back));
   }, [tab]);
 
   return (

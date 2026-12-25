@@ -28,17 +28,14 @@
     "ctaButton": "Besplatan probni sajt"
   },
   "Hero": {
-    "eyebrow": "AI telefonski asistent na srpskom",
-    "title": "Telefon zvoni, a vi ne stižete.",
-    "titleHighlight": "Asistent se javlja umesto vas.",
-    "subtitle": "Prima porudžbine, zakazuje termine i odgovara na pitanja, po vašim cenama i pravilima. Pozovite ga odmah i poručite probnu picu.",
+    "eyebrow": "Petak, 20:40. Zvoni treći put.",
+    "title": "Telefon zvoni, a ruke su vam u testu.",
+    "titleHighlight": "Neka se javi asistent.",
+    "subtitle": "Primi porudžbinu na srpskom, sabere je po vašem cenovniku i pošalje vam je gotovu. Ume i da zakaže termin. Poslušajte kako to zvuči, pa ga pozovite sami.",
     "cta": "Pozovite asistenta",
-    "ctaTrial": "Besplatan probni asistent",
-    "facts": {
-      "price": "Izrada 490€ za jedan lokal",
-      "trial": "Probni mesec uključen",
-      "direct": "Radite direktno sa mnom"
-    }
+    "ctaExample": "Poslušajte primer",
+    "note": "Hoćete da čujete kako bi se javljao kod vas?",
+    "ctaTrial": "Besplatan probni asistent"
   },
   "ProblemSection": {
     "title": "Zašto vas IT projekti frustriraju?",

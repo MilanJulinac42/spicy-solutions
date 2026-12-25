@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import { Hero } from "@/components/sections/Hero";
-import { VoicePricing } from "@/components/pricing/VoicePricing";
+import { PriceReceipt } from "@/components/pricing/PriceReceipt";
 
 const HomeSteps = dynamic(() => import("@/components/sections/HomeSteps").then(m => ({ default: m.HomeSteps })), { ssr: true });
 const HomeAbout = dynamic(() => import("@/components/sections/HomeAbout").then(m => ({ default: m.HomeAbout })), { ssr: true });
@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <VoicePricing />
+      <PriceReceipt />
       <HomeSteps />
       <HomeAbout />
       <HomeServices />

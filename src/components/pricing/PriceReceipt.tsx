@@ -1,0 +1,108 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { voicePlans, voiceSetup } from "@/data/pricing";
+
+const eur = (price: string) => price.replace("€", " €");
+
+function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <p className={`flex items-baseline justify-between gap-3 ${strong ? "font-bold" : ""}`}>
+      <span>{label}</span>
+      <span aria-hidden="true" className="mb-1 min-w-4 flex-1 self-end border-b border-dotted border-[#2B221C]/40" />
+      <span className="shrink-0 tabular-nums">{value}</span>
+    </p>
+  );
+}
+
+/** The home page's price list: one bill, the way an owner would get it, with the first month added up. */
+export function PriceReceipt() {
+  const [plan, setPlan] = useState(voicePlans[0]);
+  const ours = plan.id === "sve-ukljuceno";
+  const first = ours ? `${parseInt(voiceSetup.total) + parseInt(plan.price)} €` : `${eur(voiceSetup.total)} + potrošnja`;
+
+  return (
+    <section id="cene" className="scroll-mt-20 border-t border-border-default py-20 md:py-28">
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,27rem)] lg:gap-20">
+          <div>
+            <h2 className="max-w-xl text-3xl font-semibold leading-[1.1] text-foreground md:text-5xl">
+              Koliko košta? <em className="accent-serif block text-[#F0785C]">Evo celog računa.</em>
+            </h2>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground-muted md:text-lg">
+              Izradu platite jednom. Za mesečno birate da li ja vodim sve i dobijate jedan račun, ili nalozi budu na vašoj firmi i potrošnju plaćate direktno.
+            </p>
+
+            <fieldset className="mt-8">
+              <legend className="mb-3 text-sm font-semibold text-foreground">Ko vodi naloge?</legend>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                {voicePlans.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    aria-pressed={p.id === plan.id}
+                    onClick={() => setPlan(p)}
+                    className={`rounded-2xl border px-5 py-4 text-left transition-colors ${p.id === plan.id ? "border-[#F0785C] bg-[#C63A21]/10" : "border-border-default hover:border-[#4A4A52]"}`}
+                  >
+                    <span className="block text-[15px] font-semibold text-foreground">{p.name}</span>
+                    <span className="mt-0.5 block text-sm text-foreground-muted">{eur(p.price)} mesečno</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <Link
+              href="/probni-sajt?usluga=asistent"
+              className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]"
+            >
+              Prvo čujte probnog asistenta, besplatno
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+
+          <div className="mx-auto w-full max-w-[27rem] lg:rotate-[1.2deg]">
+            <div className="printer-slot" aria-hidden="true" />
+            <div aria-live="polite" className="paper mx-3 -mt-1.5 px-5 pb-10 pt-8 text-[13px] leading-relaxed sm:px-7">
+              <p className="text-center text-[17px] font-bold tracking-[0.18em]">SOLVERA</p>
+              <p className="mt-1 text-center text-[11.5px] opacity-70">AI telefonski asistent, jedan lokal</p>
+
+              <div className="paper-rule my-5" />
+              <Row strong label="Izrada" value={eur(voiceSetup.total)} />
+              <ul className="mt-1.5 space-y-0.5 opacity-80">
+                <li>- podešavanje po vašem cenovniku</li>
+                <li>- povezivanje telefona</li>
+                <li>- proba sa vašim ljudima</li>
+                <li>- dorade tokom probnog meseca</li>
+              </ul>
+
+              <div className="paper-rule my-5" />
+              <div key={plan.id} className="print-line">
+                <Row strong label="Mesečno" value={eur(plan.price)} />
+                <ul className="mt-1.5 space-y-0.5 opacity-80">
+                  <li>- {ours ? "plaća se od prvog meseca, unapred" : "plaća se od drugog meseca"}</li>
+                  {(ours ? plan.includes.slice(0, 3) : plan.includes.slice(0, 2)).map((x) => <li key={x}>- {x[0].toLowerCase() + x.slice(1)}</li>)}
+                  <li>- nadzor, ispravke i do 2 sata izmena</li>
+                </ul>
+
+                <div className="paper-rule my-5" />
+                <p className="flex items-baseline justify-between gap-3 font-bold">
+                  <span>PRVI MESEC</span>
+                  <span className={`tabular-nums ${ours ? "text-[26px]" : "text-[17px]"}`}>{first}</span>
+                </p>
+                <Row label="Svaki sledeći" value={ours ? eur(plan.price) : `${eur(plan.price)} + potrošnja`} />
+              </div>
+
+              <div className="paper-rule my-5" />
+              <p className="text-[11.5px] opacity-80">
+                Više lokala: još 500 € posle probnog meseca, samo ako nastavljate. Povezivanje sa kasom ima posebnu cenu, koju znate pre početka. Cene su bez PDV-a.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

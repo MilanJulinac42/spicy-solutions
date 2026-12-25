@@ -36,7 +36,7 @@ const instrumentSerif = Instrument_Serif({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
   preload: true,
   adjustFontFallback: true,
