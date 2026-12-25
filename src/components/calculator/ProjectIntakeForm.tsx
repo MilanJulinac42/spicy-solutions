@@ -13,6 +13,7 @@ import {
   type ContactChannel,
 } from "@/lib/projectIntakeConfig";
 import { trackEvent } from "@/lib/analytics";
+import { visitSummary } from "@/lib/visit";
 
 interface FormData {
   service: ServiceType | null;
@@ -172,6 +173,7 @@ export function ProjectIntakeForm() {
             ? t(`${serviceBase}.scopeOptions.${data.scope}`)
             : "—",
           "Opis projekta": data.description,
+          "Put kroz sajt": visitSummary(),
           "Okvirni rok": data.timeline
             ? t(`${serviceBase}.timelineOptions.${data.timeline}`)
             : "—",

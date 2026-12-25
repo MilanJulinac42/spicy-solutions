@@ -6,7 +6,7 @@ import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWidgets } from "@/components/layout/FloatingWidgets";
-import { PageviewTracker } from "@/components/analytics/PageviewTracker";
+import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { CookieConsent } from "@/components/shared/CookieConsent";
 import { Suspense } from "react";
 import {
@@ -143,7 +143,7 @@ export default async function RootLayout({
                 agrees — declining must mean the script never loads. */}
             <CookieConsent />
             <Suspense fallback={null}>
-              <PageviewTracker />
+              <VisitTracker />
             </Suspense>
           </NextIntlClientProvider>
         </ThemeProvider>

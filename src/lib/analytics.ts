@@ -36,11 +36,3 @@ export function trackEvent(
   if (typeof window.gtag !== "function") return;
   window.gtag("event", name, params);
 }
-
-/** Manual pageview — GA4 already auto-tracks, but Next.js SPA navigations
- * sometimes need a nudge if the script loads after hydration. */
-export function trackPageview(url: string): void {
-  if (typeof window === "undefined") return;
-  if (typeof window.gtag !== "function") return;
-  window.gtag("config", GA_ID, { page_path: url });
-}

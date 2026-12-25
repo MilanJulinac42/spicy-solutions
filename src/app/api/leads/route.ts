@@ -33,12 +33,14 @@ function buildNeed(input: {
   phone?: string;
   industry?: string;
   preferredTime?: string;
+  visit?: unknown;
 }): string | null {
   const parts = [
     input.need?.trim(),
     input.phone && `Telefon: ${input.phone}`,
     input.industry && `Delatnost: ${input.industry}`,
     input.preferredTime && `Željeni termin: ${input.preferredTime}`,
+    typeof input.visit === "string" && input.visit && `Put kroz sajt: ${input.visit.slice(0, 600)}`,
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" | ") : null;
 }
@@ -62,6 +64,7 @@ export async function POST(req: NextRequest) {
       phone,
       industry,
       preferredTime,
+      visit,
       website, // honeypot — real users never fill this
     } = body;
 
@@ -78,7 +81,7 @@ export async function POST(req: NextRequest) {
       name: name || null,
       email,
       company: company || null,
-      need: buildNeed({ need, phone, industry, preferredTime }),
+      need: buildNeed({ need, phone, industry, preferredTime, visit }),
       locale: locale || "sr",
       source,
       conversation: conversation || null,

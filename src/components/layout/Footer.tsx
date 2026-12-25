@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { siteConfig } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 import { Logo } from "@/components/ui/Logo";
 
 const WHATSAPP_URL = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
@@ -72,19 +73,19 @@ export function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a href={`mailto:${siteConfig.email}`} className={`${linkCls} inline-flex items-center gap-2.5`}>
+                <a href={`mailto:${siteConfig.email}`} onClick={() => trackEvent("contact_click", { channel: "email", cta_location: "footer" })} className={`${linkCls} inline-flex items-center gap-2.5`}>
                   <Mail className="w-4 h-4 text-spicy-300 shrink-0" />
                   {siteConfig.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className={`${linkCls} inline-flex items-center gap-2.5`}>
+                <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", cta_location: "footer" })} className={`${linkCls} inline-flex items-center gap-2.5`}>
                   <Phone className="w-4 h-4 text-spicy-300 shrink-0" />
                   {siteConfig.phone}
                 </a>
               </li>
               <li>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-2.5`}>
+                <a href={WHATSAPP_URL} onClick={() => trackEvent("contact_click", { channel: "whatsapp", cta_location: "footer" })} target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-2.5`}>
                   <SiWhatsapp className="w-4 h-4 text-spicy-300 shrink-0" />
                   WhatsApp
                 </a>

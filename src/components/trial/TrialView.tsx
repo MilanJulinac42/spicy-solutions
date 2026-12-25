@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FORMSPREE_FORMS } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
+import { visitSummary } from "@/lib/visit";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { BUDGET, TIMING, WEEKLY_SLOTS, isSerious, type BudgetId, type TimingId, type TrialOutcome } from "@/data/trial";
 
@@ -151,7 +152,7 @@ export function TrialView() {
       const r = await fetch("/api/trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, usluga: serviceLabel, timing, budget }),
+        body: JSON.stringify({ ...fields, usluga: serviceLabel, timing, budget, visit: visitSummary() }),
       });
       if (r.ok) result = (await r.json()).outcome ?? result;
     } catch {
@@ -165,6 +166,7 @@ export function TrialView() {
     data.set("kada", TIMING.find((x) => x.id === timing)!.label);
     data.set("budzet", BUDGET.find((x) => x.id === budget)!.label);
     data.set("ishod", label);
+    data.set("Put kroz sajt", visitSummary());
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORMS.contact}`, {
         method: "POST",

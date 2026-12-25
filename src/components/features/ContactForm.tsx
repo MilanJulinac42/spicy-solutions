@@ -9,6 +9,7 @@ import { AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { trackEvent } from "@/lib/analytics";
+import { visitSummary } from "@/lib/visit";
 
 export function ContactForm() {
   const t = useTranslations("Contact.form");
@@ -23,6 +24,7 @@ export function ContactForm() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    formData.set("Put kroz sajt", visitSummary());
 
     try {
       const response = await fetch("https://formspree.io/f/mzdkekob", {

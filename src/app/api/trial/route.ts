@@ -125,6 +125,7 @@ export async function POST(req: NextRequest) {
   const link = clip(body.link, 300);
   const timing = clip(body.timing, 20);
   const budget = clip(body.budget, 20);
+  const visit = clip(body.visit, 600);
 
   if (!firma || !delatnost || !ime || !kontakt) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
@@ -150,7 +151,7 @@ export async function POST(req: NextRequest) {
         company: firma,
         industry: delatnost.slice(0, 100),
         preferred_time: timingLabel,
-        need: [`Probni sajt — ${usluga || "?"}`, `Kada: ${timingLabel}`, `Budžet: ${budgetLabel}`, link && `Link: ${link}`, `Delatnost: ${delatnost}`]
+        need: [`Probni sajt — ${usluga || "?"}`, `Kada: ${timingLabel}`, `Budžet: ${budgetLabel}`, link && `Link: ${link}`, `Delatnost: ${delatnost}`, visit && `Put kroz sajt: ${visit}`]
           .filter(Boolean)
           .join(" | "),
         locale: "sr",

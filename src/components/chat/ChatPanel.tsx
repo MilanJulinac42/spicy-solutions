@@ -12,6 +12,8 @@ import { X, Send, RotateCcw } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import { ChatMessage } from "./ChatMessage";
 import { TypingIndicator } from "./TypingIndicator";
+import { trackEvent } from "@/lib/analytics";
+import { visitSummary } from "@/lib/visit";
 
 type Message = {
   id: number;
@@ -236,6 +238,8 @@ export function ChatPanel({
     }
   }
 
+  const leadCounted = useRef(false);
+
   function saveLead(
     email: string,
     conversation: { role: string; content: string }[]
@@ -248,8 +252,16 @@ export function ChatPanel({
         locale,
         source: "chatbot",
         conversation,
+        visit: visitSummary(),
       }),
-    }).catch(console.error);
+    })
+      .then((r) => {
+        // Runs again on every later message in the same chat; count it once.
+        if (!r.ok || leadCounted.current) return;
+        leadCounted.current = true;
+        trackEvent("generate_lead", { form_id: "chatbot" });
+      })
+      .catch(console.error);
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {

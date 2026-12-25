@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { FORMSPREE_FORMS } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
+import { visitSummary } from "@/lib/visit";
 
 /**
  * Gated voice demo booking. Scheduling rather than publishing a number keeps
@@ -69,6 +70,7 @@ export function VoiceDemoBooking() {
     setStatus("sending");
     const form = e.currentTarget;
     const data = new FormData(form);
+    data.set("Put kroz sajt", visitSummary());
 
     const payload = {
       name: String(data.get("name") || ""),
@@ -79,6 +81,7 @@ export function VoiceDemoBooking() {
       need: String(data.get("note") || ""),
       website: String(data.get("website") || ""), // honeypot
       source: "voice_demo",
+      visit: visitSummary(),
       locale: "sr",
     };
 
@@ -102,6 +105,7 @@ export function VoiceDemoBooking() {
       setStatus("success");
       form.reset();
       setConsent(false);
+      trackEvent("generate_lead", { form_id: "voice_demo", service: "voice" });
       trackEvent("voice_demo_request", {
         channel: "ai_voice",
         industry: payload.industry || undefined,

@@ -107,9 +107,13 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-sm text-foreground-muted mb-1">{t("Contact.info.phoneLabel")}</p>
-                    <span className="text-foreground">
+                    <a
+                      href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                      onClick={() => trackEvent("contact_click", { channel: "phone", cta_location: "kontakt_page" })}
+                      className="text-foreground hover:text-spicy-400 transition-colors"
+                    >
                       {t("Contact.info.phone")}
-                    </span>
+                    </a>
                   </div>
                 </div>
 

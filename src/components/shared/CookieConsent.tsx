@@ -89,7 +89,7 @@ export function CookieConsent() {
           ));
           gtag('set', 'ads_data_redaction', true);
           gtag('js', new Date());
-          gtag('config', '${GA_ID}', { send_page_view: false, anonymize_ip: true });
+          gtag('config', '${GA_ID}', { anonymize_ip: true });
         `}
       </Script>
       <Script
