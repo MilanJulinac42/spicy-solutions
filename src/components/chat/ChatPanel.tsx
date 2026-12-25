@@ -13,7 +13,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { ChatMessage } from "./ChatMessage";
 import { TypingIndicator } from "./TypingIndicator";
 import { trackEvent } from "@/lib/analytics";
-import { visitSummary } from "@/lib/visit";
+import { findContact, mailLead, storeLead } from "@/lib/leads";
 
 type Message = {
   id: number;
@@ -203,23 +203,16 @@ export function ChatPanel({
         )
       );
 
-      // Check if bot asked for email — try to save lead from conversation
+      // An email or phone number anywhere in the visitor's messages is a lead
       const finalMessages = updatedMessages.map((m) => ({
         role: m.role,
         content: m.content,
       }));
 
-      // Look for email in user messages
-      const emailRegex = /[\w.-]+@[\w.-]+\.\w+/;
-      for (const msg of updatedMessages) {
-        if (msg.role === "user") {
-          const match = msg.content.match(emailRegex);
-          if (match) {
-            saveLead(match[0], finalMessages);
-            break;
-          }
-        }
-      }
+      const contact = findContact(
+        updatedMessages.filter((m) => m.role === "user").map((m) => m.content).join("\n")
+      );
+      if (contact) void saveLead(contact, finalMessages);
     } catch (error) {
       if ((error as Error).name === "AbortError") return;
       console.error("Chat error:", error);
@@ -238,30 +231,37 @@ export function ChatPanel({
     }
   }
 
-  const leadCounted = useRef(false);
+  const mailed = useRef("");
+  const counted = useRef(false);
 
-  function saveLead(
-    email: string,
+  async function saveLead(
+    contact: { email?: string; phone?: string },
     conversation: { role: string; content: string }[]
   ) {
-    fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        locale,
-        source: "chatbot",
-        conversation,
-        visit: visitSummary(),
-      }),
-    })
-      .then((r) => {
-        // Runs again on every later message in the same chat; count it once.
-        if (!r.ok || leadCounted.current) return;
-        leadCounted.current = true;
-        trackEvent("generate_lead", { form_id: "chatbot" });
-      })
-      .catch(console.error);
+    // Runs again on every later message in the same chat. The database keeps
+    // the longer conversation; the email goes out once per contact.
+    const { email, phone } = contact;
+    const id = `${email ?? ""}|${phone ?? ""}`;
+    const previous = mailed.current;
+    const isNew = previous !== id;
+    mailed.current = id;
+
+    const [byMail, stored] = await Promise.all([
+      isNew &&
+        mailLead("Novi kontakt iz chatbota", {
+          email,
+          Telefon: phone,
+          Razgovor: conversation
+            .map((m) => `${m.role === "user" ? "Posetilac" : "Asistent"}: ${m.content}`)
+            .join("\n\n"),
+        }),
+      email ? storeLead({ email, phone, locale, source: "chatbot", conversation }) : false,
+    ]);
+    if (isNew && !byMail) mailed.current = previous; // try again with the next message
+    if (!counted.current && (byMail || stored)) {
+      counted.current = true;
+      trackEvent("generate_lead", { form_id: "chatbot" });
+    }
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {

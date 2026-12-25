@@ -8,8 +8,8 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-// Three equal offers. AI is one of them, not the headline — the business
-// sells whatever a client actually needs.
+// The rest of the offer. The phone assistant leads the page and has its own
+// sections above, so it is not repeated here.
 const SERVICES = [
   { key: "websites", href: "/usluge/websites", icon: Globe },
   { key: "enterprise", href: "/usluge/enterprise", icon: LayoutDashboard },
@@ -20,7 +20,7 @@ export function HomeServices() {
   const t = useTranslations("Home.services");
 
   return (
-    <section id="usluge" className="py-24 md:py-32">
+    <section id="usluge" className="py-24 md:py-32 border-t border-border-default">
       <Container>
         <SectionHeading
           eyebrow={t("eyebrow")}

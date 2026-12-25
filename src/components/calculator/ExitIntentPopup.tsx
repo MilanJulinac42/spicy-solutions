@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
+import { mailLead, storeLead } from "@/lib/leads";
 
 type Props = {
   serviceType: string | null;
@@ -40,23 +41,19 @@ export function ExitIntentPopup({ serviceType, scope, enabled }: Props) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim()) return;
-    try {
-      await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          locale,
-          source: "calculator-exit",
-          need: serviceType || "unknown",
-          conversation: { serviceType, partialScope: scope, exitIntent: true },
-        }),
-      });
-      setSent(true);
-      setTimeout(() => handleDismiss(), 2000);
-    } catch {
-      // silently fail
-    }
+    const saved = await Promise.all([
+      mailLead("Kontakt iz kalkulatora (iskačući prozor)", { email, Usluga: serviceType || undefined }),
+      storeLead({
+        email,
+        locale,
+        source: "calculator-exit",
+        need: serviceType || "unknown",
+        conversation: { serviceType, partialScope: scope, exitIntent: true },
+      }),
+    ]);
+    if (!saved.some(Boolean)) return;
+    setSent(true);
+    setTimeout(() => handleDismiss(), 2000);
   }
 
   return (

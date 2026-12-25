@@ -6,7 +6,7 @@
     "about": "O Solveri",
     "blog": "Blog",
     "contact": "Kontakt",
-    "getStarted": "Besplatan probni sajt",
+    "getStarted": "Besplatna proba",
     "calculator": "Započnite projekat",
     "work": "Radovi",
     "pricing": "Cene",
@@ -28,26 +28,16 @@
     "ctaButton": "Besplatan probni sajt"
   },
   "Hero": {
-    "badge": "Brza isporuka. Direktna komunikacija. Kvalitet bez kompromisa.",
-    "title": "Vi vodite biznis.",
-    "titleHighlight": "Ja rešavam tehnologiju.",
-    "subtitle": "Pravim sajtove, programe po kojima firma radi i AI asistente koji odgovaraju klijentima. Radite direktno sa inženjerom — fiksna cena, ugovor i podrška posle isporuke.",
-    "cta": "Besplatan probni sajt",
-    "ctaSecondary": "Pogledajte proces",
-    "ctaCalculator": "Započnite projekat",
-    "eyebrow": "Sajtovi · Poslovni sistemi · AI asistenti",
+    "eyebrow": "AI telefonski asistent na srpskom",
+    "title": "Telefon zvoni, a vi ne stižete.",
+    "titleHighlight": "Asistent se javlja umesto vas.",
+    "subtitle": "Prima porudžbine, zakazuje termine i odgovara na pitanja, po vašim cenama i pravilima. Pozovite ga odmah i poručite probnu picu.",
+    "cta": "Pozovite asistenta",
+    "ctaTrial": "Besplatan probni asistent",
     "facts": {
-      "price": "Sajt za 7 dana",
-      "time": "Probni sajt pre plaćanja",
-      "direct": "Podrška i posle isporuke"
-    },
-    "ctaWork": "Pogledajte radove",
-    "collage": {
-      "site": "Sajt",
-      "system": "Poslovni sistem",
-      "ai": "AI asistent",
-      "q": "Imate li slobodan termin sutra?",
-      "a": "Imamo u 17:30 — da vas upišem?"
+      "price": "Izrada 490€ za jedan lokal",
+      "trial": "Probni mesec uključen",
+      "direct": "Radite direktno sa mnom"
     }
   },
   "ProblemSection": {
@@ -905,7 +895,7 @@
         "i1": "Ime i prezime",
         "i2": "Imejl adresa",
         "i3": "Naziv kompanije (opciono)",
-        "i4": "Sadržaj vaše poruke",
+        "i4": "Sadržaj vaše poruke. Ako u četu ostavite imejl ili broj telefona, stižu mi mejlom zajedno sa tokom razgovora, preko servisa Formspree",
         "i5": "Broj telefona i delatnost — isključivo ako sami zatražite demo poziv AI voice agenta. Broj se koristi samo za taj dogovoreni poziv, ne prosleđuje se trećim licima i briše se na vaš zahtev."
       },
       "p2": "Pored toga, sajt koristi Google Analytics 4 za merenje posećenosti i uspešnosti oglasa. Ako prihvatite kolačiće, beleže se podaci o korišćenju sajta — koje stranice posećujete, koliko se zadržavate, sa kog uređaja i iz koje zemlje dolazite, i osnovne radnje (na primer otvaranje chata ili slanje forme). Ako kolačiće odbijete, ne postavlja se nijedan kolačić: Google dobija samo anonimne signale bez identifikatora (na primer da je stranica otvorena ili forma poslata), koje koristi za zbirnu statistiku. IP adresa se anonimizuje, a ti podaci se ne povezuju sa vašim imenom ni imejlom. Obradu vrši Google kao pružalac usluge. Izbor možete promeniti u svakom trenutku.",
@@ -1066,23 +1056,23 @@
   },
   "HomeFaq": {
     "title": "Pitanja koja klijenti najčešće postavljaju",
-    "subtitle": "Iskreni odgovori na ono što vlasnike firmi obično zanima pre nego što krenu u posao.",
+    "subtitle": "Ono što vlasnike lokala i firmi obično zanima pre nego što uključe asistenta.",
     "items": {
-      "security": {
-        "question": "Gde se čuvaju podaci i da li je bezbedno?",
-        "answer": "Podaci se čuvaju na serverima u Evropi ili na vašim serverima — vi birate. Programi koje koristim ne uče na vašim podacima i ne dele ih dalje. Sve je usklađeno sa zakonom o zaštiti podataka o ličnosti."
+      "robot": {
+        "question": "Da li zvuči kao robot?",
+        "answer": "Čujte sami, demo je na vrhu ove stranice. Glas je srpski, sa pauzama i naglaskom kao kod čoveka. Ako ga kupac pita, asistent iskreno kaže da je virtuelan."
       },
-      "maintenance": {
-        "question": "Šta dobijam uz Partner paket?",
-        "answer": "Sajt ili asistent koji stalno radi i svakog meseca je malo bolji: praćenje da je sve dostupno, bezbednosna ažuriranja i rezervne kopije, izmene kad vam zatrebaju, mesečni izveštaj o tome odakle dolaze upiti i predlozi šta da doradimo. Fiksna mesečna cena, direktno sa mnom preko mejla ili WhatsApp-a."
+      "mistake": {
+        "question": "Šta ako ne razume šta klijent traži?",
+        "answer": "Zamoli kupca da ponovi. Ako ni tada ne razume ili kupac traži čoveka, uzme ime i broj i zabeleži o čemu se radi, da ga pozove vaš kolega. Porudžbinu uvek ponovi i zaključi je tek kad kupac potvrdi."
+      },
+      "number": {
+        "question": "Da li moram da menjam broj telefona?",
+        "answer": "Ne morate. Asistent dobije svoj broj, a vi sa postojećeg preusmerite pozive na njega, na primer samo kad ne stignete da se javite. Preusmeravanje podešava vaš operater, pa to proverimo pre početka."
       },
       "timeline": {
         "question": "Koliko traje dok ne proradi?",
-        "answer": "Asistent za sajt 1 do 2 nedelje. Asistent koji se javlja na telefon 2 do 4 nedelje. Automatizacija posla 1 do 4 nedelje. Tačan rok dobijate u pisanoj ponudi pre potpisa i on se ne pomera posle."
-      },
-      "changes": {
-        "question": "Šta ako mi zatreba izmena posle šest meseci?",
-        "answer": "Uz Partner paket izmene su već uključene — pošaljete poruku i sredim. Bez paketa plaćate samo kad nešto zatreba."
+        "answer": "Dve do četiri nedelje od potpisa i podataka koje pošaljete. Prvo podesim asistenta po vašim cenama i pravilima, pa vaši ljudi zovu i pokušavaju da ga zbune. Zatim ide probni mesec sa pravim pozivima."
       },
       "contract": {
         "question": "Da li se pravi ugovor ili je sve na reč?",
@@ -1092,7 +1082,7 @@
     "cta": "Imate drugo pitanje? Pišite mi"
   },
   "Footer": {
-    "description": "Sajtovi, poslovni sistemi i AI asistenti za firme u Srbiji, i Ordella, naš AI prodavac u porukama. Fiksna cena, podrška i posle isporuke.",
+    "description": "AI telefonski asistent koji se javlja umesto vas. Radim i sajtove, poslovne sisteme i Ordellu, AI prodavca u porukama.",
     "quickLinks": "Brzi linkovi",
     "services": "Usluge",
     "connect": "Povežite se",
@@ -1336,16 +1326,16 @@
     "poweredBy": "Pokreće Solvera AI",
     "close": "Zatvori",
     "newChat": "Novi razgovor",
-    "q1": "Koliko košta izrada sajta?",
+    "q1": "Koliko košta telefonski asistent?",
     "q2": "Koje usluge nudite?",
     "q3": "Koji je rok isporuke?"
   },
   "Home": {
     "services": {
-      "eyebrow": "Usluge",
-      "title": "Solvera:",
-      "accent": "sve što firmi treba.",
-      "subtitle": "Od sajta koji dovodi klijente, preko programa po kom radi cela firma, do AI asistenta koji odgovara umesto vas.",
+      "eyebrow": "Ostale usluge",
+      "title": "Radim i ovo,",
+      "accent": "kad vam zatreba.",
+      "subtitle": "Sajt, program po kom radi firma ili asistent na sajtu. Može uz telefonskog asistenta, a može i samo to.",
       "from": "od",
       "upkeep": "+ Partner paket",
       "more": "Saznajte više",
@@ -1376,11 +1366,10 @@
         },
         "ai": {
           "tag": "AI",
-          "title": "AI asistenti i automatizacija",
-          "lead": "Asistent koji na srpskom odgovara na pitanja i zakazuje termine, i automatizacija posla koji se ponavlja.",
+          "title": "Asistent na sajtu i automatizacija",
+          "lead": "Asistent koji na vašem sajtu odgovara na pitanja i uzima kontakt, i automatizacija posla koji se ponavlja.",
           "bullets": [
             "Asistent na sajtu — od 450€",
-            "Asistent koji se javlja na telefon — od 490€",
             "Automatizacija mejlova i dokumenata — od 1.200€"
           ],
           "price": "450€",
@@ -1391,20 +1380,20 @@
     },
     "steps": {
       "eyebrow": "Kako izgleda saradnja",
-      "title": "Od prvog razgovora",
-      "accent": "do gotovog rešenja.",
+      "title": "Od vašeg cenovnika",
+      "accent": "do prvog primljenog poziva.",
       "items": {
         "s1": {
-          "title": "Besplatan probni sajt",
-          "body": "Pošaljete ime firme i čime se bavite. Za 48h vidite probnu verziju napravljenu baš za vas — pre bilo kakve uplate."
+          "title": "Čujete probnog asistenta",
+          "body": "Pošaljete ime firme i čime se bavite. Za 48h čujete asistenta podešenog za vas, pre bilo kakve uplate."
         },
         "s2": {
-          "title": "Pisana ponuda i ugovor",
-          "body": "Tačna cena i rok, crno na belo, pre bilo kakvog plaćanja. Avans na početku, ostatak po isporuci."
+          "title": "Podešavanje i proba",
+          "body": "Pošaljete cenovnik i pravila, ja podesim asistenta i povežem broj. Onda ga vi i vaši ljudi zovete i pokušavate da ga zbunite."
         },
         "s3": {
-          "title": "Isporuka i podrška",
-          "body": "Pratite napredak od prvog dana i dajete svoje mišljenje usput. Posle puštanja u rad ostajem uz vas kao Partner — da sve radi i da bude sve bolje."
+          "title": "Probni mesec",
+          "body": "Asistent prima prave pozive, a ja ga popravljam prema njima. Posle toga odlučite da li nastavljate."
         }
       },
       "more": "Detaljno o procesu"
@@ -1431,9 +1420,9 @@
           "title": "Odgovor u roku od 24h",
           "body": "Uvek znate dokle se stiglo, bez jurenja."
         },
-        "data": {
-          "title": "Podaci ostaju u Evropi",
-          "body": "Ne koriste se za treniranje i ne dele se dalje."
+        "trial": {
+          "title": "Probate pre plaćanja",
+          "body": "Probnog asistenta ili sajt dobijate za 48h, pre bilo kakve uplate."
         }
       }
     },

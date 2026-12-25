@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchKnowledge } from "@/lib/rag";
+import { PRICE_FACTS } from "@/lib/priceFacts";
 
 /**
  * Knowledge lookup for the voice agent. The browser talks to OpenAI directly
@@ -49,12 +50,12 @@ export async function POST(req: NextRequest) {
       c.length > 500 ? `${c.slice(0, 500)}…` : c
     );
 
-    // An explicit empty answer matters: it tells the model to say it doesn't
-    // know rather than fall back on guesswork.
+    // Nothing found, or the database is down: prices are still known. For
+    // everything else the model must say it doesn't know rather than guess.
     if (chunks.length === 0) {
       return NextResponse.json({
         result:
-          "NEMA PODATKA u bazi znanja za ovo pitanje. Reci korisniku da nemaš tačan podatak i uputi ga na info@solveradev.rs ili na besplatnu konsultaciju. NE IZMIŠLJAJ.",
+          `${PRICE_FACTS}\n\nOvo je sve što znaš za ovo pitanje. Ako pitaju za cenu, odgovori samo delom koji su tražili. Ako odgovor nije iznad, reci da nemaš tačan podatak i uputi na info@solveradev.rs ili na besplatnu konsultaciju. NE IZMIŠLJAJ.`,
       });
     }
 

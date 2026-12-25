@@ -9,12 +9,12 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-const items = ["security", "maintenance", "timeline", "changes", "contract"];
+const items = ["robot", "mistake", "number", "timeline", "contract"];
 
 export function HomeFaq() {
   const t = useTranslations("HomeFaq");
   const tHome = useTranslations("Home.faq");
-  const [open, setOpen] = useState<string | null>("security");
+  const [open, setOpen] = useState<string | null>("robot");
 
   return (
     <section className="py-24 md:py-32 border-t border-border-default">

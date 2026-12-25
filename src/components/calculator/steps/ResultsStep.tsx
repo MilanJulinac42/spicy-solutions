@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Calendar, ArrowRight, RotateCcw, CheckCircle2, Send } from "lucide-react";
 import Link from "next/link";
 import type { PriceRange, ServiceType, TimelineOption } from "@/types/calculator";
+import { mailLead, storeLead } from "@/lib/leads";
 import { estimateTimeline } from "@/data/calculatorPricing";
 
 type Props = {
@@ -55,26 +56,17 @@ export function ResultsStep({ priceRange, serviceType, timeline, scope, onStartO
     if (!formState.email.trim()) return;
     setSending(true);
     setError(false);
-    try {
-      await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formState.name || undefined,
-          email: formState.email,
-          company: formState.company || undefined,
-          need: `${serviceType} - calculator`,
-          locale,
-          source: "calculator",
-          conversation: { serviceType, scope, timeline, estimatedRange: priceRange },
-        }),
-      });
-      setSent(true);
-    } catch {
-      setError(true);
-    } finally {
-      setSending(false);
-    }
+    const { email } = formState;
+    const name = formState.name || undefined;
+    const company = formState.company || undefined;
+    const details = { serviceType, scope, timeline, estimatedRange: priceRange };
+    const saved = await Promise.all([
+      mailLead("Kontakt iz kalkulatora", { email, Ime: name, Firma: company, Detalji: JSON.stringify(details) }),
+      storeLead({ name, email, company, need: `${serviceType} - calculator`, locale, source: "calculator", conversation: details }),
+    ]);
+    if (saved.some(Boolean)) setSent(true);
+    else setError(true);
+    setSending(false);
   }
 
   return (

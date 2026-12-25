@@ -44,12 +44,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Solvera | Vi vodite biznis, ja brinem o tehnologiji",
+    default: "Solvera | Asistent koji se javlja na telefon umesto vas",
     template: "%s | Solvera",
   },
   description:
-    "Sajtovi, poslovni sistemi i AI rešenja za firme u Srbiji — web aplikacije, interni alati, AI chatbot i voice agent na srpskom. Fiksna cena, podrška i posle isporuke. Direktan rad sa inženjerom iz Novog Sada.",
+    "Prima porudžbine i zakazuje termine na srpskom kad vi ne stignete da se javite. Pozovite ga uživo na sajtu. Izrada od 490€. Radim i sajtove i poslovne sisteme.",
   keywords: [
+    "AI telefonski asistent",
     "AI automatizacija Srbija",
     "AI chatbot za srpske firme",
     "AI voice agent srpski",
@@ -65,15 +66,15 @@ export const metadata: Metadata = {
     locale: "sr_RS",
     url: "https://www.solveradev.rs",
     siteName: "Solvera",
-    title: "Solvera | Vi vodite biznis, ja brinem o tehnologiji",
+    title: "Solvera | Asistent koji se javlja na telefon umesto vas",
     description:
-      "Sajtovi, poslovni sistemi i AI rešenja za firme u Srbiji. Fiksna cena, ugovor i podrška posle isporuke.",
+      "Prima porudžbine i zakazuje termine na srpskom. Pozovite ga uživo na sajtu. Izrada od 490€.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Solvera | Vi vodite biznis, ja brinem o tehnologiji",
+    title: "Solvera | Asistent koji se javlja na telefon umesto vas",
     description:
-      "Sajtovi, poslovni sistemi i AI rešenja za firme u Srbiji. Fiksna cena, ugovor i podrška posle isporuke.",
+      "Prima porudžbine i zakazuje termine na srpskom. Pozovite ga uživo na sajtu. Izrada od 490€.",
   },
   icons: {
     icon: [

@@ -57,10 +57,10 @@ export function Footer() {
               {t("Footer.services")}
             </h3>
             <ul className="space-y-3">
+              <li><Link href="/usluge/voice" className={linkCls}>{t("ServicesOverview.voice.title")}</Link></li>
               <li><Link href="/usluge/websites" className={linkCls}>{t("ServicesOverview.websites.title")}</Link></li>
               <li><Link href="/usluge/enterprise" className={linkCls}>{t("ServicesOverview.enterprise.title")}</Link></li>
               <li><Link href="/usluge/chatbot" className={linkCls}>{t("ServicesOverview.chatbot.title")}</Link></li>
-              <li><Link href="/usluge/voice" className={linkCls}>{t("ServicesOverview.voice.title")}</Link></li>
               <li><Link href="/usluge/aiIntegrations" className={linkCls}>{t("ServicesOverview.aiIntegrations.title")}</Link></li>
               <li className="pt-2"><Link href="/za/restorani" className={linkCls}>Za restorane i picerije</Link></li>
               <li><Link href="/za/skole-jezika" className={linkCls}>Za škole jezika</Link></li>

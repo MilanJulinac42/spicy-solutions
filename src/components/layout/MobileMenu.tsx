@@ -17,10 +17,10 @@ import { navLinks } from "@/lib/constants";
 import { Logo } from "@/components/ui/Logo";
 
 const serviceSublinks = [
+  { id: "voice", icon: Phone, titleKey: "ServicesOverview.voice.title" },
   { id: "websites", icon: Globe, titleKey: "Services.websites.title" },
   { id: "enterprise", icon: Building2, titleKey: "Services.enterprise.title" },
   { id: "chatbot", icon: MessageSquare, titleKey: "Services.chatbot.title" },
-  { id: "voice", icon: Phone, titleKey: "ServicesOverview.voice.title" },
   { id: "aiIntegrations", icon: Sparkles, titleKey: "Services.aiIntegrations.title" },
 ];
 

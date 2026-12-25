@@ -27,7 +27,7 @@ export const organizationSchema = {
   },
   image: LOGO_URL,
   description:
-    "Solvera pravi sajtove, poslovne sisteme i AI rešenja — chatbot-ove, voice agente i AI automatizaciju. Direktan rad sa inženjerom.",
+    "Solvera pravi AI telefonske asistente na srpskom koji primaju porudžbine i zakazuju termine, kao i sajtove, poslovne sisteme i AI automatizaciju. Direktan rad sa inženjerom.",
   email: "info@solveradev.rs",
   telephone: "+381638384196",
   // Registered entity, not the marketing address. The seat is Bačka Palanka

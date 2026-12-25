@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Solvera - Vi vodite biznis, ja brinem o tehnologiji";
+export const alt = "Solvera — AI telefonski asistent koji se javlja umesto vas";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -95,7 +95,7 @@ export default async function Image() {
                 color: "#e5e5e5",
               }}
             >
-              Vi vodite biznis
+              Telefon zvoni, a vi ne stižete.
             </div>
             <div
               style={{
@@ -104,7 +104,7 @@ export default async function Image() {
                 color: "#FF6B35",
               }}
             >
-              Ja brinem o tehnologiji
+              Asistent se javlja umesto vas.
             </div>
           </div>
 
