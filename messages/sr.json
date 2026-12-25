@@ -725,7 +725,7 @@
       },
       "ai": {
         "label": "AI rešenja",
-        "overview": "AI chatbot na sajtu, voice agent na telefonu, interni asistent ili AI integracija u vaš poslovni proces. Pristup je isti — razgovor, prototip, produkcija.",
+        "overview": "AI chatbot na sajtu, interni asistent ili AI povezan sa vašim poslovnim procesom. Pristup je isti: razgovor, prototip, puštanje u rad.",
         "phases": {
           "audit": {
             "name": "Pregled podataka i plan",
@@ -778,48 +778,48 @@
         "postLaunch": "Mesečno doterivanje AI uputstava (uključeno prva tri meseca). Prelazak na bolji ili jeftiniji model kada se pojavi — po fiksnoj ceni."
       },
       "voice": {
-        "label": "AI telefonski asistent",
-        "overview": "Asistent koji se javlja na telefon: vodi razgovor, prima porudžbine, zakazuje termine i beleži ko treba da bude pozvan. Na srpskom.",
+        "label": "Telefonski asistent",
+        "overview": "Od besplatne probe do asistenta koji prima prave pozive. Podešavanje traje dve do četiri nedelje, a posle toga imate mesec dana da proverite kako radi sa vašim kupcima.",
         "phases": {
-          "scripting": {
-            "name": "Skript i tok poziva",
-            "description": "Sastanak na kom definišemo vrste poziva, šta asistent sme da uradi sam, kad uzima broj da pozove vaš kolega i koje podatke mora da prikupi.",
+          "trial": {
+            "name": "Besplatna proba, za 48 sati",
+            "description": "Pošaljete ime firme i čime se bavite. Dobijate probnog asistenta podešenog za vaš posao, da ga čujete pre bilo kakve uplate.",
             "deliverables": [
-              "Dijagram toka poziva",
-              "Tabela sa primerima dijaloga",
-              "Lista radnji (porudžbina, termin, povratni poziv)"
+              "Probni asistent koji zna osnovno o vašoj firmi",
+              "Razgovor o tome kakvi vam pozivi stižu",
+              "Pisana ponuda sa cenom i rokom"
             ]
           },
-          "voice": {
-            "name": "Izbor glasa i tehnička postavka",
-            "description": "Slušanje i izbor glasa, povezivanje telefonskog broja i spajanje sa vašim kalendarom i evidencijom klijenata.",
+          "setup": {
+            "name": "Podešavanje",
+            "description": "Zajedno prođemo najčešće pozive i odredimo šta asistent završava sam, a kad uzima ime i broj da kupca pozovete vi. Zatim unosim cenovnik i pravila i povezujem telefon.",
             "deliverables": [
-              "Izabran glas (test snimci)",
-              "Aktivan AI broj u test okruženju",
-              "Povezano sa vašim alatima (kalendar, evidencija klijenata)"
+              "Glas koji ste izabrali",
+              "Uneti cenovnik, radno vreme i vaša pravila",
+              "Nov broj ili preusmeravanje sa postojećeg"
             ]
           },
-          "pilot": {
-            "name": "Probni rad i doterivanje",
-            "description": "AI prima realne pozive u kontrolisanom režimu. Slušamo transkripte, doteramo skript i ponašanje pre punog lansiranja.",
+          "test": {
+            "name": "Proba sa vašim ljudima",
+            "description": "Vi i zaposleni zovete i pokušavate da ga zbunite: menjate porudžbinu usred rečenice, pričate u buci, pitate nešto što nema veze. Što nađemo sada, neće naći kupac.",
             "deliverables": [
-              "Pregled svih razgovora na jednom mestu",
-              "Doteran skript posle prvih 50–100 poziva",
-              "Testirani edge case-ovi (žargon, nerazumevanje, prekid)"
+              "Ispravke prema probnim pozivima",
+              "Provera da su cene i zbir tačni",
+              "Vaša potvrda pre prvog pravog poziva"
             ]
           },
           "launch": {
-            "name": "Puštanje u rad",
-            "description": "Prebacivanje pravog broja na AI (ili dodatak postojećem), monitoring i obuka vašeg tima da menja skript po potrebi.",
+            "name": "Probni mesec sa pravim pozivima",
+            "description": "Asistent prima pozive kupaca, a ja ga popravljam prema onome što stvarno pričaju. Na kraju meseca odlučujete da li ostaje.",
             "deliverables": [
-              "Pravi telefonski broj sa asistentom",
-              "Admin panel za pregled i izmenu skripta",
-              "Alarmi za probleme (pad latencije, greške)"
+              "Asistent na vašem broju",
+              "Dorade tokom celog meseca",
+              "Pregled poziva i odluka da li nastavljamo"
             ]
           }
         },
-        "communication": "Zajednički pregled razgovora i nedeljni izveštaj (broj poziva, prosečna dužina, koliko je prebačeno na čoveka).",
-        "postLaunch": "Prvih 30 dana uključeno je doterivanje glasa i onoga što asistent priča. Posle toga: mesečni paket ili rad po potrebi."
+        "communication": "Javljate se direktno meni, porukom ili telefonom. Tokom probnog meseca zajedno prolazimo pozive koji nisu prošli kako treba.",
+        "postLaunch": "Ako nastavite, za izradu jednog lokala ne doplaćujete. Birate mesečni paket prema broju minuta, a u njega ulaze nadzor, ispravke i manje izmene, na primer nova cena ili radno vreme."
       }
     },
     "faqTitle": "Česta pitanja",
@@ -830,7 +830,7 @@
       },
       "payment": {
         "question": "Kako se plaća?",
-        "answer": "Pola na početku, pola pre puštanja u rad. Za veće poslove, preko 2.000 evra, plaćanje se deli na tri dela. Može preko računa, firma firmi, ili karticom."
+        "answer": "Pola na početku, pola pre puštanja u rad. Za veće poslove, preko 2.000 evra, plaćanje se deli na tri dela. Može preko računa, firma firmi, ili karticom. Telefonski asistent se plaća drugačije: izrada pre početka, a mesečni paket unapred. Tačni iznosi su na stranici Cene."
       },
       "changes": {
         "question": "Šta ako poželim izmene tokom rada?",
@@ -1390,7 +1390,7 @@
           "body": "Asistent radi, a ja ga popravljam prema onome što kupci stvarno pričaju. Posle toga odlučite da li ostaje."
         }
       },
-      "more": "Detaljno o procesu"
+      "more": "Detaljno o procesu za telefonskog asistenta"
     },
     "about": {
       "title": "Na telefon se javlja asistent.",

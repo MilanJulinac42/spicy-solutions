@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -104,13 +104,21 @@ const TRACKS: TrackMeta[] = [
     id: "voice",
     icon: Phone,
     phases: [
-      { key: "scripting", anim: "investigation" },
-      { key: "voice", anim: "flow" },
-      { key: "pilot", anim: "testing" },
+      { key: "trial", anim: "flow" },
+      { key: "setup", anim: "building" },
+      { key: "test", anim: "testing" },
       { key: "launch", anim: "launch" },
     ],
   },
 ];
+
+/** Address of each tab, so a link can open the right one: /proces#telefonski-asistent */
+const HASH: Record<TrackId, string> = {
+  websites: "sajt",
+  enterprise: "poslovni-sistem",
+  ai: "ai-resenja",
+  voice: "telefonski-asistent",
+};
 
 const FAQ_KEYS = ["start", "payment", "changes", "delay", "afterLaunch"] as const;
 
@@ -576,6 +584,24 @@ export default function ProcessPage() {
   const [activeTrack, setActiveTrack] = useState<TrackId>("websites");
   const [openFaq, setOpenFaq] = useState<string | null>("start");
 
+  const tracksRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const openFromAddress = () => {
+      const track = TRACKS.find((tr) => `#${HASH[tr.id]}` === window.location.hash);
+      if (!track) return;
+      setActiveTrack(track.id);
+      tracksRef.current?.scrollIntoView({ behavior: "instant" });
+    };
+    // After the router's own scroll to the top of the new page.
+    const timer = setTimeout(openFromAddress, 50);
+    window.addEventListener("hashchange", openFromAddress);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", openFromAddress);
+    };
+  }, []);
+
   const activeMeta = TRACKS.find((tr) => tr.id === activeTrack)!;
 
   return (
@@ -641,7 +667,7 @@ export default function ProcessPage() {
       </section>
 
       {/* Tracks */}
-      <section className="py-20 md:py-28 bg-surface-secondary">
+      <section ref={tracksRef} className="py-20 md:py-28 bg-surface-secondary">
         <Container>
           <SectionHeading
             title={t("Process.tracksTitle")}
@@ -655,7 +681,11 @@ export default function ProcessPage() {
               return (
                 <button
                   key={id}
-                  onClick={() => setActiveTrack(id)}
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    setActiveTrack(id);
+                    window.history.replaceState(window.history.state, "", `#${HASH[id]}`);
+                  }}
                   className={`relative flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                     isActive
                       ? "bg-spicy-400 text-white shadow-lg shadow-spicy-400/25"

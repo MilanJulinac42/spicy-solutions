@@ -26,7 +26,7 @@ export function HomeSteps() {
           ))}
         </ol>
 
-        <Link href="/proces" className="group inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-spicy-300/60 underline-offset-4 hover:decoration-spicy-300">
+        <Link href="/proces#telefonski-asistent" className="group inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-spicy-300/60 underline-offset-4 hover:decoration-spicy-300">
           {t("more")}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>

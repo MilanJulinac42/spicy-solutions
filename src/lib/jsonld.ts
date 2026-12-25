@@ -232,7 +232,7 @@ export const faqPageSchema = {
       name: "Kako se plaća?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Pola cene na početku, pola pre puštanja u rad. Za projekte veće od 5000€ plaćanje se deli na tri dela. Može preko računa (firma na firmu) ili karticom.",
+        text: "Pola cene na početku, pola pre puštanja u rad. Za projekte veće od 5000€ plaćanje se deli na tri dela. Može preko računa (firma na firmu) ili karticom. Telefonski asistent se plaća drugačije: izrada pre početka, a mesečni paket unapred. Tačni iznosi su na stranici Cene.",
       },
     },
     {
