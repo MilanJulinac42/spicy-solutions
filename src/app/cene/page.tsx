@@ -3,13 +3,13 @@ import { PricingView } from "@/components/pricing/PricingView";
 import { CTABanner } from "@/components/sections/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Cene — sajtovi, poslovni sistemi i AI asistenti",
+  title: "Cene — AI telefonski asistent, sajtovi i poslovni sistemi",
   description:
-    "Fiksne cene i rokovi: sajt od 350€ za 7 dana, poslovni sistemi od 1.500€, AI asistent od 450€. Partner paket od 39€ mesečno. Besplatan probni sajt pre plaćanja.",
+    "AI telefonski asistent 990€ i od 119€ mesečno, sajt od 350€ za 7 dana, poslovni sistemi od 1.500€. Besplatna probna verzija pre plaćanja.",
   alternates: { canonical: "https://www.solveradev.rs/cene" },
   openGraph: {
     title: "Cene — Solvera",
-    description: "Sajt od 350€ za 7 dana. Besplatan probni sajt pre plaćanja.",
+    description: "AI telefonski asistent 990€, sajt od 350€. Besplatna probna verzija pre plaćanja.",
     url: "https://www.solveradev.rs/cene",
     type: "website",
   },

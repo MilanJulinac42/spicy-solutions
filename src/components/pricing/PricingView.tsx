@@ -111,6 +111,21 @@ export function PricingView() {
         </Container>
       </section>
 
+      {/* Phone assistant first: it's the product the site leads with */}
+      <section id="telefon" className="scroll-mt-20 py-12 md:py-16">
+        <Container>
+          <GroupTitle icon={Phone} title={t("voice")} sub={t("voiceSub")} />
+          <VoicePricing bare />
+          <Link
+            href="/usluge/voice#demo"
+            className="btn-metal mt-8 inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
+          >
+            <Phone className="h-4 w-4" />
+            Probajte asistenta uživo
+          </Link>
+        </Container>
+      </section>
+
       {/* Websites — three fixed packages */}
       <section className="py-12 md:py-16">
         <Container>
@@ -138,17 +153,12 @@ export function PricingView() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5"
           >
             {aiPackages.map((p) => (
               <PackageCard key={p.id} pkg={p} trialService="asistent" cta={t("chooseAi")} />
             ))}
           </motion.div>
-
-          <div id="telefon" className="mt-16 scroll-mt-24">
-            <GroupTitle icon={Phone} title={t("voice")} sub={t("voiceSub")} />
-            <VoicePricing bare />
-          </div>
 
           <div className="mt-16">
             <GroupTitle icon={LayoutDashboard} title={t("system")} />

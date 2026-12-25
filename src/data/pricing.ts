@@ -91,18 +91,6 @@ export const aiPackages: Package[] = [
     ],
   },
   {
-    id: "voice",
-    name: "AI asistent na telefonu",
-    price: "990€",
-    delivery: "2–4 nedelje",
-    forWho: "Javlja se kad vi ne možete, prima porudžbine i zakazuje termine.",
-    includes: [
-      "490€ pre početka, 500€ tek ako nastavite posle probnog meseca",
-      "Prirodan glas na srpskom",
-      "Mesečno od 119€, detalji su ispod",
-    ],
-  },
-  {
     id: "automatizacija",
     name: "AI automatizacija",
     price: "1.200€",
@@ -124,9 +112,9 @@ export const aiPackages: Package[] = [
 export type PartnerPlan = { id: string; name: string; price: string; from?: boolean; note?: string };
 
 export const partnerPlans: PartnerPlan[] = [
+  { id: "voice", name: "Za AI asistenta na telefonu", price: "249€", note: "uključeno 1.000 minuta, preko toga 0,20€/min; ili 119€ preko vaših naloga" },
   { id: "sajt", name: "Za sajt", price: "49€" },
   { id: "chatbot", name: "Za AI asistenta na sajtu", price: "39€" },
-  { id: "voice", name: "Za AI asistenta na telefonu", price: "249€", note: "uključeno 1.000 minuta, preko toga 0,20€/min; ili 119€ preko vaših naloga" },
   { id: "automatizacija", name: "Za AI automatizaciju", price: "49€" },
   { id: "sistem", name: "Za poslovni sistem", price: "149€", from: true },
 ];
