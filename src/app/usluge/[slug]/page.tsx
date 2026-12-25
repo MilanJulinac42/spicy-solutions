@@ -43,7 +43,9 @@ import { ServiceIllustration } from "@/components/features/ServiceIllustration";
 import { ChatDemoCTA } from "@/components/sections/ChatDemoCTA";
 import { ChatbotPricing } from "@/components/sections/ChatbotPricing";
 import { VoiceDemoBooking } from "@/components/sections/VoiceDemoBooking";
-import { VoiceDemo } from "@/components/voice/VoiceDemo";
+import { VoiceDemos } from "@/components/voice/VoiceDemos";
+import { START_EVENT } from "@/components/voice/FornoDemo";
+import { VoicePricing } from "@/components/pricing/VoicePricing";
 import { Work } from "@/components/sections/Work";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -131,19 +133,33 @@ export default function ServicePage() {
                 {t(`ServicesOverview.${slug}.price`)}
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                {slug === "voice" && (
+                  <button
+                    onClick={() => {
+                      document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+                      window.dispatchEvent(new Event(START_EVENT));
+                    }}
+                    className="btn-metal inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Razgovarajte sa asistentom
+                  </button>
+                )}
                 <Link
                   href={`/probni-sajt?usluga=${trialFor[slug] ?? "sajt"}`}
-                  className="btn-metal group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
+                  className={`${slug === "voice" ? "btn-matte" : "btn-metal"} group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold`}
                 >
                   {t(`Services.${slug}.detail.ctaText`)}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                <Link
-                  href="/cene"
-                  className="btn-matte inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
-                >
-                  {t("Home.services.pricesLink")}
-                </Link>
+                {slug !== "voice" && (
+                  <Link
+                    href="/cene"
+                    className="btn-matte inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
+                  >
+                    {t("Home.services.pricesLink")}
+                  </Link>
+                )}
               </div>
             </motion.div>
 
@@ -156,7 +172,7 @@ export default function ServicePage() {
             >
               {/* The voice page shows the real agent here rather than a mocked
                   call: it's the same space, but proof instead of illustration. */}
-              {slug === "voice" ? <VoiceDemo /> : <ServiceIllustration serviceId={slug} />}
+              {slug === "voice" ? <VoiceDemos /> : <ServiceIllustration serviceId={slug} />}
             </motion.div>
           </div>
         </Container>
@@ -254,6 +270,8 @@ export default function ServicePage() {
       {/* Pricing — only on the chatbot service page */}
       {slug === "chatbot" && <ChatbotPricing />}
 
+      {slug === "voice" && <VoicePricing />}
+
       {/* Gated demo booking — only on the voice service page */}
       {slug === "voice" && <VoiceDemoBooking />}
 
@@ -309,7 +327,7 @@ export default function ServicePage() {
                   className="btn-matte inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
                 >
                   <OIcon className="h-4 w-4 text-spicy-300" />
-                  {t(`Services.${s.id}.title`)}
+                  {t(`ServicesOverview.${s.id}.title`)}
                 </Link>
               );
             })}
@@ -318,7 +336,7 @@ export default function ServicePage() {
       </section>
 
       <div className="pt-16">
-        <CTABanner />
+        <CTABanner variant={slug === "voice" ? "voice" : undefined} />
       </div>
     </>
   );

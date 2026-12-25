@@ -94,13 +94,12 @@ export const aiPackages: Package[] = [
     id: "voice",
     name: "AI asistent na telefonu",
     price: "990€",
-    from: true,
     delivery: "2–4 nedelje",
-    forWho: "Javlja se kad vi ne možete, zakazuje termine, prebacuje vama kad treba.",
+    forWho: "Javlja se kad vi ne možete, prima porudžbine i zakazuje termine.",
     includes: [
+      "490€ pre početka, 500€ tek ako nastavite posle probnog meseca",
       "Prirodan glas na srpskom",
-      "Vaš broj telefona ostaje isti",
-      "Zapis svakog razgovora",
+      "Mesečno od 119€, detalji su ispod",
     ],
   },
   {
@@ -127,7 +126,7 @@ export type PartnerPlan = { id: string; name: string; price: string; from?: bool
 export const partnerPlans: PartnerPlan[] = [
   { id: "sajt", name: "Za sajt", price: "49€" },
   { id: "chatbot", name: "Za AI asistenta na sajtu", price: "39€" },
-  { id: "voice", name: "Za AI asistenta na telefonu", price: "79€", note: "do 200 minuta razgovora, preko toga 0,20€/min" },
+  { id: "voice", name: "Za AI asistenta na telefonu", price: "249€", note: "uključeno 1.000 minuta, preko toga 0,20€/min; ili 119€ preko vaših naloga" },
   { id: "automatizacija", name: "Za AI automatizaciju", price: "49€" },
   { id: "sistem", name: "Za poslovni sistem", price: "149€", from: true },
 ];
@@ -140,6 +139,35 @@ export const partnerIncludes = [
   { title: "Sve bolje iz meseca u mesec", body: "Na osnovu izveštaja predlažem šta da doradimo da donosi više upita." },
   { title: "Direktna linija", body: "Mejl ili WhatsApp, odgovor u roku od 24h — uvek ja, bez tiketa." },
 ];
+
+/** Phone assistant: the one product priced as setup + a choice of two monthly plans. */
+export const voiceSetup = {
+  total: "990€",
+  parts: [
+    { price: "490€", when: "pre početka rada", what: "Podešavanje asistenta, povezivanje telefona, interna proba i probni mesec u jednom lokalu." },
+    { price: "500€", when: "posle probnog meseca", what: "Samo ako nastavljate: dorade prema pravim pozivima i uključivanje ostalih lokala." },
+  ],
+};
+export const voicePlans = [
+  {
+    id: "sve-ukljuceno",
+    name: "Sve preko mene",
+    price: "249€",
+    summary: "Jedan račun mesečno, od prvog meseca, unapred.",
+    includes: ["1.000 minuta razgovora uključeno", "Preko toga 0,20€ po minutu", "Server i novi broj uključeni", "Naloge vodim ja"],
+  },
+  {
+    id: "vasi-nalozi",
+    name: "Preko vaših naloga",
+    price: "119€",
+    summary: "Od drugog meseca. Potrošnju plaćate direktno, bez moje marže.",
+    includes: ["Govor oko 70–105 $ na 1.000 minuta", "Server i novi broj oko 17€ mesečno", "Nalozi su na vašoj firmi", "Potrebna je poslovna kartica"],
+  },
+];
+
+/** Numbers behind the payback calculator. */
+export const VOICE_SETUP_EUR = 990;
+export const VOICE_MONTHLY_EUR = 249;
 
 /** Short strings used in cards and prompts. */
 export const priceFrom = {

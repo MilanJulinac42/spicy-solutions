@@ -20,7 +20,7 @@ const serviceSublinks = [
   { id: "websites", icon: Globe, titleKey: "Services.websites.title" },
   { id: "enterprise", icon: Building2, titleKey: "Services.enterprise.title" },
   { id: "chatbot", icon: MessageSquare, titleKey: "Services.chatbot.title" },
-  { id: "voice", icon: Phone, titleKey: "Services.voice.title" },
+  { id: "voice", icon: Phone, titleKey: "ServicesOverview.voice.title" },
   { id: "aiIntegrations", icon: Sparkles, titleKey: "Services.aiIntegrations.title" },
 ];
 

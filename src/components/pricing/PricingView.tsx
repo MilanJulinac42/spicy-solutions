@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, Globe, LayoutDashboard, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Clock, Globe, LayoutDashboard, Phone, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { VoicePricing } from "@/components/pricing/VoicePricing";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import {
   aiPackages,
@@ -143,6 +144,11 @@ export function PricingView() {
               <PackageCard key={p.id} pkg={p} trialService="asistent" cta={t("chooseAi")} />
             ))}
           </motion.div>
+
+          <div id="telefon" className="mt-16 scroll-mt-24">
+            <GroupTitle icon={Phone} title={t("voice")} sub={t("voiceSub")} />
+            <VoicePricing bare />
+          </div>
 
           <div className="mt-16">
             <GroupTitle icon={LayoutDashboard} title={t("system")} />

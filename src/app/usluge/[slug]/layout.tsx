@@ -8,9 +8,9 @@ const META: Record<string, { title: string; description: string }> = {
       "RAG chatbot na vašem sajtu — odgovara na osnovu vaše baze znanja, kvalifikuje upite, hvata leadove. Setup 1–2 nedelje, srpski i engleski.",
   },
   voice: {
-    title: "AI Voice agent — prima pozive",
+    title: "AI telefonski asistent na srpskom",
     description:
-      "AI agent na vašem telefonskom broju. Prirodan srpski glas, rezervacije, FAQ, prebacivanje na vas kad treba. Twilio + ElevenLabs + OpenAI Realtime.",
+      "Javlja se kad vi ne možete: prima porudžbine, zakazuje termine i odgovara na pitanja. Probajte ga uživo na sajtu. Izrada 990€, mesečno od 119€.",
   },
   aiIntegrations: {
     title: "AI automatizacija",

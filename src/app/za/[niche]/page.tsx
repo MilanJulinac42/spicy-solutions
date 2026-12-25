@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { MissedCallsCalculator } from "@/components/sections/MissedCallsCalculator";
+import { VoicePricing } from "@/components/pricing/VoicePricing";
+import { VoiceDemos } from "@/components/voice/VoiceDemos";
 import { getNiche, niches } from "@/data/niches";
 
 export function generateStaticParams() {
@@ -37,24 +39,38 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
           className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(214,186,140,0.10), transparent 62%)" }}
         />
-        <Container className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">{n.eyebrow}</p>
-          <h1 className="mt-5 max-w-4xl text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] text-foreground text-balance">
-            {n.title} <em className="accent-serif text-metal-sheen block mt-1">{n.accent}</em>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-foreground-muted text-pretty">{n.subtitle}</p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-3">
-            <Link
-              href={`/probni-sajt?usluga=${n.trialService}`}
-              className="btn-metal group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
-            >
-              Besplatan probni sajt
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <Link href={n.proof.href} className="btn-matte inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
-              {n.proof.cta}
-            </Link>
+        <Container className={`relative ${n.phone ? "grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16" : ""}`}>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">{n.eyebrow}</p>
+            <h1 className={`mt-5 max-w-4xl text-4xl md:text-5xl font-semibold leading-[1.05] text-foreground text-balance ${n.phone ? "" : "lg:text-6xl"}`}>
+              {n.title} <em className="accent-serif text-metal-sheen block mt-1">{n.accent}</em>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-foreground-muted text-pretty">{n.subtitle}</p>
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              {n.phone && (
+                <a href={n.proof.href} className="btn-metal inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
+                  {n.proof.cta}
+                </a>
+              )}
+              <Link
+                href={`/probni-sajt?usluga=${n.trialService}`}
+                className={`${n.phone ? "btn-matte" : "btn-metal"} group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold`}
+              >
+                {n.phone ? "Besplatan probni asistent" : "Besplatan probni sajt"}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              {!n.phone && (
+                <Link href={n.proof.href} className="btn-matte inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
+                  {n.proof.cta}
+                </Link>
+              )}
+            </div>
           </div>
+          {n.phone && (
+            <div id="demo" className="scroll-mt-28">
+              <VoiceDemos />
+            </div>
+          )}
         </Container>
       </section>
 
@@ -97,8 +113,10 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
         </Container>
       </section>
 
-      {/* Proof */}
-      <section className="py-20 md:py-24">
+      {n.phone && <VoicePricing />}
+
+      {/* Proof — the phone pages carry the live demo higher up instead */}
+      {!n.phone && <section className="py-20 md:py-24">
         <Container>
           <div
             className="rounded-[2rem] p-px"
@@ -117,12 +135,12 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
             </div>
           </div>
         </Container>
-      </section>
+      </section>}
 
       {n.trialService === "asistent" && <MissedCallsCalculator />}
 
       <div className="pt-8">
-        <CTABanner />
+        <CTABanner variant={n.trialService === "asistent" ? "voice" : undefined} />
       </div>
     </>
   );

@@ -133,7 +133,7 @@ const SOLVERA_FACTS = `Ti si asistent firme Solvera (solveradev.rs) i odgovaraš
 - Sajtovi: paket Start 350 EUR (gotovo za 7 dana), paket Biznis 850 EUR, prodavnica od 1.500 EUR
 - Poslovni sistemi od 1.500 EUR
 - Asistent na sajtu koji odgovara posetiocima i hvata kontakte — od 450 EUR
-- Asistent koji se javlja na telefon i zakazuje termine — od 990 EUR
+- Asistent koji se javlja na telefon i zakazuje termine — izrada 990 EUR, mesečno od 119 EUR
 - Automatizacija posla — od 1.200 EUR
 - Partner paket (mesečna briga posle isporuke) od 39 EUR mesečno
 - Besplatan probni sajt za 48h pre bilo kakve uplate: solveradev.rs/probni-sajt

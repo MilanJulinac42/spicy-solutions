@@ -70,13 +70,13 @@ const SR_CHUNKS: Chunk[] = [
   // --- USLUGE: AI Voice ---
   {
     content:
-      "Solvera gradi AI Voice agente — AI koji se javlja na vašem telefonskom broju i vodi razgovor sa klijentima. Prirodan glas (srpski jezik), niska latencija. Tehnologije: Twilio (telefonija), LiveKit (realtime), ElevenLabs ili OpenAI Realtime (glas), Whisper (transkripcija). Funkcionalnosti: prima dolazne pozive, rezerviše termine u kalendaru, daje informacije, kvalifikuje leadove, prebacuje vama kad treba, sve transkriptovano u dashboardu.",
+      "Solvera gradi AI Voice agente — AI koji se javlja na vašem telefonskom broju i vodi razgovor sa klijentima. Prirodan glas (srpski jezik), niska latencija. Tehnologije: Twilio (telefonija), LiveKit (realtime), ElevenLabs ili OpenAI Realtime (glas), Whisper (transkripcija). Funkcionalnosti: prima dolazne pozive, rezerviše termine u kalendaru, prima porudžbine, daje informacije, kvalifikuje upite, a kad ne može da reši, uzme ime i broj za povratni poziv.",
     locale: "sr",
     category: "services",
   },
   {
     content:
-      "Primeri AI Voice scenarija: AI recepcionar za salon ili kliniku — prima poziv, proverava kalendar, rezerviše termin. AI posle radnog vremena — beleži upit i prioritet kad klijent zove uveče. Outbound — AI zove klijente da potvrdi termin ili prikupi povratnu informaciju. Kvalifikacija zainteresovanih — AI razgovara, proveri šta klijentu treba i koliki je budžet, pa vam prosledi pripremljen upit. Razgovori su uključeni u mesečno održavanje (do 200 minuta).",
+      "Primeri AI Voice scenarija: AI recepcionar za salon ili kliniku — prima poziv, proverava kalendar, rezerviše termin. AI posle radnog vremena — beleži upit i prioritet kad klijent zove uveče. Outbound — AI zove klijente da potvrdi termin ili prikupi povratnu informaciju. Kvalifikacija zainteresovanih — AI razgovara, proveri šta klijentu treba i koliki je budžet, pa vam prosledi pripremljen upit. U paket od 249 EUR mesečno uključeno je 1.000 minuta razgovora.",
     locale: "sr",
     category: "services",
   },
@@ -110,7 +110,7 @@ const SR_CHUNKS: Chunk[] = [
   // --- CENE ---
   {
     content:
-      "Cene Solvera usluga: Sajtovi — paket Start 350 EUR (do 5 stranica, gotovo za 7 dana), paket Biznis 850 EUR (do 10 stranica, online zakazivanje ili porudžbina, 14 dana), prodavnica ili web aplikacija od 1.500 EUR. Poslovni sistemi od 1.500 EUR. AI asistent na sajtu od 450 EUR. AI asistent na telefonu od 990 EUR. AI automatizacija od 1.200 EUR. Partner paket (mesečna briga posle isporuke): sajt 49 EUR, AI asistent na sajtu 39 EUR, AI asistent na telefonu 79 EUR (do 200 minuta, preko toga 0,20 EUR po minutu), AI automatizacija 49 EUR, poslovni sistem od 149 EUR mesečno. Pre bilo kakve uplate: besplatan probni sajt za 48h. Sve cene u eurima, bez PDV. Sve cene su na solveradev.rs/cene.",
+      "Cene Solvera usluga: Sajtovi — paket Start 350 EUR (do 5 stranica, gotovo za 7 dana), paket Biznis 850 EUR (do 10 stranica, online zakazivanje ili porudžbina, 14 dana), prodavnica ili web aplikacija od 1.500 EUR. Poslovni sistemi od 1.500 EUR. AI asistent na sajtu od 450 EUR. AI asistent na telefonu 990 EUR jednokratno: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. AI automatizacija od 1.200 EUR. Partner paket (mesečna briga posle isporuke): sajt 49 EUR, AI asistent na sajtu 39 EUR, AI asistent na telefonu 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno, AI automatizacija 49 EUR, poslovni sistem od 149 EUR mesečno. Pre bilo kakve uplate: besplatan probni sajt za 48h. Sve cene u eurima, bez PDV. Sve cene su na solveradev.rs/cene.",
     locale: "sr",
     category: "pricing",
   },
@@ -156,7 +156,7 @@ const SR_CHUNKS: Chunk[] = [
   },
   {
     content:
-      "Česta pitanja — AI Voice: Da li zvuči kao robot? Ne — glas je prirodan, sa pauzama i naglaskom kao kod čoveka, a može se napraviti i da zvuči kao vaš glas. Šta ako ne razume klijenta? Kaže 'da vas prebacim kolegi' i poziv prosledi vama, sa već zabeleženim šta je klijent tražio. Koliko košta? Izrada od 990 EUR, Partner paket od 79 EUR mesečno sa uključenih 200 minuta razgovora (preko toga 0,20 EUR po minutu). Koliko traje dok ne proradi? Dve do četiri nedelje — dogovor šta priča, povezivanje sa kalendarom i brojem, pa probni razgovori i doterivanje.",
+      "Česta pitanja — AI Voice: Da li zvuči kao robot? Ne — glas je prirodan, sa pauzama i naglaskom kao kod čoveka. Šta ako ne razume klijenta? Zamoli da ponovi, a ako ni tada ne ide, uzme ime i broj i zabeleži o čemu se radi, da klijenta pozove kolega. Koliko košta? Izrada 990 EUR jednokratno: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. Mesečno: 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. Koliko traje dok ne proradi? Dve do četiri nedelje — dogovor šta priča, povezivanje sa kalendarom i brojem, pa probni razgovori i doterivanje.",
     locale: "sr",
     category: "faq",
   },
@@ -200,7 +200,7 @@ const SR_CHUNKS: Chunk[] = [
   },
   {
     content:
-      "Detaljne cene AI Voice usluga: Izrada kreće od 990 EUR za asistenta koji se javlja, daje informacije i zakazuje termine. Više je kada treba i sam da zove klijente ili da upisuje podatke u vašu evidenciju. Partner paket je od 79 EUR mesečno i u to je uključeno do 200 minuta razgovora; preko toga se plaća 0,20 EUR po minutu. Vaš broj telefona ostaje isti. Puštanje u rad traje dve do četiri nedelje.",
+      "Detaljne cene AI Voice usluga: Izrada 990 EUR jednokratno: 490 EUR pre početka i 500 EUR tek ako klijent nastavi posle probnog meseca. Cena je ista za jedan lokal i za više njih. Mesečno: 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. Povezivanje sa kasom ili drugim programom ima posebnu cenu. Radi na novom broju ili preusmeravanjem poziva sa postojećeg. Puštanje u rad traje dve do četiri nedelje.",
     locale: "sr",
     category: "pricing",
   },
@@ -466,7 +466,7 @@ const SR_CHUNKS: Chunk[] = [
   },
   {
     content:
-      "Proces za AI VOICE (4 koraka): 1) Skript i tok poziva — definišemo tipove poziva, šta AI sme sam, kad prebacuje vama. Isporuka: dijagram toka, primeri dijaloga, lista akcija (rezervacija/prebacivanje/SMS). 2) Izbor glasa i tehnička postavka — testiranje glasova (ElevenLabs/OpenAI Realtime), Twilio broj, integracija sa kalendarom/CRM. Isporuka: izabran glas, aktivan AI broj u test okruženju. 3) Pilot i fine-tuning — AI prima realne pozive u kontrolisanom režimu, slušamo transkripte, doteramo skript. Isporuka: dashboard sa transkriptima, doteran skript posle 50–100 poziva. 4) Puštanje — prebacivanje pravog broja na AI, monitoring, obuka tima. Komunikacija: deljen dashboard + nedeljni pregled metrika.",
+      "Proces za AI VOICE (4 koraka): 1) Skript i tok poziva — definišemo tipove poziva, šta AI sme sam, kad uzima broj za povratni poziv. Isporuka: dijagram toka, primeri dijaloga, lista radnji (porudžbina/termin/povratni poziv). 2) Izbor glasa i tehnička postavka — testiranje glasova (ElevenLabs/OpenAI Realtime), Twilio broj, integracija sa kalendarom/CRM. Isporuka: izabran glas, aktivan AI broj u test okruženju. 3) Pilot i fine-tuning — AI prima realne pozive u kontrolisanom režimu, slušamo transkripte, doteramo skript. Isporuka: dashboard sa transkriptima, doteran skript posle 50–100 poziva. 4) Puštanje — prebacivanje pravog broja na AI, monitoring, obuka tima. Komunikacija: deljen dashboard + nedeljni pregled metrika.",
     locale: "sr",
     category: "process",
   },
@@ -639,7 +639,7 @@ const SR_CHUNKS: Chunk[] = [
   // --- ODRŽAVANJE PO TIPU PROJEKTA ---
   {
     content:
-      "Partner paket po tipu projekta u Solveri (mesečna briga posle isporuke — predstavlja se kao tehnički partner, ne kao trošak): Sajt — 49€/mesec. AI asistent na sajtu — 39€/mesec. AI asistent na telefonu — 79€/mesec (uključeno do 200 minuta). AI automatizacija — 49€/mesec. Poslovni sistem — od 149€/mesec. Uključuje: praćenje da sve radi, bezbednosna ažuriranja i rezervne kopije, izmene bez čekanja, mesečni izveštaj (poseta, pitanja klijenata, odakle stižu upiti) i predloge šta da se doradi. Direktna linija preko mejla ili WhatsApp-a, odgovor u roku od 24h. 30 dana posle puštanja u rad bilo koje ispravljanje grešaka je besplatno. Nove funkcionalnosti naplaćuju se po fiksnoj ceni. AI rešenja — prva tri meseca uključuju mesečno doterivanje odgovora bez dodatne naknade.",
+      "Partner paket po tipu projekta u Solveri (mesečna briga posle isporuke — predstavlja se kao tehnički partner, ne kao trošak): Sajt — 49€/mesec. AI asistent na sajtu — 39€/mesec. AI asistent na telefonu — 249 EUR mesečno sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 EUR po minutu), ili 119 EUR mesečno preko naloga klijenta, uz potrošnju koju klijent plaća direktno. AI automatizacija — 49€/mesec. Poslovni sistem — od 149€/mesec. Uključuje: praćenje da sve radi, bezbednosna ažuriranja i rezervne kopije, izmene bez čekanja, mesečni izveštaj (poseta, pitanja klijenata, odakle stižu upiti) i predloge šta da se doradi. Direktna linija preko mejla ili WhatsApp-a, odgovor u roku od 24h. 30 dana posle puštanja u rad bilo koje ispravljanje grešaka je besplatno. Nove funkcionalnosti naplaćuju se po fiksnoj ceni. AI rešenja — prva tri meseca uključuju mesečno doterivanje odgovora bez dodatne naknade.",
     locale: "sr",
     category: "pricing",
   },
@@ -655,7 +655,7 @@ const SR_CHUNKS: Chunk[] = [
   // --- ŠTA NUDIMO (sažetak za quick reference) ---
   {
     content:
-      "Šta Solvera nudi: 1) SAJTOVI — paket Start 350€ (7 dana), Biznis 850€, prodavnica ili aplikacija od 1.500€. 2) POSLOVNI SISTEMI — evidencije, zakazivanja, pregledne table, onlajn platforme, od 1.500€. 3) AI ASISTENT NA SAJTU — obučen na vašim podacima, 24/7, uzima kontakt, od 450€. 4) AI ASISTENT NA TELEFONU — javlja se umesto vas, srpski glas, zakazuje termine, od 990€. 5) AI AUTOMATIZACIJA — obrada dokumenata, razvrstavanje mejlova, sažeci, od 1.200€. Uz sve: Partner paket posle isporuke i besplatan probni sajt za 48h pre uplate. Solvera NE radi Zapier-tip opšte workflow automatizacije.",
+      "Šta Solvera nudi: 1) SAJTOVI — paket Start 350€ (7 dana), Biznis 850€, prodavnica ili aplikacija od 1.500€. 2) POSLOVNI SISTEMI — evidencije, zakazivanja, pregledne table, onlajn platforme, od 1.500€. 3) AI ASISTENT NA SAJTU — obučen na vašim podacima, 24/7, uzima kontakt, od 450€. 4) AI ASISTENT NA TELEFONU — javlja se umesto vas, srpski glas, prima porudžbine i zakazuje termine, izrada 990€, mesečno od 119€. 5) AI AUTOMATIZACIJA — obrada dokumenata, razvrstavanje mejlova, sažeci, od 1.200€. Uz sve: Partner paket posle isporuke i besplatan probni sajt za 48h pre uplate. Solvera NE radi Zapier-tip opšte workflow automatizacije.",
     locale: "sr",
     category: "services",
   },

@@ -22,7 +22,7 @@ const serviceSublinks = [
   { id: "websites", icon: Globe, titleKey: "Services.websites.title" },
   { id: "enterprise", icon: Building2, titleKey: "Services.enterprise.title" },
   { id: "chatbot", icon: MessageSquare, titleKey: "Services.chatbot.title" },
-  { id: "voice", icon: Phone, titleKey: "Services.voice.title" },
+  { id: "voice", icon: Phone, titleKey: "ServicesOverview.voice.title" },
   { id: "aiIntegrations", icon: Sparkles, titleKey: "Services.aiIntegrations.title" },
 ];
 
@@ -141,6 +141,13 @@ export function Navbar() {
                                   className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-foreground-muted hover:bg-surface-tertiary hover:text-foreground transition-colors"
                                 >
                                   {t("Services.viewAll")}
+                                </Link>
+                                <Link
+                                  href="/za/restorani"
+                                  onClick={() => setServicesOpen(false)}
+                                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-foreground-muted hover:bg-surface-tertiary hover:text-foreground transition-colors"
+                                >
+                                  Za restorane i picerije
                                 </Link>
                                 <Link
                                   href="/za/skole-jezika"

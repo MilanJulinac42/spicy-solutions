@@ -87,9 +87,9 @@
       "price": "Od 450€ · Partner paket od 39€ mesečno"
     },
     "voice": {
-      "title": "AI Voice — prima pozive",
-      "description": "Frizerski salon, ordinacija, turistička agencija — klijenti zovu kad ne radite ili kad ste zauzeti. Izgubljeni pozivi = izgubljeni klijenti. AI voice agent prima poziv, razume zahtev na srpskom, zakazuje termin ili prebacuje vama kad je potrebno.",
-      "price": "Od 990€ · Partner paket od 79€ mesečno"
+      "title": "AI telefonski asistent",
+      "description": "Kupci zovu kad ste u gužvi ili kad ne radite. Asistent se javi na srpskom, primi porudžbinu, zakaže termin ili zabeleži ko treba da bude pozvan. Nijedan poziv ne ostaje bez odgovora.",
+      "price": "Izrada 990€ · mesečno od 119€"
     },
     "aiIntegrations": {
       "title": "AI automatizacija",
@@ -310,54 +310,54 @@
       }
     },
     "voice": {
-      "title": "AI Voice — prima pozive umesto vas",
-      "description": "AI agent na vašem telefonskom broju. Javlja se, razume šta gostu/klijentu treba, rezerviše termin, daje informacije ili prebacuje vama. Prirodan glas, srpski jezik, niska latencija.",
-      "comparison": "Bot odgovara dok ste na sastanku ili posle radnog vremena. Nijedan poziv ne ostaje neodgovoren.",
+      "title": "AI telefonski asistent koji se javlja kad vi ne možete",
+      "description": "Javi se u vaše ime, razume šta kupac traži i završi posao: upiše porudžbinu, zakaže termin ili odgovori na pitanje. Na srpskom, po vašim cenama i pravilima.",
+      "comparison": "Javlja se i u gužvi, i uveče, i vikendom. Propušten poziv više ne znači propuštenog kupca.",
       "features": {
-        "f1": "Prirodan AI glas (srpski) — ne robotski, ne dosadan",
-        "f2": "Vaš broj telefona ostaje isti — samo dobija asistenta koji se javlja",
-        "f3": "Rezervacije, česta pitanja, prikupljanje upita — po vašem načinu rada",
-        "f4": "Prebacuje poziv na vas ili zaposlenog kad zatreba",
-        "f5": "Zapis svakog razgovora na jednom mestu — znate šta klijenti pitaju"
+        "f1": "Prirodan srpski glas, koji birate sami",
+        "f2": "Radi na novom broju ili preusmeravanjem poziva sa vašeg postojećeg",
+        "f3": "Prima porudžbine, zakazuje termine i odgovara na pitanja, po vašem načinu rada",
+        "f4": "Kad ne može da reši, uzme ime i broj da kupca pozove vaš kolega",
+        "f5": "Cene i zbir računa program po vašem cenovniku, asistent ih ne procenjuje"
       },
       "detail": {
-        "extendedDescription": "Kako radi: poziv stiže → AI se javlja u vaš ime → vodi razgovor po dogovorenom toku → akcija (rezervacija u kalendaru, slanje SMS-a, prosleđivanje vama). Sve zabeleženo, transkriptovano i merljivo.",
-        "examplesTitle": "Tipični scenariji",
+        "extendedDescription": "Prima porudžbine, zakazuje termine i odgovara na pitanja, na srpskom. Ne morate da mi verujete na reč: pozovite ga odmah, iz pregledača.",
+        "examplesTitle": "Kome najviše koristi",
         "examples": {
           "e1": {
-            "title": "Recepcija za salon/kliniku",
-            "description": "AI prima poziv, pita šta klijent želi, proverava slobodne termine u kalendaru i rezerviše. Vi vidite samo zauzet termin."
+            "title": "Restorani i picerije",
+            "description": "U petak uveče telefon zvoni, a svi su zauzeti. Asistent primi porudžbinu, ponovi je kupcu i pošalje je lokalu."
           },
           "e2": {
-            "title": "Posle radnog vremena za uslužnu firmu",
-            "description": "Klijent zove u 22h — AI zabeleži problem, prioritet i kontakt, sutra ujutro imate sve sumarizovano."
+            "title": "Saloni i ordinacije",
+            "description": "Radite sa klijentom i ne možete da se javite. Asistent kaže cenu, ponudi slobodan termin i upiše ga."
           },
           "e3": {
-            "title": "Pozivi koje asistent sam obavlja",
-            "description": "AI zove klijente da potvrdi termin, obavesti o promenama ili prikupi povratnu informaciju nakon usluge."
+            "title": "Servisi i majstori",
+            "description": "Klijent zove u 22h. Asistent zabeleži problem, adresu i broj, a vi ujutru imate uredan spisak."
           },
           "e4": {
-            "title": "Kvalifikacija leadova",
-            "description": "Asistent razgovara sa zainteresovanim klijentom, proveri šta mu treba i koliki je budžet, pa vam prosledi pripremljen upit."
+            "title": "Agencije i prodaja",
+            "description": "Asistent pita šta je kupcu potrebno i koliki je budžet, pa vam prosledi pripremljen upit."
           }
         },
         "faqTitle": "Česta pitanja",
         "faq": {
           "q1": {
             "question": "Da li zvuči kao robot?",
-            "answer": "Ne. Glas je prirodan — ima pauze, naglasak i ton kao kod čoveka. Većina ljudi na početku ne primeti da priča sa računarom. Ako želite, možemo napraviti da zvuči kao vaš glas ili glas vašeg zaposlenog."
+            "answer": "Čujte sami, demo je na ovoj stranici. Glas je srpski, sa pauzama i naglaskom kao kod čoveka. Ako ga kupac pita, asistent iskreno kaže da je virtuelan."
           },
           "q2": {
             "question": "Šta ako ne razume šta klijent traži?",
-            "answer": "Onda kaže: „Da vas prebacim kolegi koji će vam pomoći detaljnije?“ i poziv prosledi vama. Vi već vidite zapisano šta je klijent tražio, pa ne mora sve da priča ispočetka."
+            "answer": "Zamoli kupca da ponovi. Ako ni tada ne razume ili kupac traži čoveka, uzme ime i broj i zabeleži o čemu se radi, da ga pozove vaš kolega. Porudžbinu uvek ponovi i zaključi je tek kad kupac potvrdi."
           },
           "q3": {
             "question": "Koliko košta?",
-            "answer": "Izrada kreće od 990 evra, a tačan iznos zavisi od toga šta asistent treba da radi — samo da se javlja i daje informacije, ili i da zakazuje i upisuje podatke. Partner paket je od 79 evra mesečno i u njega je uključeno do 200 minuta razgovora; preko toga se plaća 0,20 evra po minutu."
+            "answer": "Izrada je 990 evra: 490 pre početka, a 500 tek ako nastavite posle probnog meseca. Mesečno birate: 249 evra sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 evra po minutu), ili 119 evra, a potrošnju plaćate direktno preko svojih naloga."
           },
           "q4": {
             "question": "Koliko traje dok ne proradi?",
-            "answer": "Dve do četiri nedelje. Prvo se dogovorimo šta asistent treba da priča i šta sme sam da uradi. Zatim ga povežem sa vašim kalendarom i brojem telefona. Na kraju slušamo prve razgovore i doterujemo ga dok ne bude kako treba."
+            "answer": "Dve do četiri nedelje od potpisa i podataka koje pošaljete. Prvo podesim asistenta po vašim cenama i pravilima, pa vaši ljudi zovu i pokušavaju da ga zbune. Zatim ide probni mesec sa pravim pozivima."
           }
         },
         "ctaText": "Besplatan probni asistent"
@@ -775,16 +775,16 @@
         "postLaunch": "Mesečno doterivanje AI uputstava (uključeno prva tri meseca). Prelazak na bolji ili jeftiniji model kada se pojavi — po fiksnoj ceni."
       },
       "voice": {
-        "label": "AI Voice",
-        "overview": "AI agent na vašem telefonskom broju — prima pozive, vodi razgovor, rezerviše termine ili prebacuje vama. Prirodan srpski glas, niska latencija.",
+        "label": "AI telefonski asistent",
+        "overview": "Asistent koji se javlja na telefon: vodi razgovor, prima porudžbine, zakazuje termine i beleži ko treba da bude pozvan. Na srpskom.",
         "phases": {
           "scripting": {
             "name": "Skript i tok poziva",
-            "description": "Sastanak — definišemo tipove poziva, šta AI sme da uradi sam, kad prebacuje na vas, koje informacije mora da prikupi.",
+            "description": "Sastanak na kom definišemo vrste poziva, šta asistent sme da uradi sam, kad uzima broj da pozove vaš kolega i koje podatke mora da prikupi.",
             "deliverables": [
               "Dijagram toka poziva",
               "Tabela sa primerima dijaloga",
-              "Lista akcija (rezervacija, prebacivanje, slanje SMS-a)"
+              "Lista radnji (porudžbina, termin, povratni poziv)"
             ]
           },
           "voice": {
@@ -870,7 +870,7 @@
         "select": "Izaberite opciju",
         "audit": "Besplatna konsultacija",
         "chatbot": "AI Chatbot na sajtu",
-        "voice": "AI Voice — prima pozive",
+        "voice": "AI telefonski asistent",
         "aiIntegrations": "AI automatizacija",
         "websites": "Sajt / Web aplikacija",
         "enterprise": "Poslovni sistem",
@@ -909,7 +909,7 @@
         "i5": "Broj telefona i delatnost — isključivo ako sami zatražite demo poziv AI voice agenta. Broj se koristi samo za taj dogovoreni poziv, ne prosleđuje se trećim licima i briše se na vaš zahtev."
       },
       "p2": "Pored toga, sajt koristi Google Analytics 4 za merenje posećenosti i uspešnosti oglasa. Ako prihvatite kolačiće, beleže se podaci o korišćenju sajta — koje stranice posećujete, koliko se zadržavate, sa kog uređaja i iz koje zemlje dolazite, i osnovne radnje (na primer otvaranje chata ili slanje forme). Ako kolačiće odbijete, ne postavlja se nijedan kolačić: Google dobija samo anonimne signale bez identifikatora (na primer da je stranica otvorena ili forma poslata), koje koristi za zbirnu statistiku. IP adresa se anonimizuje, a ti podaci se ne povezuju sa vašim imenom ni imejlom. Obradu vrši Google kao pružalac usluge. Izbor možete promeniti u svakom trenutku.",
-      "p3": "Chat na sajtu čuva istoriju razgovora samo u vašem pregledaču, tokom te posete. Ako u razgovoru ostavite imejl, poruka se čuva kao upit kako bih mogao da vam odgovorim. Kada pošaljete formu ili ostavite imejl u chatu, uz upit dobijam i podatak odakle ste došli na sajt (na primer sa Google pretrage) i koje ste stranice otvorili tokom te posete. Taj podatak se ne čuva na vašem uređaju i ne šalje se dok sami ne pošaljete upit."
+      "p3": "Chat na sajtu čuva istoriju razgovora samo u vašem pregledaču, tokom te posete. Ako u razgovoru ostavite imejl, poruka se čuva kao upit kako bih mogao da vam odgovorim. Kada pošaljete formu ili ostavite imejl u chatu, uz upit dobijam i podatak odakle ste došli na sajt (na primer sa Google pretrage) i koje ste stranice otvorili tokom te posete. Taj podatak se ne čuva na vašem uređaju i ne šalje se dok sami ne pošaljete upit. Kada koristite glasovni demo, vaš govor obrađuje OpenAI, a glas asistenta pravi ElevenLabs. Porudžbina iz demoa se ne čuva kod mene, a pravo ime, adresu i broj ne morate da kažete."
     },
     "section2": {
       "title": "Kako koristim vaše podatke",
@@ -1217,7 +1217,7 @@
         "subtypeLabel": "Koji tip AI rešenja vas zanima?",
         "subtypes": {
           "chatbot": "AI Chatbot (sajt / Instagram / Messenger)",
-          "voice": "AI Voice agent (prima pozive)",
+          "voice": "AI telefonski asistent (prima pozive)",
           "assistant": "Interni AI asistent (tim, dokumenti)",
           "integration": "AI integracija u proces (email, fakture, izveštaji)",
           "other": "Nešto drugo / nisam siguran"
@@ -1380,7 +1380,7 @@
           "lead": "Asistent koji na srpskom odgovara na pitanja i zakazuje termine, i automatizacija posla koji se ponavlja.",
           "bullets": [
             "Asistent na sajtu — od 450€",
-            "Asistent koji se javlja na telefon — od 990€",
+            "Asistent koji se javlja na telefon — 990€",
             "Automatizacija mejlova i dokumenata — od 1.200€"
           ],
           "price": "450€",
@@ -1454,6 +1454,13 @@
       "subtitle": "Pošaljite ime firme i čime se bavite. Za 48h dobijate probnu verziju napravljenu za vas. Plaćate tek kad vidite nešto što vam se sviđa.",
       "primary": "Besplatan probni sajt",
       "whatsapp": "Pišite na WhatsApp"
+    },
+    "ctaVoice": {
+      "title": "Čujte asistenta za svoj posao",
+      "accent": "pre nego što platite.",
+      "subtitle": "Pošaljite ime firme i čime se bavite. Za 48h dobijate probnog asistenta podešenog za vas.",
+      "primary": "Besplatan probni asistent",
+      "whatsapp": "Pišite na WhatsApp"
     }
   },
   "Pricing": {
@@ -1481,7 +1488,9 @@
     "systemProofLabel": "Primer iz prakse",
     "systemProofTitle": "Spiko Edu: cela škola jezika onlajn za 3 nedelje",
     "systemProofBody": "Kursevi i vežbe koje škola sama pravi, nalozi polaznika, zakazivanje časova sa Zoom-om i plaćanje karticom — od prvog dana do puštanja u rad za tri nedelje.",
-    "systemProofCta": "Pogledajte studiju slučaja"
+    "systemProofCta": "Pogledajte studiju slučaja",
+    "voice": "AI telefonski asistent",
+    "voiceSub": "Izrada u dva dela i dve mesečne opcije. Asistent je isti, razlika je samo ko plaća potrošnju."
   },
   "Trial": {
     "eyebrow": "Besplatno · Plaćate tek kad vam se svidi",
@@ -1594,7 +1603,7 @@
     "value": "Prosečna vrednost jednog klijenta",
     "monthly": "Mesečno odlazi kod konkurencije",
     "yearly": "Godišnje",
-    "payback": "Asistent na telefonu od 990€ se isplati za",
+    "payback": "Asistent na telefonu za 990€ se isplati za",
     "months": "meseci",
     "month": "mesec",
     "cta": "Probni asistent za vaš posao",

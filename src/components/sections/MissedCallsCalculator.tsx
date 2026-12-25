@@ -7,10 +7,8 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { VOICE_MONTHLY_EUR as VOICE_MONTHLY, VOICE_SETUP_EUR as VOICE_SETUP } from "@/data/pricing";
 
-// Keep in sync with src/data/pricing.ts (voice assistant + its Partner plan).
-const VOICE_SETUP = 990;
-const VOICE_MONTHLY = 79;
 const WEEKS_PER_MONTH = 4.3;
 
 const eur = (n: number) => `${Math.round(n).toLocaleString("sr-RS")}€`;
@@ -55,7 +53,7 @@ function Slider({
 
 export function MissedCallsCalculator() {
   const t = useTranslations("Calculator");
-  const [missed, setMissed] = useState(6);
+  const [missed, setMissed] = useState(10);
   const [rate, setRate] = useState(30);
   const [value, setValue] = useState(40);
 

@@ -252,7 +252,7 @@ export function VoiceDemo() {
   const mmss = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`;
 
   return (
-    <div className="rounded-2xl border border-border-default bg-surface p-6 md:p-8">
+    <div className="p-6 md:p-8">
       <div className="flex flex-col items-center text-center">
         {/* Orb */}
         <div className="relative mb-5 flex h-24 w-24 items-center justify-center">
@@ -281,20 +281,20 @@ export function VoiceDemo() {
         </div>
 
         <h3 className="mb-1.5 text-lg font-semibold text-foreground">
-          {status === "idle" && "Pričaj sa AI agentom"}
+          {status === "idle" && "Pitajte asistenta Solvere"}
           {status === "connecting" && "Povezujem…"}
-          {isLive && (isSpeaking ? "AI govori…" : "Slušam te…")}
+          {isLive && (isSpeaking ? "Asistent govori…" : "Slušam Vas…")}
           {status === "ended" && "Razgovor završen"}
           {status === "error" && "Greška"}
         </h3>
 
         <p className="mb-5 max-w-md text-sm leading-relaxed text-foreground-muted">
           {status === "idle" &&
-            "Klikni, dozvoli mikrofon i pričaj kao da zoveš telefonom. Pitaj ga za cene, usluge ili proces rada."}
+            "Dozvolite mikrofon i pričajte kao telefonom. Pitajte za cene, usluge ili način rada."}
           {status === "connecting" && "Traži se dozvola za mikrofon i uspostavlja veza."}
           {isLive && `Preostalo vreme: ${mmss}`}
           {status === "ended" &&
-            "Razgovor je završen — prekida se i kad se ne priča, da demo ne troši bez potrebe. Možeš ponovo."}
+            "Razgovor je završen — prekida se i kad se ne priča, da demo ne troši bez potrebe. Možete ponovo."}
           {status === "error" && error}
         </p>
 
@@ -312,7 +312,7 @@ export function VoiceDemo() {
             className="inline-flex items-center gap-2 rounded-xl bg-spicy-400 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spicy-400/30 transition-colors hover:bg-spicy-500 disabled:opacity-50"
           >
             <Mic className="h-4 w-4" />
-            {status === "ended" || status === "error" ? "Probaj ponovo" : "Započni razgovor"}
+            {status === "ended" || status === "error" ? "Probajte ponovo" : "Započnite razgovor"}
           </button>
         ) : (
           <button
@@ -353,7 +353,7 @@ export function VoiceDemo() {
                   }`}
                 >
                   <span className="mr-1.5 font-medium text-foreground-muted">
-                    {line.role === "user" ? "Ti:" : "AI:"}
+                    {line.role === "user" ? "Vi:" : "Asistent:"}
                   </span>
                   {line.text}
                 </div>

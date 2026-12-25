@@ -121,7 +121,7 @@ export const localBusinessSchema = {
       },
       {
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "AI Voice agent na srpskom" },
+        itemOffered: { "@type": "Service", name: "AI telefonski asistent na srpskom" },
       },
       {
         "@type": "Offer",
@@ -167,9 +167,9 @@ const SERVICE_DATA: Record<
     serviceType: "AI chatbot development",
   },
   voice: {
-    name: "AI Voice agent — prima pozive",
+    name: "AI telefonski asistent",
     description:
-      "AI agent na vašem telefonskom broju koji prima pozive, vodi razgovor, rezerviše termine i prebacuje vama. Twilio, LiveKit, ElevenLabs, OpenAI Realtime.",
+      "Asistent koji se javlja na telefon na srpskom: prima porudžbine, zakazuje termine, odgovara na pitanja i beleži ko treba da bude pozvan.",
     serviceType: "Voice AI agent development",
   },
   aiIntegrations: {

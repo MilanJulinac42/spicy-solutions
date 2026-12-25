@@ -43,6 +43,7 @@ const STEPS = [
 ];
 
 const INDUSTRIES = [
+  "Restoran / picerija",
   "Ordinacija / klinika",
   "Frizerski / kozmetički salon",
   "Agencija (turistička, nekretnine…)",
@@ -136,8 +137,7 @@ export function VoiceDemoBooking() {
             Zakažite demo razgovor
           </h2>
           <p className="text-base md:text-lg text-foreground-muted leading-relaxed">
-            Ne pušta se javan broj koji svako zove — agent se prvo podesi za Vašu
-            delatnost, pa čujete kako bi zvučao kod Vas, a ne uopšteni robot.
+            Demo iznad je izmišljena picerija. Ovde zakazujete razgovor sa asistentom koji je podešen za Vašu delatnost, pa čujete kako bi zvučao kod Vas.
           </p>
         </motion.div>
 
@@ -257,7 +257,7 @@ export function VoiceDemoBooking() {
                     className="w-full rounded-lg border border-border-default bg-surface-secondary px-3 py-2.5 text-sm text-foreground outline-none transition-all focus:border-spicy-400 focus:ring-2 focus:ring-spicy-400/50"
                   >
                     <option value="" disabled>
-                      Izaberi delatnost
+                      Izaberite delatnost
                     </option>
                     {INDUSTRIES.map((ind) => (
                       <option key={ind} value={ind}>
@@ -270,7 +270,7 @@ export function VoiceDemoBooking() {
 
               <div>
                 <label htmlFor="vd-time" className="mb-1.5 block text-sm font-medium text-foreground">
-                  Kada ti odgovara
+                  Kada Vam odgovara
                 </label>
                 <select
                   id="vd-time"
@@ -280,7 +280,7 @@ export function VoiceDemoBooking() {
                   className="w-full rounded-lg border border-border-default bg-surface-secondary px-3 py-2.5 text-sm text-foreground outline-none transition-all focus:border-spicy-400 focus:ring-2 focus:ring-spicy-400/50"
                 >
                   <option value="" disabled>
-                    Izaberi termin
+                    Izaberite termin
                   </option>
                   {TIME_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
@@ -292,7 +292,7 @@ export function VoiceDemoBooking() {
 
               <div>
                 <label htmlFor="vd-note" className="mb-1.5 block text-sm font-medium text-foreground">
-                  Šta bi hteo da AI odradi na pozivu{" "}
+                  Šta bi asistent trebalo da radi{" "}
                   <span className="text-foreground-muted">(opciono)</span>
                 </label>
                 <textarea
@@ -338,7 +338,7 @@ export function VoiceDemoBooking() {
               </button>
 
               <p className="text-center text-xs text-foreground-muted">
-                Demo je besplatan, a posle poziva dobijaš transkript i iskrenu
+                Demo je besplatan, a posle poziva dobijate transkript i iskrenu
                 procenu.
               </p>
             </form>

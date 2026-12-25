@@ -17,9 +17,42 @@ export type Niche = {
   solutions: { title: string; body: string; price: string; href: string }[];
   proof: { label: string; title: string; body: string; href: string; cta: string };
   trialService: "sajt" | "asistent" | "sistem";
+  /** Phone-assistant page: live demo, its prices and matching buttons. */
+  phone?: boolean;
 };
 
 export const niches: Niche[] = [
+  {
+    slug: "restorani",
+    name: "Restorani i picerije",
+    metaTitle: "AI telefonski asistent za restorane i picerije",
+    metaDescription:
+      "Prima telefonske porudžbine na srpskom kad je gužva: po vašem meniju, sa tačnim zbirom. Poručite probnu picu uživo na sajtu. Izrada 990€.",
+    eyebrow: "Za restorane i picerije",
+    title: "Kad je gužva i niko ne stiže do telefona,",
+    accent: "asistent prima porudžbine.",
+    subtitle:
+      "Javlja se na srpskom, upisuje porudžbinu po vašem meniju i šalje je lokalu. Porudžbina stiže direktno vama, ne preko aplikacije za dostavu.",
+    pains: [
+      { title: "Petak uveče, telefon zvoni", body: "Kuhinja gori, konobari trče, a neko drži telefon između ramena i uveta. Ko ne dobije odgovor, poruči na drugom mestu." },
+      { title: "Pogrešno zapisana porudžbina", body: "Bez pečuraka ili sa pečurkama? U buci se lako pogreši, a pogrešnu picu plaćate vi." },
+      { title: "Čovek samo za telefon", body: "U špicu vam treba neko ko se samo javlja, a ostatak dana nema šta da radi." },
+    ],
+    solutions: [
+      { title: "Asistent na telefonu", body: "Upiše stavke, napomene, adresu i broj, ponovi sve kupcu i zaključi tek kad on potvrdi. Reklamacije zabeleži da ih pozove vaš kolega.", price: "990€", href: "/usluge/voice" },
+      { title: "Sajt sa menijem", body: "Meni koji se lako čita sa telefona, radno vreme, lokacija i poručivanje.", price: "od 850€", href: "/usluge/websites" },
+      { title: "Povezivanje sa kasom", body: "Porudžbina ide pravo u program koji već koristite. Pre ponude proverim da li program to dozvoljava.", price: "po dogovoru", href: "/kontakt?service=voice" },
+    ],
+    proof: {
+      label: "Probajte sami",
+      title: "Poručite picu od asistenta",
+      body: "Forno je izmišljena picerija. Pozovite je iz pregledača i gledajte kako se porudžbina upisuje dok pričate.",
+      href: "#demo",
+      cta: "Poručite probnu picu",
+    },
+    trialService: "asistent",
+    phone: true,
+  },
   {
     slug: "skole-jezika",
     name: "Škole jezika",
@@ -68,7 +101,7 @@ export const niches: Niche[] = [
     ],
     solutions: [
       { title: "Sajt sa online zakazivanjem", body: "Usluge, cene i slobodni termini — mušterija sama izabere i zakaže, i danju i noću.", price: "od 850€", href: "/usluge/websites" },
-      { title: "Asistent na telefonu", body: "Javlja se u ime salona, kaže cenu, zakaže termin ili prebaci vama kad treba. Može i da pozove radi potvrde termina.", price: "od 990€", href: "/usluge/voice" },
+      { title: "Asistent na telefonu", body: "Javlja se u ime salona, kaže cenu i zakaže termin. Kad ne može da reši, zabeleži ko je zvao da mu se javite.", price: "990€", href: "/usluge/voice" },
       { title: "Asistent na sajtu", body: "Odgovara na pitanja o uslugama i cenama i uzima kontakt kad vi ne stižete.", price: "od 450€", href: "/usluge/chatbot" },
     ],
     proof: {

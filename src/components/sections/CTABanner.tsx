@@ -17,8 +17,9 @@ const WHATSAPP_URL = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=
  * full-bleed colour band — it has to feel like the rest of the page, only
  * brighter, not like a different site.
  */
-export function CTABanner() {
-  const t = useTranslations("Home.cta");
+export function CTABanner({ variant }: { variant?: "voice" }) {
+  const t = useTranslations(variant === "voice" ? "Home.ctaVoice" : "Home.cta");
+  const href = variant === "voice" ? "/probni-sajt?usluga=asistent" : "/probni-sajt";
 
   return (
     <section className="pt-4 pb-24 md:pb-32">
@@ -46,9 +47,9 @@ export function CTABanner() {
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
-                href="/probni-sajt"
+                href={href}
                 onClick={() =>
-                  trackEvent("cta_click", { cta_location: "cta_banner", cta_label: "trial", destination: "/probni-sajt" })
+                  trackEvent("cta_click", { cta_location: "cta_banner", cta_label: variant === "voice" ? "trial_voice" : "trial", destination: href })
                 }
                 className="btn-metal group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
               >

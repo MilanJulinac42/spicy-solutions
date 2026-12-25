@@ -21,11 +21,11 @@ export function VoiceDemoCTA() {
 
       <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
         <PhoneCall className="h-5 w-5 shrink-0 text-spicy-300" />
-        <span>Čuj kako zvuči — pričaj sa njim odmah</span>
+        <span>Poručite picu od asistenta</span>
       </h3>
       <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">
-        Na stranici usluge stoji živ glasovni asistent. Dozvoliš mikrofon i pričaš
-        sa njim kao preko telefona — pitaj ga za cene ili kako to radi.
+        Pozovite izmišljenu piceriju Forno iz pregledača i gledajte kako se
+        porudžbina upisuje dok pričate.
       </p>
 
       <Link
@@ -33,7 +33,7 @@ export function VoiceDemoCTA() {
         className="group mt-4 inline-flex items-center gap-2 rounded-xl bg-spicy-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-spicy-500/25 transition-colors hover:bg-spicy-600"
       >
         <PhoneCall className="h-4 w-4" />
-        <span>Probaj glasovni demo</span>
+        <span>Probajte demo</span>
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
     </div>
