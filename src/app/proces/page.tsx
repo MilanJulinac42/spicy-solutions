@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import {
   Eye,
   MessageSquare,
@@ -17,7 +16,6 @@ import {
   CheckCircle2,
   ChevronDown,
   MessageCircle,
-  ArrowRight,
   Search,
   Palette,
   Code2,
@@ -32,9 +30,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { CTABanner } from "@/components/sections/CTABanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { trackEvent } from "@/lib/analytics";
 
 type TrackId = "websites" | "enterprise" | "ai" | "voice";
 
@@ -129,8 +127,8 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
           className="absolute w-40 h-40 md:w-48 md:h-48 rounded-full border-2 border-spicy-400/40"
         >
-          <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-spicy-400 shadow-[0_0_12px_rgba(255,90,31,0.8)]" />
-          <div className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-spicy-400/80 shadow-[0_0_8px_rgba(255,90,31,0.6)]" />
+          <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-spicy-400 shadow-[0_0_12px_rgba(240,120,92,0.8)]" />
+          <div className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-spicy-400/80 shadow-[0_0_8px_rgba(240,120,92,0.6)]" />
         </motion.div>
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
@@ -140,7 +138,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ scale: [1, 1.06, 1] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_20px_rgba(255,90,31,0.3)]"
+          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_20px_rgba(240,120,92,0.3)]"
         >
           <Search className="w-8 h-8 text-spicy-400" />
         </motion.div>
@@ -193,7 +191,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
           <motion.div
             animate={{ scale: [1, 1.08, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-14 h-14 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(255,90,31,0.35)]"
+            className="w-14 h-14 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(240,120,92,0.35)]"
           >
             <Code2 className="w-7 h-7 text-spicy-400" />
           </motion.div>
@@ -211,7 +209,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
               key={i}
               animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }}
               transition={{ duration: 1, repeat: Infinity, delay: i * 0.18 }}
-              className="w-2 h-2 rounded-full bg-spicy-400 shadow-[0_0_8px_rgba(255,90,31,0.6)]"
+              className="w-2 h-2 rounded-full bg-spicy-400 shadow-[0_0_8px_rgba(240,120,92,0.6)]"
             />
           ))}
         </div>
@@ -237,7 +235,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ y: [0, -14, 0], rotate: [-2, 2, -2] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center z-10 shadow-[0_0_24px_rgba(255,90,31,0.4)]"
+          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center z-10 shadow-[0_0_24px_rgba(240,120,92,0.4)]"
         >
           <Rocket className="w-8 h-8 text-spicy-400" />
         </motion.div>
@@ -246,7 +244,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
             key={i}
             animate={{ y: [60, -110], opacity: [0, 1, 0] }}
             transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.18, ease: "easeOut" }}
-            className="absolute w-1 h-14 bg-gradient-to-t from-spicy-400/0 via-spicy-400/90 to-spicy-400 rounded-full shadow-[0_0_12px_rgba(255,90,31,0.8)]"
+            className="absolute w-1 h-14 bg-gradient-to-t from-spicy-400/0 via-spicy-400/90 to-spicy-400 rounded-full shadow-[0_0_12px_rgba(240,120,92,0.8)]"
             style={{ left: `${28 + i * 6}%` }}
           />
         ))}
@@ -293,7 +291,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_20px_rgba(255,90,31,0.35)] z-10"
+          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_20px_rgba(240,120,92,0.35)] z-10"
         >
           <Ruler className="w-8 h-8 text-spicy-400" />
         </motion.div>
@@ -327,7 +325,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(255,90,31,0.4)] z-10"
+          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(240,120,92,0.4)] z-10"
         >
           <Database className="w-8 h-8 text-spicy-400" />
         </motion.div>
@@ -345,7 +343,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
               delay: i * 0.25,
               ease: "easeIn",
             }}
-            className="absolute w-2 h-2 rounded-full bg-spicy-400 shadow-[0_0_8px_rgba(255,90,31,0.7)]"
+            className="absolute w-2 h-2 rounded-full bg-spicy-400 shadow-[0_0_8px_rgba(240,120,92,0.7)]"
             style={{ left: `${32 + i * 6}%`, top: "15%" }}
           />
         ))}
@@ -381,7 +379,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
                 times: [0, 0.25, 0.9, 1],
                 ease: "easeOut",
               }}
-              className={`rounded-lg border-2 border-spicy-400/60 bg-spicy-400/15 shadow-[0_0_12px_rgba(255,90,31,0.25)] ${
+              className={`rounded-lg border-2 border-spicy-400/60 bg-spicy-400/15 shadow-[0_0_12px_rgba(240,120,92,0.25)] ${
                 i === 2
                   ? "w-14 h-7 flex items-center justify-center"
                   : i === 1
@@ -410,7 +408,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(255,90,31,0.4)] z-10"
+          className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(240,120,92,0.4)] z-10"
         >
           <RefreshCw className="w-8 h-8 text-spicy-400" />
         </motion.div>
@@ -431,7 +429,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
                 delay: i * 0.25,
                 ease: "easeInOut",
               }}
-              className="absolute w-2 h-2 rounded-full bg-spicy-400 shadow-[0_0_8px_rgba(255,90,31,0.7)]"
+              className="absolute w-2 h-2 rounded-full bg-spicy-400 shadow-[0_0_8px_rgba(240,120,92,0.7)]"
               style={{
                 left: `calc(50% + ${Math.cos(angle) * r}px - 4px)`,
                 top: `calc(50% + ${Math.sin(angle) * r}px - 4px)`,
@@ -473,15 +471,15 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ opacity: [0, 0, 1, 1, 0], y: [8, 8, 0, 0, -4], scale: [0.9, 0.9, 1, 1, 0.95] }}
           transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.35, 0.5, 0.85, 1], ease: "easeOut" }}
-          className="absolute bottom-6 right-[14%] w-32 h-12 rounded-2xl rounded-br-sm bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(255,90,31,0.3)]"
+          className="absolute bottom-6 right-[14%] w-32 h-12 rounded-2xl rounded-br-sm bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(240,120,92,0.3)]"
         >
           <MessageSquareText className="w-5 h-5 text-spicy-400" />
           <motion.div
             animate={{ scale: [0, 0, 1.2, 1, 1] }}
             transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.5, 0.6, 0.7, 1], ease: "backOut" }}
-            className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/70 flex items-center justify-center"
+            className="w-5 h-5 rounded-full bg-spicy-300/20 border border-spicy-300/70 flex items-center justify-center"
           >
-            <Check className="w-3 h-3 text-emerald-400" strokeWidth={3} />
+            <Check className="w-3 h-3 text-spicy-300" strokeWidth={3} />
           </motion.div>
         </motion.div>
       </div>
@@ -513,9 +511,9 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
             <motion.div
               key={i}
               animate={{ scale: [1, 1.15, 1], boxShadow: [
-                "0 0 0px rgba(255,90,31,0.3)",
-                "0 0 20px rgba(255,90,31,0.6)",
-                "0 0 0px rgba(255,90,31,0.3)",
+                "0 0 0px rgba(240,120,92,0.3)",
+                "0 0 20px rgba(240,120,92,0.6)",
+                "0 0 0px rgba(240,120,92,0.3)",
               ] }}
               transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: "easeInOut" }}
               className="w-12 h-12 rounded-xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center"
@@ -528,7 +526,7 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
         <motion.div
           animate={{ left: ["18%", "50%", "82%"], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 2.4, repeat: Infinity, times: [0, 0.1, 0.9, 1], ease: "easeInOut" }}
-          className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-spicy-400 shadow-[0_0_14px_rgba(255,90,31,0.9)]"
+          className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-spicy-400 shadow-[0_0_14px_rgba(240,120,92,0.9)]"
         />
       </div>
     );
@@ -558,14 +556,14 @@ function PhaseVisual({ anim }: { anim: PhaseAnimKey }) {
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: [0, 1, 1], opacity: [0, 1, 0] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-          style={{ filter: "drop-shadow(0 0 6px rgba(255,90,31,0.6))" }}
+          style={{ filter: "drop-shadow(0 0 6px rgba(240,120,92,0.6))" }}
         />
       </svg>
       {/* Central activity badge */}
       <motion.div
         animate={{ scale: [1, 1.12, 1] }}
         transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-        className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(255,90,31,0.4)] z-10"
+        className="relative w-16 h-16 rounded-2xl bg-spicy-400/20 border-2 border-spicy-400/60 flex items-center justify-center shadow-[0_0_24px_rgba(240,120,92,0.4)] z-10"
       >
         <Activity className="w-8 h-8 text-spicy-400" />
       </motion.div>
@@ -731,7 +729,7 @@ export default function ProcessPage() {
                                 `Process.tracks.${activeTrack}.phases.${phase.key}.deliverables`
                               ) as string[]).map((d, i) => (
                                 <li key={i} className="flex items-start gap-2 text-sm text-foreground-secondary">
-                                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                                  <Check className="w-4 h-4 text-spicy-300 shrink-0 mt-0.5" />
                                   <span>{d}</span>
                                 </li>
                               ))}
@@ -750,10 +748,10 @@ export default function ProcessPage() {
                   transition={{ delay: activeMeta.phases.length * 0.1 + 0.1, duration: 0.4 }}
                   className="absolute left-6 md:left-1/2 -bottom-2 md:-translate-x-1/2 flex items-center gap-2"
                 >
-                  <div className="w-8 h-8 -ml-2 md:-ml-4 rounded-full bg-emerald-500/15 ring-4 ring-surface-secondary flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <div className="w-8 h-8 -ml-2 md:-ml-4 rounded-full bg-spicy-300/15 ring-4 ring-surface-secondary flex items-center justify-center">
+                    <CheckCircle2 className="w-5 h-5 text-spicy-300" />
                   </div>
-                  <span className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider md:hidden">
+                  <span className="text-xs font-mono font-semibold text-spicy-300 uppercase tracking-wider md:hidden">
                     {t("Process.labels.done")}
                   </span>
                 </motion.div>
@@ -865,39 +863,10 @@ export default function ProcessPage() {
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 md:py-28 bg-surface-secondary">
-        <Container>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            variants={fadeInUp}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              {t("Process.cta.title")}
-            </h2>
-            <p className="text-lg text-foreground-muted mb-8">
-              {t("Process.cta.subtitle")}
-            </p>
-            <Link
-              href="/probni-sajt"
-              onClick={() =>
-                trackEvent("cta_click", {
-                  cta_location: "process_page_bottom",
-                  cta_label: "trial",
-                  destination: "/probni-sajt",
-                })
-              }
-              className="btn-metal inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold"
-            >
-              {t("Process.cta.button")}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </motion.div>
-        </Container>
-      </section>
+      <CTABanner
+        location="process_page_bottom"
+        copy={{ title: t("Process.cta.title"), subtitle: t("Process.cta.subtitle"), button: t("Process.cta.button") }}
+      />
     </>
   );
 }

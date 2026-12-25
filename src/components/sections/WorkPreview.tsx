@@ -22,7 +22,7 @@ export function WorkPreview() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold leading-[1.1] text-foreground md:text-5xl">
-              {t("title")} <em className="accent-serif text-[#F0785C]">{t("accent")}</em>
+              {t("title")} <em className="accent-serif text-spicy-300">{t("accent")}</em>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-foreground-muted md:text-lg">{t("subtitle")}</p>
           </div>
@@ -31,7 +31,7 @@ export function WorkPreview() {
             className="group inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary hover:text-foreground transition-colors"
           >
             {t("all")}
-            <ArrowRight className="h-4 w-4 text-[#F0785C] transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 text-spicy-300 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 

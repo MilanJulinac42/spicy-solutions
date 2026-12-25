@@ -74,13 +74,13 @@ export default function DataDeletionPage() {
 
   return (
     <>
-      <section className="pt-32 pb-12 md:pt-40 md:pb-16">
+      <section className="pt-32 pb-16 md:pt-40 md:pb-20">
         <Container>
-          <SectionHeading title={t("title")} subtitle={t("subtitle")} />
+          <SectionHeading as="h1" title={t("title")} subtitle={t("subtitle")} className="!mb-0" />
         </Container>
       </section>
 
-      <section className="pb-20 md:pb-28">
+      <section className="on-paper torn-top py-20 md:py-24">
         <Container>
           <motion.div
             variants={staggerContainer}

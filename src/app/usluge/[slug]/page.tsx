@@ -45,7 +45,7 @@ import { ChatbotPricing } from "@/components/sections/ChatbotPricing";
 import { VoiceDemoBooking } from "@/components/sections/VoiceDemoBooking";
 import { VoiceDemos } from "@/components/voice/VoiceDemos";
 import { START_EVENT } from "@/components/voice/FornoDemo";
-import { VoicePricing } from "@/components/pricing/VoicePricing";
+import { PriceReceipt } from "@/components/pricing/PriceReceipt";
 import { Work } from "@/components/sections/Work";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -102,7 +102,7 @@ export default function ServicePage() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(900px 480px at 80% 10%, rgba(214,186,140,0.09), transparent 62%)" }}
+          style={{ background: "radial-gradient(900px 480px at 80% 10%, rgba(240,120,92,0.09), transparent 62%)" }}
         />
         <Container className="relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -202,32 +202,22 @@ export default function ServicePage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            className="grid grid-cols-1 gap-x-14 md:grid-cols-2"
           >
             {service.features.map((featureKey, index) => {
               const featureIcons = featureIconsMap[slug] || featureIconsMap.websites;
               const FeatureIcon = featureIcons[index] || Globe;
               return (
-                <motion.div key={featureKey} variants={fadeInUp} className="card-matte rounded-3xl p-6">
-                  <span className="medallion h-10 w-10 rounded-xl flex items-center justify-center">
-                    <FeatureIcon className="h-[18px] w-[18px]" />
-                  </span>
-                  <p className="mt-5 text-[15px] font-medium leading-relaxed text-foreground">{t(featureKey)}</p>
+                <motion.div key={featureKey} variants={fadeInUp} className="flex items-start gap-4 border-t border-dashed border-[#4A443E] py-5">
+                  <FeatureIcon className="mt-1 h-[18px] w-[18px] shrink-0 text-spicy-300" />
+                  <p className="text-[17px] leading-relaxed text-foreground">{t(featureKey)}</p>
                 </motion.div>
               );
             })}
-            <motion.div
-              variants={fadeInUp}
-              className="rounded-3xl p-px"
-              style={{ background: "linear-gradient(135deg, rgba(214,186,140,0.5), rgba(255,255,255,0.05) 50%, rgba(214,186,140,0.2))" }}
-            >
-              <div className="h-full rounded-[calc(1.5rem-1px)] bg-surface-secondary p-6 flex items-center">
-                <p className="text-[15px] leading-relaxed text-foreground-secondary italic">
-                  {t(`Services.${slug}.comparison`)}
-                </p>
-              </div>
-            </motion.div>
           </motion.div>
+          <p className="accent-serif mt-12 max-w-3xl text-2xl leading-snug text-spicy-300 md:text-3xl">
+            {t(`Services.${slug}.comparison`)}
+          </p>
         </Container>
       </section>
 
@@ -240,25 +230,21 @@ export default function ServicePage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="grid grid-cols-1 gap-x-14 md:grid-cols-2"
           >
             {["e1", "e2", "e3", "e4"].map((key, index) => {
               const icons = exampleIconsMap[slug] || exampleIconsMap.websites;
               const ExIcon = icons[index];
               return (
-                <motion.div key={key} variants={fadeInUp} className="card-matte rounded-3xl p-6 md:p-8">
-                  <div className="flex items-start gap-5">
-                    <span className="medallion h-11 w-11 shrink-0 rounded-xl flex items-center justify-center">
-                      <ExIcon className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground">
-                        {t(`Services.${slug}.detail.examples.${key}.title`)}
-                      </h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">
-                        {t(`Services.${slug}.detail.examples.${key}.description`)}
-                      </p>
-                    </div>
+                <motion.div key={key} variants={fadeInUp} className="flex items-start gap-5 border-t border-dashed border-[#4A443E] py-7">
+                  <ExIcon className="mt-1 h-5 w-5 shrink-0 text-spicy-300" />
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground">
+                      {t(`Services.${slug}.detail.examples.${key}.title`)}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">
+                      {t(`Services.${slug}.detail.examples.${key}.description`)}
+                    </p>
                   </div>
                 </motion.div>
               );
@@ -270,7 +256,7 @@ export default function ServicePage() {
       {/* Pricing — only on the chatbot service page */}
       {slug === "chatbot" && <ChatbotPricing />}
 
-      {slug === "voice" && <VoicePricing />}
+      {slug === "voice" && <PriceReceipt />}
 
       {/* Gated demo booking — only on the voice service page */}
       {slug === "voice" && <VoiceDemoBooking />}

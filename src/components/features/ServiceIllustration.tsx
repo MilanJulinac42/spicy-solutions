@@ -53,7 +53,7 @@ function WebsiteIllustration() {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.4, duration: 0.4 }}
           viewport={{ once: true }}
-          className="w-24 h-8 rounded-lg bg-spicy-400/80 flex items-center justify-center"
+          className="w-24 h-8 rounded-lg bg-spicy-500 flex items-center justify-center"
         >
           <span className="text-[10px] text-white font-medium">Kontakt</span>
         </motion.div>
@@ -181,7 +181,7 @@ function ChatbotIllustration() {
               className={`max-w-[80%] px-3 py-2 rounded-xl text-[11px] leading-relaxed ${
                 msg.bot
                   ? "bg-surface-tertiary text-foreground-secondary rounded-bl-sm"
-                  : "bg-spicy-400/90 text-white rounded-br-sm"
+                  : "bg-spicy-500 text-white rounded-br-sm"
               }`}
             >
               {msg.text}

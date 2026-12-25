@@ -18,19 +18,19 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
   );
 }
 
-/** The home page's price list: one bill, the way an owner would get it, with the first month added up. */
-export function PriceReceipt() {
+/** What the phone assistant costs: one bill, the way an owner would get it, with the first month added up. */
+export function PriceReceipt({ id = "cene", demoHref }: { id?: string; demoHref?: string }) {
   const [plan, setPlan] = useState(voicePlans[0]);
   const ours = plan.id === "sve-ukljuceno";
   const first = ours ? `${parseInt(voiceSetup.total) + parseInt(plan.price)} €` : `${eur(voiceSetup.total)} + potrošnja`;
 
   return (
-    <section id="cene" className="scroll-mt-20 border-t border-border-default py-20 md:py-28">
+    <section id={id} className="scroll-mt-20 border-t border-border-default py-20 md:py-28">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,27rem)] lg:gap-20">
           <div>
             <h2 className="max-w-xl text-3xl font-semibold leading-[1.1] text-foreground md:text-5xl">
-              Koliko košta? <em className="accent-serif block text-[#F0785C]">Evo celog računa.</em>
+              Koliko košta? <em className="accent-serif block text-spicy-300">Evo celog računa.</em>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground-muted md:text-lg">
               Izradu platite jednom. Za mesečno birate da li ja vodim sve i dobijate jedan račun, ili nalozi budu na vašoj firmi i potrošnju plaćate direktno.
@@ -45,7 +45,7 @@ export function PriceReceipt() {
                     type="button"
                     aria-pressed={p.id === plan.id}
                     onClick={() => setPlan(p)}
-                    className={`rounded-2xl border px-5 py-4 text-left transition-colors ${p.id === plan.id ? "border-[#F0785C] bg-[#C63A21]/10" : "border-border-default hover:border-[#4A4A52]"}`}
+                    className={`rounded-2xl border px-5 py-4 text-left transition-colors ${p.id === plan.id ? "border-spicy-300 bg-[#C63A21]/10" : "border-border-default hover:border-[#4A4A52]"}`}
                   >
                     <span className="block text-[15px] font-semibold text-foreground">{p.name}</span>
                     <span className="mt-0.5 block text-sm text-foreground-muted">{eur(p.price)} mesečno</span>
@@ -55,10 +55,10 @@ export function PriceReceipt() {
             </fieldset>
 
             <Link
-              href="/probni-sajt?usluga=asistent"
-              className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]"
+              href={demoHref ?? "/probni-sajt?usluga=asistent"}
+              className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-spicy-300/60 underline-offset-4 hover:decoration-spicy-300"
             >
-              Prvo čujte probnog asistenta, besplatno
+              {demoHref ? "Prvo ga pozovite i čujte" : "Prvo čujte probnog asistenta, besplatno"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

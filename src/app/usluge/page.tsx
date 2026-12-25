@@ -38,12 +38,11 @@ export default function ServicesPage() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(900px 420px at 70% 0%, rgba(214,186,140,0.08), transparent 65%)" }}
+          style={{ background: "radial-gradient(900px 420px at 70% 0%, rgba(240,120,92,0.08), transparent 65%)" }}
         />
         <Container className="relative">
           <SectionHeading
             as="h1"
-            eyebrow={t("Services.eyebrow")}
             title={t("Services.title")}
             accent={t("Services.titleAccent")}
             subtitle={t("Services.subtitle")}
@@ -77,9 +76,9 @@ export default function ServicesPage() {
           const isReversed = index % 2 !== 0;
 
           return (
-            <section key={service.id} id={service.id} className="scroll-mt-24 py-10 md:py-14">
+            <section key={service.id} id={service.id} className="scroll-mt-24">
               <Container>
-                <div className="card-matte rounded-[2rem] p-6 md:p-10 lg:p-12">
+                <div className="border-t border-dashed border-[#4A443E] py-14 md:py-20">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                     <motion.div
                       initial="hidden"
@@ -88,10 +87,8 @@ export default function ServicesPage() {
                       variants={fadeInUp}
                       className={isReversed ? "lg:order-2" : ""}
                     >
-                      <span className="medallion h-12 w-12 rounded-2xl flex items-center justify-center">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <h2 className="mt-6 text-2xl md:text-3xl font-semibold text-foreground">
+                      <Icon className="h-6 w-6 text-spicy-300" />
+                      <h2 className="mt-5 text-3xl md:text-4xl font-semibold leading-tight text-foreground">
                         {t(`Services.${service.id}.title`)}
                       </h2>
                       <p className="mt-4 text-[15px] md:text-base leading-relaxed text-foreground-muted text-pretty">
@@ -185,9 +182,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <div className="pt-24 md:pt-32">
-        <CTABanner />
-      </div>
+      <CTABanner />
     </>
   );
 }

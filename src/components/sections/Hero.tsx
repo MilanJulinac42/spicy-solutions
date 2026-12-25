@@ -42,7 +42,7 @@ export function Hero() {
               transition={{ duration: 0.6, ease }}
               className="inline-flex items-center gap-3 font-mono text-sm text-foreground-secondary"
             >
-              <Phone aria-hidden="true" className="phone-ring h-5 w-5 text-[#F0785C]" />
+              <Phone aria-hidden="true" className="phone-ring h-5 w-5 text-spicy-300" />
               {t("eyebrow")}
             </motion.p>
 
@@ -53,7 +53,7 @@ export function Hero() {
               className="mt-7 text-[2.6rem] leading-[1.05] sm:text-5xl xl:text-[3.4rem] font-semibold text-foreground text-balance"
             >
               {t("title")}{" "}
-              <em className="accent-serif block mt-1 text-[1.08em] text-[#F0785C]">
+              <em className="accent-serif block mt-1 text-[1.08em] text-spicy-300">
                 {t("titleHighlight")}
               </em>
             </motion.h1>
@@ -99,7 +99,7 @@ export function Hero() {
               <Link
                 href="/probni-sajt?usluga=asistent"
                 onClick={() => trackEvent("cta_click", { cta_location: "hero", cta_label: "trial_voice", destination: "/probni-sajt?usluga=asistent" })}
-                className="group inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]"
+                className="group inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-spicy-300/60 underline-offset-4 hover:decoration-spicy-300"
               >
                 {t("ctaTrial")}
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -19,7 +19,7 @@ export default async function BlogPage() {
     <section className="pt-32 pb-20 md:pt-40 md:pb-28">
       <Container>
         <header className="max-w-2xl mb-10 md:mb-12">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">Blog</p>
+          <p className="mb-4 font-mono text-sm text-spicy-300">Blog</p>
           <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-semibold leading-[1.05] text-foreground text-balance">
             {t("title")}
           </h1>

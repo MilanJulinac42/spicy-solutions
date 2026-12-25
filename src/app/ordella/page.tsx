@@ -54,10 +54,10 @@ export default function OrdellaPage() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(214,186,140,0.09), transparent 62%)" }}
+          style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(240,120,92,0.09), transparent 62%)" }}
         />
         <Container className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">
+          <p className="font-mono text-sm text-spicy-300">
             Proizvod Solvere · SaaS za prodavnice
           </p>
           <h1 className="mt-4 max-w-4xl text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] text-foreground text-balance">
@@ -194,7 +194,7 @@ export default function OrdellaPage() {
       <section className="py-16 md:py-24 border-t border-border-default" lang="en">
         <Container>
           <div className="card-matte rounded-3xl p-8 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">In English</p>
+            <p className="font-mono text-sm text-spicy-300">In English</p>
             <h2 className="mt-3 text-2xl md:text-3xl font-semibold text-foreground">Ordella by Solvera</h2>
             <div className="mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-foreground-secondary">
               <p>

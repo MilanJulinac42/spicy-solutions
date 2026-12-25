@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import {
@@ -13,9 +12,9 @@ import {
   Zap,
   LifeBuoy,
   Clock,
-  ArrowRight,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { CTABanner } from "@/components/sections/CTABanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   fadeInUp,
@@ -24,8 +23,6 @@ import {
   staggerContainer,
 } from "@/lib/animations";
 import { TechStack } from "@/components/sections/TechStack";
-import { siteConfig } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
 
 const valueIcons = {
   innovation: Lightbulb,
@@ -47,7 +44,6 @@ const whySoloKeys = ["direct", "price", "speed", "ownership"] as const;
 
 export default function AboutPage() {
   const t = useTranslations();
-  const waNumber = siteConfig.phone.replace(/[^0-9]/g, "");
 
   return (
     <>
@@ -223,7 +219,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="py-20 md:py-28 bg-surface-secondary">
+      <section className="on-paper torn-top py-20 md:py-28">
         <Container>
           <div className="max-w-3xl mx-auto">
             <motion.div
@@ -232,13 +228,13 @@ export default function AboutPage() {
               viewport={{ once: true, amount: 0.15 }}
               variants={fadeInUp}
             >
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
+              <h3 className="text-3xl md:text-4xl font-semibold text-foreground mb-6">
                 {t("About.story.title")}
               </h3>
-              <p className="text-foreground-muted leading-relaxed mb-4 text-base md:text-lg">
+              <p className="text-foreground-secondary leading-relaxed mb-4 text-lg">
                 {t("About.story.p1")}
               </p>
-              <p className="text-foreground-muted leading-relaxed text-base md:text-lg">
+              <p className="text-foreground-secondary leading-relaxed text-lg">
                 {t("About.story.p2")}
               </p>
             </motion.div>
@@ -252,6 +248,7 @@ export default function AboutPage() {
           <SectionHeading
             title={t("About.whySolo.title")}
             subtitle={t("About.whySolo.subtitle")}
+            centered={false}
           />
 
           <motion.div
@@ -259,25 +256,17 @@ export default function AboutPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto"
+            className="grid grid-cols-1 gap-x-14 md:grid-cols-2"
           >
             {whySoloKeys.map((key) => {
               const Icon = whySoloIcons[key];
               return (
-                <motion.div
-                  key={key}
-                  variants={fadeInUp}
-                  className="p-6 md:p-8 rounded-2xl glass hover:border-spicy-400/30 hover:shadow-lg hover:shadow-spicy-400/5 transition-all duration-300"
-                >
-                  <div className="w-12 h-12 mb-4 flex items-center justify-center rounded-xl bg-spicy-400/10 text-spicy-400">
-                    <Icon className="w-6 h-6" />
+                <motion.div key={key} variants={fadeInUp} className="flex gap-5 border-t border-dashed border-[#4A443E] py-7">
+                  <Icon className="mt-1 h-5 w-5 shrink-0 text-spicy-300" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">{t(`About.whySolo.${key}.title`)}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{t(`About.whySolo.${key}.description`)}</p>
                   </div>
-                  <h4 className="text-lg md:text-xl font-semibold text-foreground mb-2">
-                    {t(`About.whySolo.${key}.title`)}
-                  </h4>
-                  <p className="text-sm md:text-base text-foreground-muted leading-relaxed">
-                    {t(`About.whySolo.${key}.description`)}
-                  </p>
                 </motion.div>
               );
             })}
@@ -288,36 +277,24 @@ export default function AboutPage() {
       {/* Values */}
       <section className="py-20 md:py-28 bg-surface-secondary">
         <Container>
-          <SectionHeading title={t("About.values.title")} />
+          <SectionHeading title={t("About.values.title")} centered={false} />
 
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid grid-cols-1 gap-x-14 md:grid-cols-2"
           >
             {valueKeys.map((key) => {
               const Icon = valueIcons[key];
               return (
-                <motion.div
-                  key={key}
-                  variants={fadeInUp}
-                  className="p-6 rounded-2xl glass text-center hover:border-spicy-400/30 hover:shadow-lg hover:shadow-spicy-400/5 transition-all duration-300"
-                >
-                  <motion.div
-                    whileHover={{ rotate: 10, scale: 1.1 }}
-                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                    className="w-12 h-12 mx-auto mb-4 flex items-center justify-center rounded-xl bg-spicy-400/10 text-spicy-400"
-                  >
-                    <Icon className="w-6 h-6" />
-                  </motion.div>
-                  <h4 className="text-lg font-semibold text-foreground mb-2">
-                    {t(`About.values.${key}.title`)}
-                  </h4>
-                  <p className="text-sm text-foreground-muted">
-                    {t(`About.values.${key}.description`)}
-                  </p>
+                <motion.div key={key} variants={fadeInUp} className="flex gap-5 border-t border-dashed border-[#4A443E] py-7">
+                  <Icon className="mt-1 h-5 w-5 shrink-0 text-spicy-300" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">{t(`About.values.${key}.title`)}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-foreground-muted">{t(`About.values.${key}.description`)}</p>
+                  </div>
                 </motion.div>
               );
             })}
@@ -358,56 +335,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 md:py-28">
-        <Container>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeInUp}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-              {t("About.cta.title")}
-            </h2>
-            <p className="text-base md:text-lg text-foreground-muted mb-8 max-w-2xl mx-auto">
-              {t("About.cta.subtitle")}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/probni-sajt"
-                onClick={() =>
-                  trackEvent("cta_click", {
-                    cta_location: "about_bottom",
-                    cta_label: "trial",
-                    destination: "/probni-sajt",
-                  })
-                }
-                className="btn-metal group inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold"
-              >
-                {t("About.cta.button")}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <a
-                href={`https://wa.me/${waNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent("contact_click", {
-                    channel: "whatsapp",
-                    cta_location: "about_bottom",
-                  })
-                }
-                className="inline-flex items-center gap-2 px-8 py-4 border-2 border-border-default text-foreground rounded-lg text-base font-semibold hover:border-spicy-400 hover:text-spicy-400 transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-                {t("About.cta.secondary")}
-              </a>
-            </div>
-          </motion.div>
-        </Container>
-      </section>
+      <CTABanner
+        location="about_bottom"
+        copy={{ title: t("About.cta.title"), subtitle: t("About.cta.subtitle"), button: t("About.cta.button") }}
+      />
     </>
   );
 }

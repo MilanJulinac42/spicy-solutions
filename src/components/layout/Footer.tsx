@@ -12,14 +12,14 @@ const WHATSAPP_URL = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=
   "Zdravo! Interesuje me besplatna konsultacija."
 )}`;
 
-const linkCls = "text-sm text-foreground-muted hover:text-foreground transition-colors";
+const linkCls = "text-[15px] text-foreground-secondary hover:text-spicy-300 transition-colors";
 
 export function Footer() {
   const t = useTranslations();
 
   return (
-    <footer className="relative bg-surface border-t border-border-default">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+    <footer className="on-paper torn-top relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-4">
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           <nav className="lg:col-span-2" aria-label={t("Footer.quickLinks")}>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-secondary mb-4">
+            <h3 className="font-mono text-sm font-bold text-foreground mb-4">
               {t("Footer.quickLinks")}
             </h3>
             <ul className="space-y-3">
@@ -53,7 +53,7 @@ export function Footer() {
           </nav>
 
           <nav className="lg:col-span-3" aria-label={t("Footer.services")}>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-secondary mb-4">
+            <h3 className="font-mono text-sm font-bold text-foreground mb-4">
               {t("Footer.services")}
             </h3>
             <ul className="space-y-3">
@@ -69,7 +69,7 @@ export function Footer() {
           </nav>
 
           <div className="col-span-2 lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-secondary mb-4">
+            <h3 className="font-mono text-sm font-bold text-foreground mb-4">
               {t("Footer.connect")}
             </h3>
             <ul className="space-y-3">
@@ -123,7 +123,10 @@ export function Footer() {
             Deliberately quiet: nobody comes here to read it, but it has to be
             findable — platform verifications and business clients both check
             that the entity behind the site is a real, registered one. */}
-        <div className="mt-14 pt-8 border-t border-border-default flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <p className="paper-rule mt-16 pt-10 text-center font-mono text-[15px]">
+          *** {t("Footer.thanks")} ***
+        </p>
+        <div className="paper-rule mt-10 pt-8 font-mono flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div className="space-y-2">
             <p className="text-sm text-foreground-secondary">{t("Footer.copyright")}</p>
             <p className="text-xs text-foreground-muted leading-relaxed max-w-2xl">

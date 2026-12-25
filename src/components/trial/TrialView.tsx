@@ -195,13 +195,13 @@ export function TrialView() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(214,186,140,0.10), transparent 62%)" }}
+        style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(240,120,92,0.10), transparent 62%)" }}
       />
       <Container className="relative">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-14 lg:gap-16">
           {/* Pitch */}
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">{t("eyebrow")}</p>
+            <p className="mb-4 font-mono text-sm text-spicy-300">{t("eyebrow")}</p>
             {/* The pitch follows the chosen service — "your new site" is wrong
                 when someone picked the AI assistant. */}
             <AnimatePresence mode="wait" initial={false}>
@@ -254,9 +254,9 @@ export function TrialView() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
             className="lg:sticky lg:top-28 self-start rounded-[2rem] p-px"
-            style={{ background: "linear-gradient(160deg, rgba(214,186,140,0.6), rgba(255,255,255,0.05) 45%, rgba(214,186,140,0.25))" }}
+            style={{ background: "linear-gradient(160deg, rgba(240,120,92,0.6), rgba(255,255,255,0.05) 45%, rgba(240,120,92,0.25))" }}
           >
-            <div className="rounded-[calc(2rem-1px)] bg-[#18181B] p-6 md:p-8">
+            <div className="rounded-[calc(2rem-1px)] bg-surface-secondary p-6 md:p-8">
               {status === "success" ? (
                 <div className="flex flex-col items-center py-16 text-center">
                   <span className="medallion h-14 w-14 rounded-2xl flex items-center justify-center">

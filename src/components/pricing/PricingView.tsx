@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, Globe, LayoutDashboard, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Globe, LayoutDashboard, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { VoicePricing } from "@/components/pricing/VoicePricing";
+import { PriceReceipt } from "@/components/pricing/PriceReceipt";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import {
   aiPackages,
@@ -18,57 +18,40 @@ import {
   type Package,
 } from "@/data/pricing";
 
+/** Every package is a bill of its own: what's on it is what you get. */
 function PackageCard({ pkg, trialService, cta }: { pkg: Package; trialService: string; cta?: string }) {
   const t = useTranslations("Pricing");
-  const inner = (
-    <div className={`flex h-full flex-col rounded-[calc(1.5rem-1px)] p-7 lg:p-8 ${pkg.featured ? "bg-[#1C1B1E]" : ""}`}>
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold text-foreground">{pkg.name}</h3>
-        {pkg.featured && (
-          <span className="rounded-full px-3 py-1 text-[11px] font-semibold text-ink" style={{ background: "var(--metal-champagne)" }}>
-            {t("popular")}
-          </span>
-        )}
-      </div>
-      <p className="mt-3 text-sm leading-relaxed text-foreground-muted min-h-[3.5rem]">{pkg.forWho}</p>
-      <div className="mt-6 flex items-baseline gap-2">
-        {pkg.from && <span className="text-sm text-foreground-muted">{t("from")}</span>}
-        <span className="text-4xl font-semibold text-metal leading-none">{pkg.price}</span>
-      </div>
-      <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-foreground-secondary">
-        <Clock className="h-3.5 w-3.5 text-spicy-300" />
-        {t("delivery")} {pkg.delivery}
-      </p>
-      <div className="hairline-metal my-6" />
-      <ul className="space-y-3">
-        {pkg.includes.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-sm text-foreground-secondary">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-spicy-300" />
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto pt-8">
-        <Link
-          href={`/probni-sajt?usluga=${trialService}`}
-          className={`${pkg.featured ? "btn-metal" : "btn-matte"} flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold`}
-        >
-          {cta ?? t("choose")}
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-    </div>
-  );
-
   return (
-    <motion.div variants={fadeInUp} className="h-full">
-      {pkg.featured ? (
-        <div className="h-full rounded-3xl p-px" style={{ background: "linear-gradient(160deg, rgba(214,186,140,0.8), rgba(214,186,140,0.12) 45%, rgba(214,186,140,0.4))" }}>
-          {inner}
+    <motion.div variants={fadeInUp} className="flex h-full flex-col">
+      <div className="printer-slot" aria-hidden="true" />
+      <div className="paper mx-2.5 -mt-1.5 flex flex-1 flex-col px-5 pb-10 pt-8 text-[13px] leading-relaxed">
+        <h3 className="text-center text-[16px] font-bold uppercase tracking-[0.08em]">{pkg.name}</h3>
+        <p className="mt-2 text-center text-[12px] opacity-75 md:min-h-[4.5rem]">{pkg.forWho}</p>
+        <div className="paper-rule my-5" />
+        <ul className="space-y-1.5">
+          {pkg.includes.map((item) => (
+            <li key={item} className="flex gap-2"><span aria-hidden="true">-</span>{item}</li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-5">
+          <div className="paper-rule mb-5" />
+          <p className="flex items-baseline justify-between gap-3">
+            <span>{t("delivery")}</span><span className="text-right">{pkg.delivery}</span>
+          </p>
+          <p className="mt-1 flex items-baseline justify-between gap-3 font-bold">
+            <span>UKUPNO</span>
+            <span className="whitespace-nowrap text-[24px] tabular-nums md:text-[18px] lg:text-[24px]">{pkg.from && <span className="text-[13px]">{t("from")} </span>}{pkg.price.replace("€", " €")}</span>
+          </p>
+          {pkg.featured && <p className="stamp mx-auto mt-4 w-fit px-3 py-1 text-[13px] font-bold">{t("popular")}</p>}
         </div>
-      ) : (
-        <div className="card-matte h-full rounded-3xl">{inner}</div>
-      )}
+      </div>
+      <Link
+        href={`/probni-sajt?usluga=${trialService}`}
+        className={`${pkg.featured ? "btn-metal" : "btn-matte"} mx-2.5 mt-5 flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold`}
+      >
+        {cta ?? t("choose")}
+        <ArrowRight className="h-4 w-4" />
+      </Link>
     </motion.div>
   );
 }
@@ -96,12 +79,11 @@ export function PricingView() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(900px 420px at 70% 0%, rgba(214,186,140,0.09), transparent 65%)" }}
+          style={{ background: "radial-gradient(900px 420px at 70% 0%, rgba(240,120,92,0.09), transparent 65%)" }}
         />
         <Container className="relative">
           <SectionHeading
             as="h1"
-            eyebrow={t("eyebrow")}
             title={t("title")}
             accent={t("accent")}
             subtitle={t("subtitle")}
@@ -112,19 +94,7 @@ export function PricingView() {
       </section>
 
       {/* Phone assistant first: it's the product the site leads with */}
-      <section id="telefon" className="scroll-mt-20 py-12 md:py-16">
-        <Container>
-          <GroupTitle icon={Phone} title={t("voice")} sub={t("voiceSub")} />
-          <VoicePricing bare />
-          <Link
-            href="/usluge/voice#demo"
-            className="btn-metal mt-8 inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold"
-          >
-            <Phone className="h-4 w-4" />
-            Probajte asistenta uživo
-          </Link>
-        </Container>
-      </section>
+      <PriceReceipt id="telefon" demoHref="/usluge/voice#demo" />
 
       {/* Websites — three fixed packages */}
       <section className="py-12 md:py-16">
@@ -173,10 +143,10 @@ export function PricingView() {
               <motion.div variants={fadeInUp} className="md:col-span-2">
                 <Link
                   href="/radovi/spiko-edu"
-                  className="card-matte group flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-[#3C3A38]"
+                  className="card-matte group flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-spicy-700"
                 >
                   <div className="p-7 lg:p-8">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-spicy-300">{t("systemProofLabel")}</p>
+                    <p className="font-mono text-sm text-spicy-300">{t("systemProofLabel")}</p>
                     <h3 className="mt-3 text-2xl font-semibold text-foreground">{t("systemProofTitle")}</h3>
                     <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-foreground-muted">{t("systemProofBody")}</p>
                     <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-spicy-200">
@@ -205,7 +175,6 @@ export function PricingView() {
       <section className="mt-12 py-24 md:py-28 border-t border-border-default bg-surface-secondary">
         <Container>
           <SectionHeading
-            eyebrow={t("partnerEyebrow")}
             title={t("partnerTitle")}
             accent={t("partnerAccent")}
             subtitle={t("partnerSubtitle")}
@@ -237,19 +206,19 @@ export function PricingView() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="card-matte rounded-3xl p-7"
+              className="paper self-start px-6 pb-10 pt-7"
             >
-              <ul className="divide-y divide-border-default">
+              <ul className="divide-y divide-dashed divide-[#2B221C]/35">
                 {partnerPlans.map((plan) => (
                   <li key={plan.id} className="flex items-baseline justify-between gap-4 py-4 first:pt-0 last:pb-0">
                     <span>
-                      <span className="block text-[15px] text-foreground">{plan.name}</span>
-                      {plan.note && <span className="mt-0.5 block text-xs text-foreground-muted">{plan.note}</span>}
+                      <span className="block text-[13.5px] font-semibold">{plan.name}</span>
+                      {plan.note && <span className="mt-0.5 block text-[11.5px] opacity-75">{plan.note}</span>}
                     </span>
                     <span className="shrink-0 text-right">
-                      {plan.from && <span className="mr-1 text-xs text-foreground-muted">{t("from")}</span>}
-                      <span className="text-xl font-semibold text-spicy-200">{plan.price}</span>
-                      <span className="ml-1 text-xs text-foreground-muted">{t("partnerPrice")}</span>
+                      {plan.from && <span className="mr-1 text-xs opacity-75">{t("from")}</span>}
+                      <span className="text-lg font-bold">{plan.price}</span>
+                      <span className="block text-[11px] opacity-75">{t("partnerPrice")}</span>
                     </span>
                   </li>
                 ))}

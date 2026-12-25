@@ -20,11 +20,11 @@ export function HomeFaq() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="text-3xl font-semibold leading-[1.1] text-foreground md:text-5xl">
-            {t("title")} <em className="accent-serif block text-[#F0785C]">{t("accent")}</em>
+            {t("title")} <em className="accent-serif block text-spicy-300">{t("accent")}</em>
           </h2>
           <Link
             href="/kontakt"
-            className="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-[#F0785C]/60 underline-offset-4 hover:decoration-[#F0785C]"
+            className="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-spicy-300/60 underline-offset-4 hover:decoration-spicy-300"
           >
             {t("cta")}
           </Link>
@@ -55,7 +55,7 @@ export function HomeFaq() {
                     {t(`items.${key}.question`)}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#F0785C] shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-spicy-300 shrink-0 transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />

@@ -16,7 +16,7 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0a0a0a",
+          backgroundColor: "#131110",
           position: "relative",
         }}
       >
@@ -30,7 +30,7 @@ export default async function Image() {
             height: 500,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(198,58,33,0.15) 0%, transparent 70%)",
           }}
         />
         <div
@@ -42,7 +42,7 @@ export default async function Image() {
             height: 600,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(198,58,33,0.1) 0%, transparent 70%)",
           }}
         />
 
@@ -61,7 +61,7 @@ export default async function Image() {
             style={{
               fontSize: 80,
               fontWeight: 800,
-              color: "#FF6B35",
+              color: "#F0785C",
               lineHeight: 1,
             }}
           >
@@ -71,7 +71,7 @@ export default async function Image() {
             style={{
               fontSize: 20,
               letterSpacing: 6,
-              color: "#e5e5e5",
+              color: "#CFC6BA",
               fontWeight: 300,
             }}
           >
@@ -92,7 +92,7 @@ export default async function Image() {
               style={{
                 fontSize: 40,
                 fontWeight: 400,
-                color: "#e5e5e5",
+                color: "#CFC6BA",
               }}
             >
               Telefon zvoni, a vi ne stižete.
@@ -101,7 +101,7 @@ export default async function Image() {
               style={{
                 fontSize: 40,
                 fontWeight: 700,
-                color: "#FF6B35",
+                color: "#F0785C",
               }}
             >
               Asistent se javlja umesto vas.
@@ -129,7 +129,7 @@ export default async function Image() {
             left: 0,
             right: 0,
             height: 4,
-            background: "linear-gradient(90deg, transparent, #FF6B35, transparent)",
+            background: "linear-gradient(90deg, transparent, #F0785C, transparent)",
           }}
         />
       </div>

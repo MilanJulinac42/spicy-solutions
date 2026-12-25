@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: Params) {
   const t = await getTranslations("Blog");
 
   return (
-    <article className="pt-32 pb-20 md:pt-40 md:pb-28">
+    <article className="pt-32 md:pt-40">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(articleSchema(post)) }}
@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: Params) {
           dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema(post.faq)) }}
         />
       )}
-      <Container className="max-w-3xl">
+      <Container className="!max-w-3xl">
         {/* Visible breadcrumbs — mirrors the BreadcrumbList structured data */}
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-foreground-muted">
@@ -105,8 +105,8 @@ export default async function BlogPostPage({ params }: Params) {
           </ol>
         </nav>
 
-        <header className="mt-6 mb-10">
-          <div className="flex items-center gap-2 text-sm text-foreground-muted">
+        <header className="mt-8 pb-16 md:pb-20">
+          <div className="flex items-center gap-2 font-mono text-[13px] text-foreground-muted">
             <time dateTime={post.date}>{formatDateSr(post.date)}</time>
             <span aria-hidden>·</span>
             <span className="inline-flex items-center gap-1">
@@ -114,15 +114,18 @@ export default async function BlogPostPage({ params }: Params) {
               {t("readingTime", { minutes: post.readingMinutes })}
             </span>
           </div>
-          <h1 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+          <h1 className="mt-5 text-balance text-4xl md:text-5xl lg:text-[3.4rem] font-semibold leading-[1.08] text-foreground">
             {post.title}
           </h1>
           <p className="mt-4 text-lg text-foreground-muted leading-relaxed">
             {post.description}
           </p>
         </header>
+      </Container>
 
-        <div className="max-w-none">
+      <div className="on-paper torn-top py-16 md:py-24">
+      <Container className="!max-w-3xl">
+        <div className="max-w-none [&>:first-child]:mt-0">
           <MDXRemote source={post.content} components={mdxComponents} />
         </div>
 
@@ -153,7 +156,7 @@ export default async function BlogPostPage({ params }: Params) {
         )}
 
         {/* End-of-post CTA */}
-        <div className="card-matte mt-14 rounded-3xl p-6 md:p-8">
+        <div className="paper-rule mt-16 pt-10">
           <h2 className="text-xl md:text-2xl font-bold text-foreground">
             {t("ctaTitle")}
           </h2>
@@ -178,6 +181,7 @@ export default async function BlogPostPage({ params }: Params) {
           </div>
         </div>
       </Container>
+      </div>
     </article>
   );
 }

@@ -15,7 +15,7 @@ export function HomeClosing() {
   const t = useTranslations("Home.closing");
 
   return (
-    <section className="bg-[#B5311C] py-20 text-[#FFF6EC] md:py-28">
+    <section className="bg-[#B5311C] pb-24 pt-20 text-[#FFF6EC] md:pb-32 md:pt-28">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <p className="inline-flex items-center gap-3 font-mono text-sm">
           <Phone aria-hidden="true" className="phone-ring h-5 w-5" />

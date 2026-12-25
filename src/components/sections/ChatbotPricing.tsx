@@ -56,7 +56,7 @@ export function ChatbotPricing() {
           {/* One-off */}
           <motion.div
             variants={fadeInUp}
-            className="card-matte rounded-3xl p-6 md:p-8"
+            className="on-paper rounded-md p-6 md:p-8"
           >
             <div className="text-sm font-medium text-foreground-secondary">Izrada</div>
             <div className="mt-1 text-4xl font-semibold text-metal">od 450€</div>
@@ -78,7 +78,7 @@ export function ChatbotPricing() {
           {/* Monthly */}
           <motion.div
             variants={fadeInUp}
-            className="card-matte flex flex-col rounded-3xl p-6 md:p-8"
+            className="on-paper flex flex-col rounded-md p-6 md:p-8"
           >
             <div className="text-sm font-medium text-foreground-secondary">Partner paket</div>
             <div className="mt-1 text-4xl font-semibold text-metal">od 39€</div>

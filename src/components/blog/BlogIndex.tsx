@@ -3,15 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Clock, MessageSquare, Phone, Sparkles, Layers, Globe, LayoutDashboard } from "lucide-react";
+import { MessageSquare, Phone, Sparkles, Layers, Globe, LayoutDashboard } from "lucide-react";
 import type { PostMeta } from "@/lib/blog";
 import { formatDateSr } from "@/lib/formatDate";
 
 /**
  * Blog index grouped by service. Categories are told apart by icon and label,
- * not colour — one accent across the whole site. The newest post is given a
- * wider card — a flat grid of identical tiles gives no sense of what to read
- * first.
+ * not colour — one accent across the whole site. Posts are a plain reading
+ * list; the newest one is set larger, so it's clear where to start.
  */
 
 type Category = {
@@ -56,8 +55,6 @@ export function BlogIndex({ posts }: { posts: PostMeta[] }) {
     [posts, active]
   );
 
-  const [featured, ...rest] = visible;
-
   return (
     <>
       {/* Filters */}
@@ -68,7 +65,7 @@ export function BlogIndex({ posts }: { posts: PostMeta[] }) {
             className={`${chipBase} ${active === "sve" ? "btn-metal" : "btn-matte text-foreground-secondary"}`}
           >
             Sve teme
-            <span className="opacity-60">{posts.length}</span>
+            <span className="opacity-90">{posts.length}</span>
           </button>
 
           {available.map((c) => {
@@ -82,7 +79,7 @@ export function BlogIndex({ posts }: { posts: PostMeta[] }) {
               >
                 <Icon className={`h-3.5 w-3.5 ${isActive ? "" : "text-spicy-300"}`} />
                 {c.label}
-                <span className="opacity-60">{c.count}</span>
+                <span className="opacity-90">{c.count}</span>
               </button>
             );
           })}
@@ -96,11 +93,10 @@ export function BlogIndex({ posts }: { posts: PostMeta[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.25 }}
-          className="grid gap-5 md:grid-cols-2"
+          className="border-b border-dashed border-[#4A443E]"
         >
-          {featured && <PostCard post={featured} featured />}
-          {rest.map((post) => (
-            <PostCard key={post.slug} post={post} />
+          {visible.map((post, i) => (
+            <PostRow key={post.slug} post={post} first={i === 0} />
           ))}
         </motion.div>
       </AnimatePresence>
@@ -108,55 +104,31 @@ export function BlogIndex({ posts }: { posts: PostMeta[] }) {
   );
 }
 
-function PostCard({ post, featured = false }: { post: PostMeta; featured?: boolean }) {
+function PostRow({ post, first }: { post: PostMeta; first: boolean }) {
   const c = categoryOf(post);
-  const Icon = c.icon;
 
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className={`card-matte group relative flex flex-col overflow-hidden rounded-3xl p-6 md:p-7 transition-colors hover:border-[#3C3A38] ${
-        featured ? "md:col-span-2 md:p-9" : ""
-      }`}
+      className="group grid gap-x-10 gap-y-3 border-t border-dashed border-[#4A443E] py-8 md:grid-cols-[13rem_1fr] md:py-10"
     >
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-foreground-secondary">
-          <Icon className="h-3.5 w-3.5 text-spicy-300" />
-          {c.label}
-        </span>
-        <span className="text-foreground-muted/40" aria-hidden>
-          |
-        </span>
-        <span className="inline-flex items-center gap-2 text-xs text-foreground-muted">
-          <time dateTime={post.date}>{formatDateSr(post.date)}</time>
-          <span aria-hidden>·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5" />
-            {post.readingMinutes} min
-          </span>
-        </span>
-      </div>
-
-      <h2
-        className={`font-semibold text-foreground transition-colors group-hover:text-spicy-100 ${
-          featured ? "text-2xl md:text-3xl leading-tight" : "text-lg"
-        }`}
-      >
-        {post.title}
-      </h2>
-
-      <p
-        className={`mt-2 flex-1 text-sm leading-relaxed text-foreground-muted ${
-          featured ? "md:max-w-2xl" : "line-clamp-3"
-        }`}
-      >
-        {post.description}
+      <p className="font-mono text-[13px] leading-relaxed text-foreground-muted">
+        <time dateTime={post.date}>{formatDateSr(post.date)}</time>
+        <span className="md:hidden"> · </span>
+        <span className="text-spicy-300 md:block">{c.label}</span>
+        <span className="md:hidden"> · </span>
+        <span className="md:block">{post.readingMinutes} min čitanja</span>
       </p>
-
-      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-spicy-200">
-        Pročitaj
-        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
+      <div>
+        <h2
+          className={`max-w-3xl text-balance font-semibold leading-tight text-foreground transition-colors group-hover:text-spicy-300 ${
+            first ? "text-3xl md:text-[2.6rem]" : "text-xl md:text-2xl"
+          }`}
+        >
+          {post.title}
+        </h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground-muted">{post.description}</p>
+      </div>
     </Link>
   );
 }

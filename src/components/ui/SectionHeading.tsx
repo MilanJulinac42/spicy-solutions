@@ -38,7 +38,7 @@ export function SectionHeading({
       className={`mb-12 md:mb-14 ${centered ? "text-center" : ""} ${className}`}
     >
       {eyebrow && (
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">
+        <p className="mb-4 font-mono text-sm text-spicy-300">
           {eyebrow}
         </p>
       )}

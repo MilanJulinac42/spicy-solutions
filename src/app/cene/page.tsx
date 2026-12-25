@@ -19,7 +19,7 @@ export default function PricingPage() {
   return (
     <>
       <PricingView />
-      <div className="pt-24 md:pt-32">
+      <div>
         <CTABanner />
       </div>
     </>

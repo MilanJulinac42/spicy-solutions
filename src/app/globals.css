@@ -7,19 +7,19 @@
   --font-display: var(--font-serif);
   --font-mono: var(--font-geist-mono);
 
-  /* The "spicy" scale is the brand accent. It used to be orange; it is now a
-     brushed champagne metal. The name stays because ~600 class names across
-     the site reference it, and every one of them should follow the brand. */
-  --color-spicy-50: #FAF6EF;
-  --color-spicy-100: #F1E7D6;
-  --color-spicy-200: #E4D1B1;
-  --color-spicy-300: #D6BA8C;
-  --color-spicy-400: #C6A274;
-  --color-spicy-500: #A98761;
-  --color-spicy-600: #8A6D4E;
-  --color-spicy-700: #6B543C;
-  --color-spicy-800: #4C3C2B;
-  --color-spicy-900: #2F261C;
+  /* The "spicy" scale is the brand accent. The name stays because ~600 class
+     names across the site reference it. Values live in variables so a paper
+     section can swap them for darker ones that read on cream. */
+  --color-spicy-50: var(--spicy-50);
+  --color-spicy-100: var(--spicy-100);
+  --color-spicy-200: var(--spicy-200);
+  --color-spicy-300: var(--spicy-300);
+  --color-spicy-400: var(--spicy-400);
+  --color-spicy-500: var(--spicy-500);
+  --color-spicy-600: var(--spicy-600);
+  --color-spicy-700: var(--spicy-700);
+  --color-spicy-800: var(--spicy-800);
+  --color-spicy-900: var(--spicy-900);
 
   --color-surface: var(--surface);
   --color-surface-secondary: var(--surface-secondary);
@@ -44,25 +44,62 @@
   --border: #e5e5e5;
   --border-subtle: #f0f0f0;
 
-  --metal-champagne: linear-gradient(135deg, #EFE3CC 0%, #CDAE82 32%, #9C7F5B 58%, #D9C3A0 82%, #BFA07A 100%);
-  --metal-champagne-soft: linear-gradient(135deg, #F4EBDC 0%, #D8BE98 40%, #B39570 70%, #E2CFAF 100%);
-  --metal-steel: linear-gradient(135deg, #F4F3F0 0%, #B9B8B4 38%, #7C7B77 62%, #D6D5D1 100%);
+  /* Tomato on dark: light enough to read as text. */
+  --spicy-50: #FFF3EC;
+  --spicy-100: #FFE0D3;
+  --spicy-200: #F9B9A3;
+  --spicy-300: #F0785C;
+  --spicy-400: #F0785C;
+  --spicy-500: #C63A21;
+  --spicy-600: #B5311C;
+  --spicy-700: #7E2F20;
+  --spicy-800: #4F2219;
+  --spicy-900: #2E1712;
+
+  --tomato: #C63A21;
+  --paper: #F3E8D5;
+  --metal-champagne: #F3E8D5;
+  --metal-champagne-soft: #F3E8D5;
+  --logo-filter: grayscale(1) sepia(0.25) brightness(1.7) contrast(1.05);
   --metal-ink: #17140F;
 }
 
-/* Matte graphite, slightly warm so the champagne accent sits in it naturally.
-   Steps between surfaces are small on purpose — sections are separated by
-   hairlines and spacing, not by bands of different colour. */
+/* A dark room with warm light in it. */
 .dark {
-  --surface: #121214;
-  --surface-secondary: #161619;
-  --surface-tertiary: #1C1C20;
-  --surface-elevated: #202025;
-  --fg: #EDEBE7;
-  --fg-secondary: #C2BEB7;
-  --fg-muted: #8F8B85;
-  --border: #2A2A2F;
-  --border-subtle: #1F1F23;
+  --surface: #131110;
+  --surface-secondary: #181513;
+  --surface-tertiary: #211D1A;
+  --surface-elevated: #27221E;
+  --fg: #F3ECE2;
+  --fg-secondary: #CFC6BA;
+  --fg-muted: #A0958A;
+  --border: #342D28;
+  --border-subtle: #26211D;
+}
+
+/* Paper: everything read or paid for (posts, prices, terms, the footer). The
+   same utility classes work inside, because only the variables change. */
+.dark .on-paper {
+  --surface: #F3E8D5;
+  --surface-secondary: #EBDDC5;
+  --surface-tertiary: #E4D4B8;
+  --surface-elevated: #FBF4E8;
+  --fg: #2B221C;
+  --fg-secondary: #4A3D34;
+  --fg-muted: #65564B;
+  --border: #CDBB9F;
+  --border-subtle: #DDCDB3;
+  --spicy-50: #6E1C10;
+  --spicy-100: #8E2414;
+  --spicy-200: #992716;
+  --spicy-300: #A32A17;
+  --spicy-400: #A32A17;
+  --spicy-500: #B5311C;
+  --spicy-600: #8E2414;
+  --spicy-700: #C98B74;
+  --logo-filter: grayscale(1) brightness(0.3) contrast(1.3);
+  background-color: var(--surface);
+  color: var(--fg);
 }
 
 body {
@@ -100,83 +137,58 @@ body::before {
   letter-spacing: -0.01em;
 }
 
-/* === METALLIC SURFACES === */
-.text-metal {
-  background: var(--metal-champagne);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+/* === SURFACES AND BUTTONS === (class names predate the paper-and-tomato look) */
+.text-metal,
+.text-steel { color: var(--fg); }
+.accent-serif.text-metal,
+.text-metal-sheen { color: var(--spicy-300); }
 
-.text-steel {
-  background: var(--metal-steel);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.btn-metal,
+.btn-tomato {
+  background: var(--tomato);
+  color: #FFF6EC;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 28px -12px rgba(198, 58, 33, 0.6);
+  transition: background 0.2s ease;
 }
-
-.btn-metal {
-  background: var(--metal-champagne);
-  color: var(--metal-ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 8px 24px -8px rgba(198, 162, 116, 0.35);
-  transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-.btn-metal:hover {
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 12px 32px -8px rgba(198, 162, 116, 0.45);
-}
+.btn-metal:hover,
+.btn-tomato:hover { background: #AD2F19; }
 
 .btn-matte {
-  background: linear-gradient(180deg, #232327 0%, #1B1B1F 100%);
+  background: transparent;
   color: var(--fg);
-  border: 1px solid #34343A;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
+  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .btn-matte:hover {
-  border-color: #4A4A52;
-  background: linear-gradient(180deg, #28282D 0%, #1F1F24 100%);
+  border-color: color-mix(in srgb, var(--fg) 55%, transparent);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
-/* A card that reads as matte material: faint top highlight, soft depth. */
+/* Kitchen-board card: flat, tight corners, no sheen. */
 .card-matte {
-  background: linear-gradient(180deg, #1A1A1E 0%, #161619 100%);
-  border: 1px solid #2A2A2F;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 
-/* Hairline with a metallic sheen — the only "decoration" between sections. */
 .hairline-metal {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 186, 140, 0.35), transparent);
+  height: 0;
+  border-top: 1.5px dashed color-mix(in srgb, var(--fg) 24%, transparent);
 }
 
-/* Metallic medallion for icons. */
 .medallion {
-  background: radial-gradient(120% 120% at 30% 20%, #3A3530 0%, #211F1C 55%, #17150F 100%);
-  border: 1px solid rgba(214, 186, 140, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px -6px rgba(0, 0, 0, 0.6);
-  color: #D6BA8C;
+  background: color-mix(in srgb, var(--spicy-300) 13%, transparent);
+  color: var(--spicy-300);
 }
 
-/* Filled accent buttons elsewhere on the site were written as
-   "bg-spicy-400 text-white". White on champagne is unreadable, and those pages
-   aren't all redesigned yet — so every filled accent becomes brushed metal with
-   dark ink, site-wide, until each one is moved to .btn-metal. */
+/* Filled accents elsewhere are written as "bg-spicy-400 text-white"; the text
+   shade is too light behind white, so the fill is always the darker tomato. */
 .dark .bg-spicy-400,
 .dark .bg-spicy-500,
 .dark [class~="hover:bg-spicy-400"]:hover,
 .dark [class~="hover:bg-spicy-500"]:hover {
-  background-image: var(--metal-champagne);
-  color: var(--metal-ink);
+  background-color: var(--tomato);
+  color: #FFF6EC;
 }
 .dark .bg-spicy-400 *,
 .dark .bg-spicy-500 *,
@@ -194,19 +206,19 @@ html {
   width: 10px;
 }
 .dark ::-webkit-scrollbar-track {
-  background: #121214;
+  background: var(--surface);
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #2E2E33;
+  background: #3A322C;
   border-radius: 6px;
-  border: 2px solid #121214;
+  border: 2px solid #131110;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #45454C;
+  background: #564A41;
 }
 
 ::selection {
-  background: rgba(198, 162, 116, 0.35);
+  background: rgba(198, 58, 33, 0.35);
   color: #fff;
 }
 
@@ -220,9 +232,9 @@ html {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(214, 186, 140, 0.3) 25%,
-    rgba(214, 186, 140, 0.7) 50%,
-    rgba(214, 186, 140, 0.3) 75%,
+    rgba(240, 120, 92, 0.3) 25%,
+    rgba(240, 120, 92, 0.7) 50%,
+    rgba(240, 120, 92, 0.3) 75%,
     transparent 100%
   );
   background-size: 200% 100%;
@@ -237,7 +249,7 @@ html {
 }
 
 .animated-gradient-text {
-  background: linear-gradient(270deg, #D6BA8C, #F1E7D6, #C6A274, #A98761);
+  background: linear-gradient(270deg, #F0785C, #FFE0D3, #F0785C, #C63A21);
   background-size: 300% 300%;
   animation: gradient-shift 6s ease infinite;
   -webkit-background-clip: text;
@@ -245,24 +257,10 @@ html {
   -webkit-text-fill-color: transparent;
 }
 
-/* Metallic sheen that slowly travels across text — used sparingly. */
-@keyframes sheen {
-  0% { background-position: 120% 50%; }
-  100% { background-position: -20% 50%; }
-}
-.text-metal-sheen {
-  background: linear-gradient(100deg, #BFA07A 0%, #D6BA8C 35%, #F6EEDF 50%, #D6BA8C 65%, #A98761 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: sheen 6s ease-in-out infinite alternate;
-}
-
 /* === GLOW PULSE === */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(198, 162, 116, 0.12); }
-  50% { box-shadow: 0 0 36px rgba(198, 162, 116, 0.24); }
+  0%, 100% { box-shadow: 0 0 20px rgba(198, 58, 33, 0.12); }
+  50% { box-shadow: 0 0 36px rgba(198, 58, 33, 0.24); }
 }
 
 .glow-pulse {
@@ -375,7 +373,7 @@ html {
     90deg,
     transparent 0%,
     rgba(255, 255, 255, 0.02) 40%,
-    rgba(214, 186, 140, 0.06) 50%,
+    rgba(240, 120, 92, 0.06) 50%,
     rgba(255, 255, 255, 0.02) 60%,
     transparent 100%
   );
@@ -391,7 +389,7 @@ html {
 }
 
 .headline-shimmer {
-  background: linear-gradient(90deg, #C6A274 0%, #C6A274 35%, #ffffff 50%, #C6A274 65%, #C6A274 100%);
+  background: linear-gradient(90deg, #F0785C 0%, #F0785C 35%, #ffffff 50%, #F0785C 65%, #F0785C 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -426,7 +424,7 @@ html {
   left: 0;
   width: 0;
   height: 1px;
-  background: #C6A274;
+  background: #F0785C;
   transition: width 0.3s ease;
 }
 
@@ -451,11 +449,10 @@ html {
 }
 
 .dark .glass {
-  background: linear-gradient(180deg, #1A1A1E 0%, #161619 100%);
+  background: var(--surface-secondary);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border: 1px solid #2A2A2F;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
 }
 
 /* === 3D TILT UTILITY === */
@@ -520,20 +517,12 @@ html {
   to { clip-path: inset(0 0 -10% 0); transform: none; }
 }
 .stamp {
-  color: #B5311C;
+  color: #A32A17;
   border: 2.5px solid currentColor;
   border-radius: 6px;
   transform: rotate(-7deg);
-  opacity: 0.85;
+  opacity: 0.92;
 }
-
-.btn-tomato {
-  background: #C63A21;
-  color: #FFF6EC;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 28px -10px rgba(198, 58, 33, 0.6);
-  transition: background 0.2s ease;
-}
-.btn-tomato:hover { background: #B3311A; }
 
 .phone-ring { animation: phone-ring 2.4s ease-in-out infinite; transform-origin: 50% 60%; }
 @keyframes phone-ring {
@@ -544,3 +533,19 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .print-line, .paper-in, .phone-ring { animation: none; }
 }
+
+/* Torn top edge, for paper that starts under a dark section. */
+.torn-top {
+  --tooth: 11px;
+  margin-top: calc(var(--tooth) * -1);
+  -webkit-mask:
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top left / calc(var(--tooth) * 2) var(--tooth) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth) + 1px) no-repeat;
+  mask:
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top left / calc(var(--tooth) * 2) var(--tooth) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth) + 1px) no-repeat;
+}
+
+/* The footer is a second sheet, a shade darker, so its torn edge still shows
+   when the section above it is paper too. */
+.dark footer.on-paper { --surface: #E9DAC0; --border: #C4B092; --fg-muted: #5C4E44; }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { VoicePricing } from "@/components/pricing/VoicePricing";
+import { PriceReceipt } from "@/components/pricing/PriceReceipt";
 import { VoiceDemos } from "@/components/voice/VoiceDemos";
 import { getNiche, niches } from "@/data/niches";
 
@@ -36,11 +36,11 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(214,186,140,0.10), transparent 62%)" }}
+          style={{ background: "radial-gradient(900px 480px at 75% 5%, rgba(240,120,92,0.10), transparent 62%)" }}
         />
         <Container className={`relative ${n.phone ? "grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16" : ""}`}>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">{n.eyebrow}</p>
+            <p className="font-mono text-sm text-spicy-300">{n.eyebrow}</p>
             <h1 className={`mt-5 max-w-4xl text-4xl md:text-5xl font-semibold leading-[1.05] text-foreground text-balance ${n.phone ? "" : "lg:text-6xl"}`}>
               {n.title} <em className="accent-serif text-metal-sheen block mt-1">{n.accent}</em>
             </h1>
@@ -79,9 +79,9 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
           <h2 className="max-w-2xl text-3xl md:text-4xl font-semibold leading-[1.1] text-foreground">
             Zvuči poznato? <em className="accent-serif text-metal">Niste jedini.</em>
           </h2>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-9">
             {n.pains.map((p) => (
-              <div key={p.title} className="card-matte rounded-3xl p-7">
+              <div key={p.title} className="border-t border-dashed border-[#4A443E] pt-6">
                 <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-foreground-muted">{p.body}</p>
               </div>
@@ -96,9 +96,9 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
           <h2 className="max-w-2xl text-3xl md:text-4xl font-semibold leading-[1.1] text-foreground">
             Šta to rešava <em className="accent-serif text-metal">— i koliko košta.</em>
           </h2>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-9">
             {n.solutions.map((s, i) => (
-              <Link key={s.title} href={s.href} className="card-matte group flex flex-col rounded-3xl p-7 transition-colors hover:border-[#3C3A38]">
+              <Link key={s.title} href={s.href} className="group flex flex-col border-t border-dashed border-[#4A443E] pt-7 transition-colors hover:border-spicy-300">
                 <span className="text-4xl font-semibold text-metal leading-none tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-6 text-lg font-semibold text-foreground">{s.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-foreground-muted">{s.body}</p>
@@ -112,18 +112,18 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
         </Container>
       </section>
 
-      {n.phone && <VoicePricing />}
+      {n.phone && <PriceReceipt />}
 
       {/* Proof — the phone pages carry the live demo higher up instead */}
       {!n.phone && <section className="py-20 md:py-24">
         <Container>
           <div
             className="rounded-[2rem] p-px"
-            style={{ background: "linear-gradient(135deg, rgba(214,186,140,0.5), rgba(255,255,255,0.05) 45%, rgba(214,186,140,0.25))" }}
+            style={{ background: "linear-gradient(135deg, rgba(240,120,92,0.5), rgba(255,255,255,0.05) 45%, rgba(240,120,92,0.25))" }}
           >
-            <div className="rounded-[calc(2rem-1px)] bg-[#18181B] p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="rounded-[calc(2rem-1px)] bg-surface-secondary p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spicy-300">{n.proof.label}</p>
+                <p className="font-mono text-sm text-spicy-300">{n.proof.label}</p>
                 <h2 className="mt-3 text-2xl md:text-3xl font-semibold text-foreground">{n.proof.title}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-foreground-muted">{n.proof.body}</p>
               </div>
@@ -136,7 +136,7 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
         </Container>
       </section>}
 
-      <div className="pt-8">
+      <div>
         <CTABanner variant={n.trialService === "asistent" ? "voice" : undefined} />
       </div>
     </>

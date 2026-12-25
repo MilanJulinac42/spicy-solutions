@@ -29,7 +29,7 @@ export default async function Image({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0a0a0a",
+          backgroundColor: "#131110",
           padding: 64,
           position: "relative",
         }}
@@ -44,7 +44,7 @@ export default async function Image({
             height: 520,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(255,107,53,0.18) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(198,58,33,0.18) 0%, transparent 70%)",
           }}
         />
         <div
@@ -56,16 +56,16 @@ export default async function Image({
             height: 560,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(232,164,88,0.12) 0%, transparent 70%)",
           }}
         />
 
         {/* Brand row */}
         <div style={{ display: "flex", alignItems: "center", gap: 14, zIndex: 1 }}>
-          <div style={{ fontSize: 40, fontWeight: 800, color: "#FF6B35", lineHeight: 1 }}>
+          <div style={{ fontSize: 40, fontWeight: 800, color: "#F0785C", lineHeight: 1 }}>
             S
           </div>
-          <div style={{ fontSize: 18, letterSpacing: 5, color: "#e5e5e5", fontWeight: 400 }}>
+          <div style={{ fontSize: 18, letterSpacing: 5, color: "#CFC6BA", fontWeight: 400 }}>
             SOLVERA
           </div>
           <div
@@ -73,8 +73,8 @@ export default async function Image({
               marginLeft: 8,
               padding: "4px 12px",
               borderRadius: 999,
-              border: "1px solid rgba(255,107,53,0.35)",
-              color: "#FF6B35",
+              border: "1px solid rgba(198,58,33,0.35)",
+              color: "#F0785C",
               fontSize: 15,
               letterSpacing: 2,
             }}
@@ -89,7 +89,7 @@ export default async function Image({
             display: "flex",
             fontSize: titleSize,
             fontWeight: 700,
-            color: "#f5f5f5",
+            color: "#F3ECE2",
             lineHeight: 1.18,
             zIndex: 1,
             maxWidth: 1000,
@@ -125,7 +125,7 @@ export default async function Image({
             left: 0,
             right: 0,
             height: 4,
-            background: "linear-gradient(90deg, #FF6B35, rgba(168,85,247,0.8), transparent)",
+            background: "linear-gradient(90deg, #F0785C, rgba(232,164,88,0.8), transparent)",
           }}
         />
       </div>

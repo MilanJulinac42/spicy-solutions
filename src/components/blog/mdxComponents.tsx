@@ -33,7 +33,7 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
 export const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
-      className="mt-12 mb-4 scroll-mt-28 text-2xl md:text-3xl font-bold text-foreground"
+      className="mt-12 mb-4 scroll-mt-28 text-2xl md:text-3xl font-semibold text-foreground"
       {...props}
     />
   ),
@@ -44,14 +44,14 @@ export const mdxComponents = {
     />
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
-    <p className="my-4 text-base md:text-lg leading-relaxed text-foreground-muted" {...props} />
+    <p className="my-4 text-base md:text-lg leading-[1.75] text-foreground-secondary" {...props} />
   ),
   a: Anchor,
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
-    <ul className="my-4 list-disc space-y-2 pl-6 text-base md:text-lg text-foreground-muted" {...props} />
+    <ul className="my-4 list-disc space-y-2 pl-6 text-base md:text-lg text-foreground-secondary" {...props} />
   ),
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
-    <ol className="my-4 list-decimal space-y-2 pl-6 text-base md:text-lg text-foreground-muted" {...props} />
+    <ol className="my-4 list-decimal space-y-2 pl-6 text-base md:text-lg text-foreground-secondary" {...props} />
   ),
   li: (props: ComponentPropsWithoutRef<"li">) => (
     <li className="leading-relaxed marker:text-spicy-400/70" {...props} />
@@ -73,14 +73,14 @@ export const mdxComponents = {
   ),
   pre: (props: ComponentPropsWithoutRef<"pre">) => (
     <pre
-      className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-[#141417] p-4 text-sm [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-gray-200"
+      className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-[#1C1815] p-4 text-sm [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-gray-200"
       {...props}
     />
   ),
   hr: () => <hr className="my-10 border-border-default" />,
   h1: (props: ComponentPropsWithoutRef<"h1">) => (
     // Post title is rendered by the page header; discourage a second H1 in body.
-    <h2 className="mt-12 mb-4 text-2xl md:text-3xl font-bold text-foreground" {...props} />
+    <h2 className="mt-12 mb-4 text-2xl md:text-3xl font-semibold text-foreground" {...props} />
   ),
   // Interactive blocks usable from inside a post
   ChatDemoCTA,

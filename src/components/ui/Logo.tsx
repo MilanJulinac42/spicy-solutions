@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * The S mark cropped out of /logo.png (a 500×500 canvas where the mark is
- * small and centred), toned to brushed champagne, next to a real text
+ * small and centred), toned to the surface it sits on (cream on dark, ink on paper), next to a real text
  * wordmark. The baked-in "SOLVERA" in the PNG was ~8px tall on screen.
  */
 export function Logo({ size = 36, wordmark = true }: { size?: number; wordmark?: boolean }) {
@@ -27,7 +27,7 @@ export function Logo({ size = 36, wordmark = true }: { size?: number; wordmark?:
             height: 500 * scale,
             left: -175 * scale,
             top: -142 * scale,
-            filter: "grayscale(1) sepia(0.55) saturate(1.1) brightness(1.35) contrast(1.05)",
+            filter: "var(--logo-filter)",
           }}
         />
       </span>
