@@ -112,7 +112,7 @@ export const aiPackages: Package[] = [
 export type PartnerPlan = { id: string; name: string; price: string; from?: boolean; note?: string };
 
 export const partnerPlans: PartnerPlan[] = [
-  { id: "voice", name: "Za AI asistenta na telefonu", price: "249€", note: "uključeno 1.000 minuta, preko toga 0,20€/min; ili 119€ preko vaših naloga" },
+  { id: "voice", name: "Za AI asistenta na telefonu", price: "119€", from: true, note: "Mali 129€ sa 300 minuta, Veliki 249€ sa 1.000 minuta, ili 119€ preko vaših naloga" },
   { id: "sajt", name: "Za sajt", price: "49€" },
   { id: "chatbot", name: "Za AI asistenta na sajtu", price: "39€" },
   { id: "automatizacija", name: "Za AI automatizaciju", price: "49€" },
@@ -128,7 +128,7 @@ export const partnerIncludes = [
   { title: "Direktna linija", body: "Mejl ili WhatsApp, odgovor u roku od 24h — uvek ja, bez tiketa." },
 ];
 
-/** Phone assistant: the one product priced as setup + a choice of two monthly plans. */
+/** Phone assistant: the one product priced as setup + a choice of three monthly plans. */
 export const voiceSetup = {
   total: "490€",
   note: "Za jedan lokal, sa uključenim probnim mesecom.",
@@ -139,9 +139,22 @@ export const voiceSetup = {
 };
 export const voicePlans = [
   {
-    id: "sve-ukljuceno",
-    name: "Sve preko mene",
+    id: "mali",
+    name: "Mali",
+    price: "129€",
+    allIn: true,
+    pitch: "300 minuta, sve uključeno",
+    changes: "do 30 minuta izmena",
+    summary: "Jedan račun mesečno, od prvog meseca, unapred.",
+    includes: ["300 minuta razgovora uključeno", "Preko toga 0,30€ po minutu", "Server i novi broj uključeni", "Naloge vodim ja"],
+  },
+  {
+    id: "veliki",
+    name: "Veliki",
     price: "249€",
+    allIn: true,
+    pitch: "1.000 minuta, sve uključeno",
+    changes: "do 2 sata izmena",
     summary: "Jedan račun mesečno, od prvog meseca, unapred.",
     includes: ["1.000 minuta razgovora uključeno", "Preko toga 0,20€ po minutu", "Server i novi broj uključeni", "Naloge vodim ja"],
   },
@@ -149,6 +162,9 @@ export const voicePlans = [
     id: "vasi-nalozi",
     name: "Preko vaših naloga",
     price: "119€",
+    allIn: false,
+    pitch: "potrošnju plaćate direktno",
+    changes: "do 2 sata izmena",
     summary: "Od drugog meseca. Potrošnju plaćate direktno, bez moje marže.",
     includes: ["Govor oko 70–105 $ na 1.000 minuta", "Server i novi broj oko 17€ mesečno", "Nalozi su na vašoj firmi", "Potrebna je poslovna kartica"],
   },

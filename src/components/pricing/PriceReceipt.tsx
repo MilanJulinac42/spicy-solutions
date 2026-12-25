@@ -19,9 +19,9 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 }
 
 /** What the phone assistant costs: one bill, the way an owner would get it, with the first month added up. */
-export function PriceReceipt({ id = "cene", demoHref }: { id?: string; demoHref?: string }) {
-  const [plan, setPlan] = useState(voicePlans[0]);
-  const ours = plan.id === "sve-ukljuceno";
+export function PriceReceipt({ id = "cene", demoHref, initialPlan = "mali" }: { id?: string; demoHref?: string; initialPlan?: string }) {
+  const [plan, setPlan] = useState(voicePlans.find((p) => p.id === initialPlan) ?? voicePlans[0]);
+  const ours = plan.allIn;
   const first = ours ? `${parseInt(voiceSetup.total) + parseInt(plan.price)} €` : `${eur(voiceSetup.total)} + potrošnja`;
 
   return (
@@ -33,22 +33,25 @@ export function PriceReceipt({ id = "cene", demoHref }: { id?: string; demoHref?
               Koliko košta? <em className="accent-serif block text-spicy-300">Evo celog računa.</em>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground-muted md:text-lg">
-              Izradu platite jednom. Za mesečno birate da li ja vodim sve i dobijate jedan račun, ili nalozi budu na vašoj firmi i potrošnju plaćate direktno.
+              Izradu platite jednom. Mesečni paket birate prema tome koliko vam telefon zvoni, a možete i da potrošnju plaćate direktno, preko naloga svoje firme.
             </p>
 
             <fieldset className="mt-8">
-              <legend className="mb-3 text-sm font-semibold text-foreground">Ko vodi naloge?</legend>
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <legend className="mb-3 text-sm font-semibold text-foreground">Koji paket?</legend>
+              <div className="flex max-w-lg flex-col gap-2">
                 {voicePlans.map((p) => (
                   <button
                     key={p.id}
                     type="button"
                     aria-pressed={p.id === plan.id}
                     onClick={() => setPlan(p)}
-                    className={`rounded-2xl border px-5 py-4 text-left transition-colors ${p.id === plan.id ? "border-spicy-300 bg-[#C63A21]/10" : "border-border-default hover:border-[#4A4A52]"}`}
+                    className={`flex items-center justify-between gap-4 rounded-2xl border px-5 py-3.5 text-left transition-colors ${p.id === plan.id ? "border-spicy-300 bg-[#C63A21]/10" : "border-border-default hover:border-[#4A4A52]"}`}
                   >
-                    <span className="block text-[15px] font-semibold text-foreground">{p.name}</span>
-                    <span className="mt-0.5 block text-sm text-foreground-muted">{eur(p.price)} mesečno</span>
+                    <span>
+                      <span className="block text-[15px] font-semibold text-foreground">{p.name}</span>
+                      <span className="mt-0.5 block text-sm text-foreground-muted">{p.pitch}</span>
+                    </span>
+                    <span className="shrink-0 text-[15px] font-semibold tabular-nums text-foreground">{eur(p.price)}</span>
                   </button>
                 ))}
               </div>
@@ -84,7 +87,7 @@ export function PriceReceipt({ id = "cene", demoHref }: { id?: string; demoHref?
                 <ul className="mt-1.5 space-y-0.5 opacity-80">
                   <li>- {ours ? "plaća se od prvog meseca, unapred" : "plaća se od drugog meseca"}</li>
                   {(ours ? plan.includes.slice(0, 3) : plan.includes.slice(0, 2)).map((x) => <li key={x}>- {x[0].toLowerCase() + x.slice(1)}</li>)}
-                  <li>- nadzor, ispravke i do 2 sata izmena</li>
+                  <li>- nadzor, ispravke i {plan.changes}</li>
                 </ul>
 
                 <div className="paper-rule my-5" />

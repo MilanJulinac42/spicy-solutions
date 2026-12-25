@@ -115,7 +115,7 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
         </Container>
       </section>
 
-      {n.phone && <PriceReceipt />}
+      {n.phone && <PriceReceipt initialPlan={n.slug === "restorani" ? "veliki" : "mali"} />}
 
       {/* Proof — the phone pages carry the live demo higher up instead */}
       {!n.phone && <section className="py-20 md:py-24">

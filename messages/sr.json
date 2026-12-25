@@ -340,7 +340,7 @@
           },
           "q3": {
             "question": "Koliko košta?",
-            "answer": "Izrada za jedan lokal je 490 evra, plaća se pre početka i probni mesec je uključen. Za više lokala je 990 evra: 490 pre početka, a 500 tek ako nastavite posle probnog meseca. Mesečno birate: 249 evra sa svim uključenim i 1.000 minuta razgovora (preko toga 0,20 evra po minutu), ili 119 evra, a potrošnju plaćate direktno preko svojih naloga."
+            "answer": "Izrada za jedan lokal je 490 evra, plaća se pre početka i probni mesec je uključen. Za više lokala je 990 evra: 490 pre početka, a 500 tek ako nastavite posle probnog meseca. Mesečno birate: Mali paket, 129 evra sa 300 minuta (preko toga 0,30 evra po minutu), Veliki, 249 evra sa 1.000 minuta (preko toga 0,20), ili 119 evra, a potrošnju plaćate direktno preko svojih naloga."
           },
           "q4": {
             "question": "Koliko traje dok ne proradi?",
