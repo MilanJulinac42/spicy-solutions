@@ -1581,22 +1581,5 @@
         "body": "U roku od 24h dobijate pisanu ponudu sa cenom i rokom. Kad budete spremni da krenete, pravim i probnu verziju."
       }
     }
-  },
-  "Calculator": {
-    "eyebrow": "Računica",
-    "title": "Koliko vas koštaju",
-    "accent": "propušteni pozivi i poruke?",
-    "subtitle": "Pomerite klizače prema svom poslu. Brojevi su vaši — računica je jednostavna.",
-    "missed": "Propuštenih poziva i poruka nedeljno",
-    "rate": "Koliko njih bi postalo klijent",
-    "value": "Prosečna vrednost jednog klijenta",
-    "monthly": "Mesečno odlazi kod konkurencije",
-    "yearly": "Godišnje",
-    "payback": "Asistent na telefonu za 490€ se isplati za",
-    "monthsFew": "meseca",
-    "months": "meseci",
-    "month": "mesec",
-    "cta": "Probni asistent za vaš posao",
-    "note": "Računica: propušteni × 4,3 nedelje × procenat × vrednost klijenta."
   }
 }

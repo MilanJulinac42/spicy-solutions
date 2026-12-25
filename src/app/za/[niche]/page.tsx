@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { MissedCallsCalculator } from "@/components/sections/MissedCallsCalculator";
 import { VoicePricing } from "@/components/pricing/VoicePricing";
 import { VoiceDemos } from "@/components/voice/VoiceDemos";
 import { getNiche, niches } from "@/data/niches";
@@ -136,8 +135,6 @@ export default async function NichePage({ params }: { params: Promise<{ niche: s
           </div>
         </Container>
       </section>}
-
-      {n.trialService === "asistent" && <MissedCallsCalculator />}
 
       <div className="pt-8">
         <CTABanner variant={n.trialService === "asistent" ? "voice" : undefined} />

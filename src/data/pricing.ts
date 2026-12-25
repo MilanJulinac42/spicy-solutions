@@ -154,10 +154,6 @@ export const voicePlans = [
   },
 ];
 
-/** Numbers behind the payback calculator, for a single venue. */
-export const VOICE_SETUP_EUR = 490;
-export const VOICE_MONTHLY_EUR = 249;
-
 /** Short strings used in cards and prompts. */
 export const priceFrom = {
   websites: "350€",
